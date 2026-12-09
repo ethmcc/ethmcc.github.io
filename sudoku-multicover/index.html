@@ -12,7 +12,7 @@
     <meta property="og:image" content="https://ethmcc.github.io/images/vert10.jpg"/>
     <meta property="og:url" content=" ../sudoku-multicover ">
 
-    <link rel="stylesheet" href="../theme/css/style.min.css?5384fcc6">
+    <link rel="stylesheet" href="../theme/css/style.min.css?676306dd">
   </head>
   
   <body class="Site">
@@ -32,6 +32,12 @@
     <div class="Site-content">
       <div class="u-container">
 <div class="Page">
+  <nav class="Article-toc" aria-label="Table of contents" hidden>
+    <div class="Article-toc-scroll">
+      <p class="Article-toc-title">On this page</p>
+      <ol class="Article-toc-list"></ol>
+    </div>
+  </nav>
   <article role="main" class="Article">
     <h1 class="Article-title"> Representing Sudoku variants as set multicover problems</h1>
     <div class="Article-meta">
@@ -41,6 +47,7 @@
     <section class="Article-content">
         <p>In previous posts, I introduced <a href="../miracle-sudoku">the Miracle Sudoku</a> variant and <a href="../sudoku">my variant sudoku solver package</a>, which I used for enumerating solutions to that variant. I also explained <a href="../dancing-links">the algorithm that package uses</a> for solving set-multicover problems: Knuth's <em>dancing links</em>. </p>
 <p>In this post, I'll quickly explain how Sudoku problems can be represented as set multicover problems. </p>
+<h2>From exact cover to optional constraints</h2>
 <p>Recall the definition of an <em>exact cover</em> problem, and its generalization to <em>set multicover</em> and <em>multiset multicover</em> problems:</p>
 <blockquote>
 <p>A covering problem instance consists of a set of <em>constraints</em> and a set of <em>choices</em>. The constraints simply form an abstract set, with each <em>choice</em> being a subset of the constraints. The intended interpretation is that a given choice <em>satisfies</em> its <em>constraints</em>. </p>
@@ -53,6 +60,7 @@
 </blockquote>
 <p>For <em>set multicover</em> problems, the constraints are a <em>multiset</em>, with the intended interpretation being that a constraint which appears with multiplicity should be satisfied as many times as the multiplicity demands. </p>
 <p>Another generalization we will require for variant sudoku is to allow for some constraints to be <em>optional</em>: meaning that they can fail to be satisfied, but must not be satisfied more than the specified limit of times.</p>
+<h2>Optional constraints in the n-queens problem</h2>
 <p>It's easier to start with a simpler combinatorial example: the <em><span class="math">\(n\)</span> queens problem</em>. For <span class="math">\(n=8\)</span>, the problem asks to find a way to place <span class="math">\(8\)</span> queens on a standard chessboard so that no queen attacks any other queen.</p>
 <p>The problem can be represented as an exact cover problem with some optional constraints. The constraints can be identified with the rows (ranks) and columns (files) of the board, along with optional constraints for each diagonal. Each square on the board is a choice, satisfying the row, column, and two diagonals the square belongs to.</p>
 <p>In our <code>Sudoku.multicover</code> module, we can represent the <span class="math">\(8\)</span>-queens problem as follows:</p>
@@ -111,6 +119,7 @@ Found<span class="w"> </span><span class="m">92</span><span class="w"> </span>so
 <p>The constraints consist of any pair of squares separated by a knight's move, and each square belongs to exactly eight such pairs. Again, these constraints are optional, because there are many more pairs of squares separated by a knight's move than there are knights you can place on the board. </p>
 <p>Since <em>all</em> of these constraints are optional, unfortunately Knuth's algorithm cannot be used on this puzzle without significant modification. As soon as there are only optional constraints remaining, Knuth's algorithm returns the partial solution it has constructed as a successful solution, meaning it would place no knights at all on the board.</p>
 <hr>
+<h2>Representing traditional Sudoku</h2>
 <p>So what about a Sudoku puzzle? Well, the traditional Sudoku puzzle represents very simply as an exact cover problem. Here are the traditional sudoku constraints from the <code>Sudoku.variant_sudoku</code> module in my <code>Sudoku</code> package:</p>
 <div class="highlight"><pre><span></span><code>    <span class="c1">## Constraints for a traditional sudoku</span>
     <span class="n">_base_choices</span> <span class="o">=</span> <span class="p">{</span>
@@ -137,6 +146,7 @@ Found<span class="w"> </span><span class="m">92</span><span class="w"> </span>so
 </code></pre></div>
 
 
+<h2>Adding variant Sudoku rules</h2>
 <p>The variant sudoku cosntraints I'm interested are similar to the chess constraints above. The most popular is <em>anti-knight sudoku</em>, however you can also get interesting variants by prohibiting the same digits from being separated by each other by a <em>King's move</em>, and another interesting variant is to prohibit two consecutive digits from appearing adjacent to each other orthogonally. There are all optional constraints.</p>
 <p>Here's the whole set of variant constraints from the <code>Sudoku.variant_sudoku</code> module: </p>
 <div class="highlight"><pre><span></span><code>    <span class="c1">## Variant sudoku constraints</span>
@@ -261,6 +271,8 @@ Found<span class="w"> </span><span class="m">92</span><span class="w"> </span>so
 <footer class="Site-footer">
   <div class="u-separator"></div>
 </footer>
-  <script src="../theme/webassets-external/d25734465c6073ad0c9cfd9a468e4ca9_progress.js"></script>
+  <script src="../theme/js/progress.min.js?bddfa680"></script>
+
+  <script src="../theme/js/article.min.js?ec52387b"></script>
   </body>
 </html>

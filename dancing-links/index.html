@@ -12,7 +12,7 @@
     <meta property="og:image" content="https://ethmcc.github.io/images/vert10.jpg"/>
     <meta property="og:url" content=" ../dancing-links ">
 
-    <link rel="stylesheet" href="../theme/css/style.min.css?5384fcc6">
+    <link rel="stylesheet" href="../theme/css/style.min.css?676306dd">
   </head>
   
   <body class="Site">
@@ -32,6 +32,12 @@
     <div class="Site-content">
       <div class="u-container">
 <div class="Page">
+  <nav class="Article-toc" aria-label="Table of contents" hidden>
+    <div class="Article-toc-scroll">
+      <p class="Article-toc-title">On this page</p>
+      <ol class="Article-toc-list"></ol>
+    </div>
+  </nav>
   <article role="main" class="Article">
     <h1 class="Article-title"> A Dancing Links implementation for set multicover</h1>
     <div class="Article-meta">
@@ -42,6 +48,7 @@
         <p>In my previous posts <a href="../miracle-sudoku">on Miracle Sudoku</a> and <a href="../sudoku">on my variant sudoku solver package</a>, I mentioned implementing Knuth's dancing links algorithm for set multicover problems. </p>
 <p>At its heart, the algorithm is a straightforward depth-first search, but which exploits the structure of a set multicover problem to efficiently eliminate branches of the search tree. </p>
 <p>Since we're leveraging the structure of the problem, it helps to put that structure into a class.</p>
+<h2>Representing the covering problem</h2>
 <p>A covering problem instance consists of a set of <em>constraints</em> and a set of <em>choices</em>. The constraints simply form an abstract set, with each <em>choice</em> being a subset of the constraints. The intended interpretation is that a given choice <em>satisfies</em> its <em>constraints</em>. </p>
 <p>The goal of an exact cover problem is to pick a minimal set of choices to satisfy every constraint. </p>
 <p>To put things more concretely, we can take the same approach as Knuth and view the covering problem instance as a 2D matrix, where columns correspond to constraints and rows correspond to choices.</p>
@@ -53,6 +60,7 @@
 </ol>
 <p>Including just the first generalization gives a <em>set multicover</em> problem, including the second gives a <em>multiset multicover</em> problem. </p>
 <p>A third generalization, which isn't required for traditional Sudoku but which is required for combinatorial puzzles like the <em><span class="math">\(n\)</span> queens problem</em> and which we'll require for our variant Sudoku module, is to allow for some constraints to be <em>optional</em>: meaning that they can fail to be satisfied, but must not be satisfied more than the specified limit of times.</p>
+<h2>Building the SetMultiCover class</h2>
 <p>Our <code>SetMultiCover</code> class will take as its argument a dictionary of <code>choices</code>, where the keys are the choices and the corresponding values are sets of constraints satisfied by the choice.</p>
 <div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">SetMultiCover</span><span class="p">:</span>
 
@@ -128,6 +136,7 @@
 </code></pre></div>
 
 
+<h2>Searching with dancing links</h2>
 <p>Alright, now time to write the <code>_dancing_links</code> method. </p>
 <p>Knuth's algorithm proceeds as follows:</p>
 <div class="highlight"><pre><span></span><code><span class="k">1.</span>  If the matrix A has no columns, the current partial
@@ -192,6 +201,7 @@ find all the solutions.</p>
 </code></pre></div>
 
 
+<h2>Making choices and backtracking</h2>
 <p>The <code>_make_choice</code> method needs to do a lot of book-keeping: once we've decided to choose a column <span class="math">\(j\)</span>, we need to go through the column and look at every corresponding row <span class="math">\(i\)</span> where <span class="math">\(A(i,j)=1\)</span>. For each such row <span class="math">\(i\)</span>, if that constraint has now been already satisfied its limited number of times, we need to go through it and remove every other column (<code>other_choice</code>) satisfying that constraint. </p>
 <div class="highlight"><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">_make_choice</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">choice</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">solution</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">choice</span><span class="p">)</span>
@@ -230,7 +240,7 @@ find all the solutions.</p>
 </code></pre></div>
 
 
-<p>And that's the whole implementation. I'll show how to put it into action to solve variant sudokus and other puzzles in a future post. </p>
+<p>And that's the whole implementation. I'll show how to put it into action to solve variant sudokus and other puzzles in a future post.</p>
 <script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
     var align = "center",
         indent = "0em",
@@ -312,6 +322,8 @@ find all the solutions.</p>
 <footer class="Site-footer">
   <div class="u-separator"></div>
 </footer>
-  <script src="../theme/webassets-external/d25734465c6073ad0c9cfd9a468e4ca9_progress.js"></script>
+  <script src="../theme/js/progress.min.js?bddfa680"></script>
+
+  <script src="../theme/js/article.min.js?ec52387b"></script>
   </body>
 </html>

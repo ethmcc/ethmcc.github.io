@@ -643,6 +643,123 @@ figcaption {
   }
 }
 
+.Article-content :is(h2, h3, h4, h5, h6) {
+  scroll-margin-top: 1.5rem;
+}
+
+.Article-toc[hidden] {
+  display: none;
+}
+
+.Article-toc {
+  display: none;
+}
+
+@media (min-width: 82rem) {
+  .Article-toc {
+    display: block;
+    position: fixed;
+    z-index: 5;
+    top: 50%;
+    right: max(1.5rem, calc((100vw - 82rem) / 2));
+    width: 14rem;
+    max-height: min(70vh, 36rem);
+    overflow: hidden;
+    transform: translateY(-50%);
+    border-left: 1px solid var(--gray);
+    background: var(--backgroundColor);
+    font-family: var(--fontSerif);
+    font-size: 0.85rem;
+  }
+
+  .Article-toc-scroll {
+    max-height: inherit;
+    overflow-y: auto;
+    padding: 1rem 1.1rem 1rem 1.2rem;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    overscroll-behavior-y: contain;
+  }
+
+  .Article-toc-title {
+    margin: 0 0 0.7rem;
+    color: var(--mutedColor);
+    font-size: 0.9rem;
+    font-style: italic;
+    letter-spacing: 0.03em;
+  }
+
+  .Article-toc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .Article-toc-item {
+    margin: 0.2rem 0;
+    line-height: 1.4;
+  }
+
+  .Article-toc-item--h3 {
+    padding-left: 0.7rem;
+  }
+
+  .Article-toc-item--h4,
+  .Article-toc-item--h5,
+  .Article-toc-item--h6 {
+    padding-left: 1.4rem;
+  }
+
+  .Article-toc a {
+    display: block;
+    padding: 0.25rem 0;
+    color: var(--mutedColor);
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .Article-toc a[aria-current="location"] {
+    color: var(--primaryColor);
+    font-weight: 700;
+  }
+
+  .Article-toc a:hover {
+    color: var(--secondaryColor);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .Article-toc a:focus-visible {
+    outline: 2px solid var(--primaryColor);
+    outline-offset: 2px;
+  }
+}
+
+@media (min-width: 82rem) and (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) and
+    (transition-behavior: allow-discrete) {
+    .Article-toc-item {
+      interpolate-size: allow-keywords;
+    }
+
+    .Article-toc-item[hidden] {
+      display: none;
+      height: 0;
+      margin-block: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: height 180ms ease-out, margin-block 180ms ease-out,
+        opacity 120ms ease-out, display 180ms allow-discrete;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .Article-toc a {
+    transition: none;
+  }
+}
+
 .Article-date {
   font-family: var(--fontSerif);
   color: var(--mutedColor);

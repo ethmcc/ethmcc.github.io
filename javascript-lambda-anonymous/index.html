@@ -12,7 +12,7 @@
     <meta property="og:image" content="https://ethmcc.github.io/images/vert10.jpg"/>
     <meta property="og:url" content=" ../javascript-lambda-anonymous ">
 
-    <link rel="stylesheet" href="../theme/css/style.min.css?5384fcc6">
+    <link rel="stylesheet" href="../theme/css/style.min.css?676306dd">
   </head>
   
   <body class="Site">
@@ -32,6 +32,12 @@
     <div class="Site-content">
       <div class="u-container">
 <div class="Page">
+  <nav class="Article-toc" aria-label="Table of contents" hidden>
+    <div class="Article-toc-scroll">
+      <p class="Article-toc-title">On this page</p>
+      <ol class="Article-toc-list"></ol>
+    </div>
+  </nav>
   <article role="main" class="Article">
     <h1 class="Article-title"> Lambdas and anonymous functions in JavaScript</h1>
     <div class="Article-meta">
@@ -39,7 +45,8 @@
     </div>
 
     <section class="Article-content">
-        <p>There's a lot of confusion in the JavaScript community around the term “lambda”. </p>
+        <h2>Functions are values</h2>
+<p>There's a lot of confusion in the JavaScript community around the term “lambda”. </p>
 <p>I'll eschew pointing to any particular examples, as they can get pretty heated. 
 It all revolves around the terms "lambda expression" (or "lambda", for short), a 
 term which originated in the mathematical side of computer science, and "anonymous 
@@ -53,6 +60,7 @@ I don't mean the value taken by a function on some input, I mean the function ob
 itself: <em>the value in memory that the function</em> <strong>is</strong>, itself, per se, intrinsically 
 (mind blown).</p>
 <hr>
+<h2>Function identity and reference types</h2>
 <p>It is worth here keeping a distinction in mind between <em>reference types</em> and 
 <em>value types</em>. Functions are a <em>reference type</em>, whereas types like strings or numbers 
 are <em>value types</em>. For value types, we get the following behavior as one might expect: </p>
@@ -84,6 +92,7 @@ it evaluates the array literal <code>[1,2,3]</code> as creating a new array in m
 the contents <code>1</code>,<code>2</code>,<code>3</code> into consecutive addresses in memory, and returning a pointer 
 to the first address (the one storing the <code>1</code>). </p>
 <hr>
+<h2>Function names depend on their environment</h2>
 <p>In JavaScript, a function is defined either within a <em>function declaration</em>, or 
 a <em>function expression</em>. A function declaration announces to the JavaScript engine 
 that it should note information about the existence of a function, and attaches 
@@ -159,6 +168,7 @@ constructed, even works for arrow functions: </p>
 
 
 <hr>
+<h2>What “lambda” means in JavaScript</h2>
 <p>Alright, so the term <em>anonymous function</em> is a bit tricky when applied to JavaScript. 
 What about <em>lambda</em>? Well, the best equivalent (within the JavaScript world) to 
 the meaning of the phrase <em>lambda expression</em> (outside the JavaScript world) is 
@@ -172,6 +182,7 @@ be referring to any function expression. It can be important to distinguish betw
 <em>function expressions</em> and <em>arrow function expressions</em>, since they behave a little 
 differently with how their <code>this</code> and <code>arguments</code> properties are constructed.</p>
 <hr>
+<h2>Which terms to use</h2>
 <p>So what's the lesson to be learned here? Well, it's best to avoid the term 
 <em>anonymous function</em> and <em>lambda</em> in JavaScript. JavaScript has <em>function declarations</em>,<br>
 <em>function expressions</em>, and <em>arrow function expressions</em>, and those are the best 
@@ -202,6 +213,8 @@ lexical scoping and bound identifiers within an environment.</p>
 <footer class="Site-footer">
   <div class="u-separator"></div>
 </footer>
-  <script src="../theme/webassets-external/d25734465c6073ad0c9cfd9a468e4ca9_progress.js"></script>
+  <script src="../theme/js/progress.min.js?bddfa680"></script>
+
+  <script src="../theme/js/article.min.js?ec52387b"></script>
   </body>
 </html>
