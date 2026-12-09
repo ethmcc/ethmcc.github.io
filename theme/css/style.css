@@ -210,12 +210,11 @@ div.image {
 }
 
 div.image img {
-  border: thin solid var(--grayHighlight);
-  padding: 2px;
-}
-
-div.image p {
-  margin: 0;
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  float: none;
 }
 
 div.image p strong {
@@ -225,43 +224,49 @@ div.image p strong {
 /* figures */
 
 .figure {
-  border: 1px solid #bbb;
-  border-radius: 3px;
-  padding: 4px;
   float: left;
-  margin: 0 1em 1em 0;
-  box-shadow: 4px 4px 4px 0px rgba(128, 128, 128, 0.5);
+  max-width: 100%;
+  margin: 0.5em 1.5em 1.5em 0;
 }
 .figure.align-right {
   float: right;
-  margin: 0 0 1em 1em;
+  margin: 0.5em 0 1.5em 1.5em;
 }
 .figure.align-left {
   float: left;
 }
 .figure img {
-  border: none;
-  border-radius: 0;
-  padding: 0;
+  display: block;
+  max-width: 100%;
+  height: auto;
   margin: 0;
-  box-shadow: none;
-
-  float: left;
+  float: none;
 }
 .figure p.caption {
-  margin: 0;
-  font-size: 80%;
-  padding: 4px;
-  float: left;
   text-align: left;
+  float: none;
 }
 .figure div.legend {
-  padding: 4px;
+  margin-top: 0.5em;
+  padding: 0;
   font-size: 80%;
-  color: #aaa;
+  color: var(--mutedColor);
   font-style: italic;
+  float: none;
+}
 
-  float: left;
+.landing-photo {
+  float: right;
+  width: 200px;
+  height: auto;
+  margin: -3em 0 1.5em 1.5em;
+}
+
+.landing-portrait {
+  display: block;
+  margin: 10px auto 1.5em;
+  max-width: 100%;
+  height: auto;
 }
 
 /* pop up image stuff */
@@ -404,10 +409,14 @@ figure {
   padding-top: 1em;
 }
 
+figure > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
 figcaption {
-  margin-top: 0.5em;
-  font-size: var(--smallFontSize);
-  color: var(--mutedColor);
   text-align: center;
 }
 
@@ -829,5 +838,82 @@ figcaption {
 @media (prefers-reduced-motion: no-preference) {
   .handwritten-greeting img {
     animation: handwriting-reveal 1.8s linear both;
+  }
+}
+
+/* Decorative image frames */
+
+:root {
+  --imageAccentPrimary: color-mix(
+    in srgb,
+    var(--primaryColor) 25%,
+    transparent
+  );
+  --imageAccentSecondary: color-mix(
+    in srgb,
+    var(--secondaryColor) 18%,
+    transparent
+  );
+
+  --imageShadow: 8px 8px 0 var(--imageAccentPrimary),
+    -5px -5px 0 var(--imageAccentSecondary);
+
+  --imageShadowHover: 12px 12px 0 var(--imageAccentPrimary),
+    -8px -8px 0 var(--imageAccentSecondary);
+}
+
+/* Framed images and hover animation */
+
+:is(img.image-framed, div.image img, .figure img, figure img, .Article
+    img):not(.handwritten-greeting img, .popout
+    img, .landing-portrait, .image-unframed) {
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  max-width: 100%;
+  height: auto;
+  box-shadow: var(--imageShadow);
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    transition: box-shadow 220ms ease;
+
+    &:hover {
+      box-shadow: var(--imageShadowHover);
+    }
+  }
+}
+
+/* Caption spacing */
+
+.figure p.caption,
+figcaption,
+div.image p {
+  margin-top: 1em;
+  padding: 0;
+  font-size: var(--smallFontSize);
+  color: var(--mutedColor);
+}
+
+/* Mobile adjustments */
+
+@media screen and (max-width: 600px) {
+  :root {
+    --imageShadow: 5px 5px 0 var(--imageAccentPrimary),
+      -3px -3px 0 var(--imageAccentSecondary);
+
+    --imageShadowHover: 7px 7px 0 var(--imageAccentPrimary),
+      -5px -5px 0 var(--imageAccentSecondary);
+  }
+
+  div.image {
+    margin: 1.5em 0.5em;
+  }
+
+  .figure,
+  .figure.align-left,
+  .figure.align-right {
+    float: none;
+    width: fit-content;
+    margin: 1.5em auto;
   }
 }
