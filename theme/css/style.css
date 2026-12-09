@@ -7,8 +7,8 @@
   --fontWeightLight: lighter;
   --fontWeightMed: normal;
   --fontWeightHeavy: bold;
-  --fontMonospace: "Consolas", "Liberation Mono", "Menlo", "Courier New", Courier,
-    monospace;
+  --fontMonospace: "Consolas", "Liberation Mono", "Menlo", "Courier New",
+    Courier, monospace;
   --lineHeight: 1.6;
 
   /* Type scale ratio on smaller screens */
@@ -57,7 +57,7 @@
   --mutedPrimary: hsla(207, 48%, 26%, 0.8);
   --gray: #ccc;
   --grayHighlight: #f9f9f9;
-  
+
   /* Color scheme */
   color-scheme: light dark;
 }
@@ -73,6 +73,10 @@
     --mutedPrimary: hsla(207, 70%, 60%, 0.8);
     --gray: #444;
     --grayHighlight: #222;
+  }
+
+  .handwritten-greeting img {
+    filter: invert(1) brightness(0.88);
   }
 }
 
@@ -111,7 +115,7 @@ html {
 
 /* Only give codepens extra room on largerscreens
  * so we don't prevent the user from scrolling */
- @media (--break-md) {
+@media (--break-md) {
   .cp_embed_wrapper {
     margin: 1.5rem -1.5rem;
   }
@@ -185,13 +189,13 @@ pre {
 
 /* links */
 a[rel="external"] {
-	background:url(/external.png) 99% 40% no-repeat;
-	padding-right: 15px;
+  background: url(/external.png) 99% 40% no-repeat;
+  padding-right: 15px;
 }
 
 a[rel="internal"] {
-	background:url(/internal.png) 99% 40% no-repeat;
-	padding-right: 15px;
+  background: url(/internal.png) 99% 40% no-repeat;
+  padding-right: 15px;
 }
 
 /* images */
@@ -211,7 +215,7 @@ div.image img {
 }
 
 div.image p {
-  margin:0;
+  margin: 0;
 }
 
 div.image p strong {
@@ -262,18 +266,19 @@ div.image p strong {
 
 /* pop up image stuff */
 
-.popout{
+.popout {
   position: relative;
   z-index: 0;
   cursor: pointer;
-  }
-  
-  .popout:hover{
+}
+
+.popout:hover {
   background-color: transparent;
   z-index: 50;
-  }
-  
-  .popout span{ /*style for image*/
+}
+
+.popout span {
+  /*style for image*/
   position: absolute;
   background-color: var(--backgroundColor);
   padding: 5px;
@@ -282,19 +287,20 @@ div.image p strong {
   visibility: hidden;
   color: black;
   text-decoration: none;
-  }
-  
-  .popout span img{ /*style for icon*/
+}
+
+.popout span img {
+  /*style for icon*/
   border-width: 0;
   padding: 2px;
-  }
-  
-  .popout:hover span{ /*style for image*/
+}
+
+.popout:hover span {
+  /*style for image*/
   visibility: visible;
-  top: 50px;/*y offset */
+  top: 50px; /*y offset */
   left: 30px; /*x offest */
-  
-  }
+}
 
 /* responsive hiding elements */
 
@@ -493,7 +499,7 @@ figcaption {
 }
 
 .Nav-home a {
-  font-family:  Georgia, serif;
+  font-family: Georgia, serif;
   flex: 0 1 20%;
   font-size: 1.3em;
 
@@ -517,7 +523,7 @@ figcaption {
   }
 
   & .Nav-section {
-    font-family:  Georgia, serif;
+    font-family: Georgia, serif;
     font-weight: var(--fontWeightLight);
     text-decoration: none;
     padding: 0 15px;
@@ -770,10 +776,58 @@ figcaption {
     outline: none;
     border-bottom: 1px solid var(--primaryColor);
   }
-  
+
   &::placeholder {
     color: var(--mutedColor);
     opacity: 0.7;
     font-style: italic;
+  }
+}
+
+.handwritten-greeting {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 1.5em 0;
+}
+
+.handwritten-greeting img {
+  display: block;
+  width: 100%;
+  height: auto;
+  float: none;
+  padding: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.handwritten-greeting span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  color: transparent;
+  font-size: clamp(1rem, 3vw, 2rem);
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.handwritten-greeting span::selection {
+  color: transparent;
+  background: rgba(70, 130, 220, 0.25);
+}
+
+@keyframes handwriting-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .handwritten-greeting img {
+    animation: handwriting-reveal 1.8s linear both;
   }
 }
