@@ -298,15 +298,15 @@ pre {
 }
 
 /* links */
-a[rel="external"] {
-  background: url(/external.png) 99% 40% no-repeat;
-  padding-right: 15px;
-}
-
-a[rel="internal"] {
-  background: url(/internal.png) 99% 40% no-repeat;
-  padding-right: 15px;
-}
+a[rel="external"]::after {
+    content: "\2934";
+    display: inline-block;
+    margin-left: 0.1em;
+    font-size: 0.8em;
+    line-height: 1;
+    opacity: 0.55;
+    vertical-align: 0.12em;
+  }
 
 /* images */
 p img {
