@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title> Testing Concurrent Applications with Sequential Specifications >ethmcc </title>
+    <meta name="author" content="Ethan McCarthy">
+    <meta property="description" content="Using linearizability and property-based testing to test the behavior of database-backed applications against executable sequential specifications.">
+    <meta name="viewport" content="width=device-width, initial-scale=0.85">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <meta property="og:title" content=" Testing Concurrent Applications with Sequential Specifications ">
+    <meta property="og:description" content=" Using linearizability and property-based testing to test the behavior of database-backed applications against executable sequential specifications. ">
+    <meta property="og:image" content="https://ethmcc.github.io/images/vert10.jpg"/>
+    <meta property="og:url" content=" ../testing-concurrency-through-sequential-semantics ">
+
+    <link rel="stylesheet" href="../theme/css/style.min.css?721f4b2d">
+  </head>
+  
+  <body class="Site">
+<header class="Site-header">
+  <nav class="Nav">
+    <div class="Nav-home">
+      <a href="..">>ethmcc</a>
+    </div>
+    <div class="Nav-sections">
+      <a class="Nav-section Nav-section--active" href="../archives">/posts</a>
+      <a class="Nav-section " href="../projects">/projects</a>
+      <a class="Nav-section " href="../resume">/resume</a>
+    </div>
+  </nav>
+  <div class="u-separator"></div>
+</header>
+    <div class="Site-content">
+      <div class="u-container">
+<div class="Page">
+  <nav class="Article-toc" aria-label="Table of contents" hidden>
+    <div class="Article-toc-scroll">
+      <p class="Article-toc-title">On this page</p>
+      <ol class="Article-toc-list"></ol>
+    </div>
+  </nav>
+  <article role="main" class="Article">
+    <h1 class="Article-title"> Testing Concurrent Applications with Sequential Specifications</h1>
+    <div class="Article-meta">
+      <time datetime="2026-12-09" class="Article-date">Dec 09, 2026</time>
+    </div>
+
+    <section class="Article-content">
+        <p>I've been working on a library for testing concurrent TypeScript applications, called <a href="https://ethmcc.github.io/lxts/">LXTS</a>. The library draws on several ideas from property-based testing and the theory of concurrent objects, in particular the notion of linearizability. </p>
+<p>My interest is primarily in applying these ideas to the sort of application software that many of us work on every day, where much of the actual concurrency takes place in databases and other services external to the application itself.</p>
+<p>There are two problems in automating the testing of concurrent software which I think are worth considering separately: how do we generate interesting concurrent test cases, and how do we go about checking the results of those tests? There is a well-established approach to the latter problem in which we check whether the observed behavior of a concurrent program is consistent with a specification of its sequential behavior. In developing LXTS, I've also been exploring the extent to which we can make use of the sequential specification in generating the test cases themselves.</p>
+<p>In this article I would like to give an account of the first of these problems, introducing the notion of linearizability and showing how we can make use of it in a TypeScript test suite. We will consider the generation of concurrent workloads in a subsequent article.</p>
+<h2>Testing concurrent operations</h2>
+<p>Suppose we are developing an application which provides the following interface for interacting with an account, where monetary amounts are expressed in cents:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">interface</span><span class="w"> </span><span class="nx">Account</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">credit</span><span class="p">(</span><span class="nx">amount</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="ow">void</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">debit</span><span class="p">(</span><span class="nx">amount</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">boolean</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">available</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">number</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+
+
+<p>The <code>debit</code> operation is intended to withdraw money from the account, returning <code>false</code> and leaving the account alone if there are insufficient funds. Given an implementation of this interface, we could write a test for the behavior of two competing withdrawals as follows:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// Given an account with a balance of 10,000 cents ...</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">results</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">([</span>
+<span class="w">    </span><span class="nx">account</span><span class="p">.</span><span class="nx">debit</span><span class="p">(</span><span class="mf">7</span><span class="nx">_500</span><span class="p">),</span>
+<span class="w">    </span><span class="nx">account</span><span class="p">.</span><span class="nx">debit</span><span class="p">(</span><span class="mf">7</span><span class="nx">_500</span><span class="p">),</span>
+<span class="p">]);</span>
+
+<span class="nx">expect</span><span class="p">(</span><span class="nx">results</span><span class="p">.</span><span class="nx">filter</span><span class="p">(</span><span class="nb">Boolean</span><span class="p">)).</span><span class="nx">toHaveLength</span><span class="p">(</span><span class="mf">1</span><span class="p">);</span>
+<span class="nx">expect</span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">account</span><span class="p">.</span><span class="nx">available</span><span class="p">()).</span><span class="nx">toBe</span><span class="p">(</span><span class="mf">2</span><span class="nx">_500</span><span class="p">);</span>
+</code></pre></div>
+
+
+<p>We don't particularly care which of the withdrawals succeeds, but we know that exactly one of them should succeed and that the resulting balance should be 2,500 cents. Notice that we could make these same assertions regardless of whether we have implemented the account using optimistic concurrency control, some sort of locking mechanism, or an atomic database operation.</p>
+<p>Consider another test case, where we start with a balance of 10,000 cents and concurrently perform a credit of 5,000 cents and a debit of 12,000 cents. Here there are two permissible outcomes: the debit succeeds and the resulting balance is 3,000 cents, or the debit fails and the resulting balance is 15,000 cents. Again, we could readily write out the assertions for this test case.</p>
+<p>What happens as our interface grows to accommodate more of the functionality of an actual payments application? We might have the ability to reserve funds, capture and release reservations, refund payments, transfer funds between accounts, and so on. We would also probably have some notion of idempotency associated with several of these operations. For the purposes of testing, we are interested not only in which operations are executed concurrently, but also in the arguments to those operations and the state of the application when they are executed.</p>
+<p>In the examples above, we arrived at the assertions for our tests by considering what would happen if the operations were performed in either sequential order. Since we already know what we intend for each operation to do when executed sequentially, it is natural to ask if we can automate this reasoning.</p>
+<h2>Linearizability</h2>
+<p>In their 1990 paper <a href="https://doi.org/10.1145/78969.78972"><em>Linearizability: A Correctness Condition for Concurrent Objects</em></a>, Herlihy and Wing formalized a notion of correctness for concurrent objects which captures much of our intuition about how the account described above should behave.</p>
+<p>Informally, an execution is linearizable if we can account for its observable behavior by considering each of its operations as having taken effect atomically at some point between its invocation and its completion.</p>
+<p>For example, consider the following execution of two withdrawals against an account with an initial balance of 100 dollars:</p>
+<div class="highlight"><pre><span></span><code>Time →
+
+Worker A:  |------ debit(75) ------| true
+
+Worker B:      |------ debit(75) ------| false
+</code></pre></div>
+
+
+<p>We can explain this execution by considering the operations in the following sequential order:</p>
+<div class="highlight"><pre><span></span><code>Initial balance: 100
+
+A: debit(75) → true    Balance: 25
+B: debit(75) → false   Balance: 25
+</code></pre></div>
+
+
+<p>Had B succeeded and A failed, we could have explained the execution by considering the opposite sequential order. Had both operations returned <code>true</code>, we would have been unable to come up with any such explanation.</p>
+<p>There is a further requirement on our choice of sequential ordering: if operation A completes before operation B is invoked, then we must place A before B. So for example, in the following execution, where we again start with a balance of 100 dollars:</p>
+<div class="highlight"><pre><span></span><code>Worker A:  |-- credit(50) --|
+
+Worker B:                        |-- debit(120) --|
+</code></pre></div>
+
+
+<p>we would expect the debit to succeed. We cannot explain a failed debit by placing it before the credit, since the credit was already completed by the time the debit was invoked.</p>
+<p>Given a record of the invocations, completions, and results of the operations (which we will call a <em>history</em>), we can check its linearizability by searching for a sequential ordering which respects these temporal constraints and is consistent with the intended sequential semantics of the operations.</p>
+<p>We need not know at what point in the execution each operation actually took effect, nor, for the purposes of checking the history, do we need to establish that there was some particular instruction in the implementation at which it took effect.</p>
+<h3>Linearizability in application software</h3>
+<p>Much of the literature on linearizability concerns the implementation of concurrent data structures, e.g. stacks, queues, and hash tables. I think there is a lot of value in thinking about the interfaces of ordinary web applications as concurrent objects in much the same sense. For example, an interface for managing payment reservations might expose an operation for capturing a reservation, and an operation for releasing it, with the expectation that a reservation cannot be both captured and released.</p>
+<p>The implementation of these operations may involve several database tables, multiple queries, and some amount of asynchronous communication. However, we can give an account of their intended behavior without making reference to any of these things.</p>
+<p>An interesting aspect of applying linearizability testing to JavaScript applications is that, although the language itself has a relatively simple model of concurrency, much of the concurrency of the application takes place outside of the JavaScript runtime. We may have multiple instances of an application servicing requests against a common database, or several asynchronous operations from the same instance making use of different database connections. Even within a single event loop, the execution of asynchronous functions can overlap. So there is plenty of opportunity to introduce concurrency defects into a JavaScript application.</p>
+<h2>The relationship to database transaction isolation</h2>
+<p>Since many of the examples here concern database-backed applications, we should distinguish the correctness condition we have been discussing from some of the guarantees concerning concurrent execution given by database systems.</p>
+<p>Informally, a serializable execution of transactions is one whose behavior is equivalent, in an appropriate sense, to the behavior of some serial execution of those transactions. Strict serializability further constrains the serial ordering to respect real-time precedence.</p>
+<p>It is useful to observe that the boundaries of the operations exposed by the interface of an application do not necessarily coincide with the boundaries of transactions in the database.</p>
+<p>Suppose, for example, that an application-level operation performs the following work:</p>
+<div class="highlight"><pre><span></span><code>1. Begin a transaction.
+2. Read the account balance.
+3. Commit the transaction.
+4. Perform some computation in the application.
+5. Begin another transaction.
+6. Write the adjusted balance.
+7. Commit the transaction.
+</code></pre></div>
+
+
+<p>Even if the database provides serializable isolation for each transaction, the application operation as a whole need not behave as an atomic adjustment to the account balance. We may need to combine the work into a single transaction, implement some form of compare-and-swap, make use of an atomic database update, or reconsider the design of the operation altogether.</p>
+<p>So even when we are making use of database facilities whose concurrency semantics are well understood, there are still some questions about the concurrency semantics of the interfaces we build on top of those facilities. I think the testing of these interfaces is a particularly useful application of linearizability testing.</p>
+<h2>Property-based testing</h2>
+<p>The approach to automated testing commonly referred to as property-based testing owes much to Claessen and Hughes' paper <a href="https://doi.org/10.1145/351240.351266"><em>QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs</em></a> (2000). The idea is to give a general property of the program we would like to test, along with a means of generating inputs with which we can test the property.</p>
+<p>For example, we can express the property that reversing a list twice gives back the original list using fast-check:</p>
+<div class="highlight"><pre><span></span><code><span class="nx">fc</span><span class="p">.</span><span class="nx">assert</span><span class="p">(</span>
+<span class="w">    </span><span class="nx">fc</span><span class="p">.</span><span class="nx">property</span><span class="p">(</span>
+<span class="w">        </span><span class="nx">fc</span><span class="p">.</span><span class="nx">array</span><span class="p">(</span><span class="nx">fc</span><span class="p">.</span><span class="nx">integer</span><span class="p">()),</span>
+<span class="w">        </span><span class="nx">xs</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">const</span><span class="w"> </span><span class="nx">ys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[...</span><span class="nx">xs</span><span class="p">].</span><span class="nx">reverse</span><span class="p">().</span><span class="nx">reverse</span><span class="p">();</span>
+<span class="w">            </span><span class="nx">expect</span><span class="p">(</span><span class="nx">ys</span><span class="p">).</span><span class="nx">toEqual</span><span class="p">(</span><span class="nx">xs</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div>
+
+
+<p>Fast-check generates instances of the property to test, and if it encounters a counterexample, it attempts to obtain a simpler counterexample by a process known as shrinking. Of course, we may have some information about the inputs we should generate which will help the testing procedure along, e.g. we may know that particular values in the input domain are worth testing more frequently than others.</p>
+<p>We can extend this approach to testing stateful software. Instead of generating individual inputs to a function, we generate sequences of operations on some object, maintaining a model of the state of the object as we execute the operations on the real implementation. This approach is generally referred to as model-based testing, and fast-check provides facilities for doing this via its <a href="https://fast-check.dev/docs/advanced/model-based-testing/">command-based testing API</a>.</p>
+<p>In the sequential setting, we know the state of our model at each step of the test, and so can check the result of the operation we just performed against that model state. We run into a bit of a difficulty in adapting this procedure to concurrent testing, since given several overlapping operations, we may have several possible evolutions of the model state to contend with. As we saw in the account example, which one of those evolutions actually explains the behavior of the implementation may depend on the results of the operations themselves.</p>
+<p>The linearizability checking procedure allows us to defer our choice of a sequential ordering until we have observed the results of the execution. In terms of property-based testing, the property we are testing of a generated concurrent execution is that its history admits a legal sequential explanation.</p>
+<p>Having specified such a property, we still have to decide how to generate and execute the workloads to which it is to be applied. For now, let us consider what information we need to give the testing library in order to run such a test at all.</p>
+<h2>Specifying the sequential behavior in TypeScript</h2>
+<p>Returning to the account example, we can represent the state of an account by an integer giving its balance. We can then give the sequential semantics of a debit by means of a simple function:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">debit</span><span class="p">(</span><span class="nx">balance</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">,</span><span class="w"> </span><span class="nx">amount</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">amount</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nx">balance</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="kt">balance</span><span class="p">,</span>
+<span class="w">            </span><span class="nx">result</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="p">,</span>
+<span class="w">        </span><span class="p">};</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="kt">balance</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">amount</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">result</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="p">,</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">}</span>
+</code></pre></div>
+
+
+<p>Note that in writing this function we have made no decisions as to how we intend to implement the account in our application. In particular, we have no concerns here about database transactions or asynchronous execution. For our purposes, this function gives a specification of the sequential behavior of the debit operation.</p>
+<p>In LXTS, we can put together such specifications for each operation, along with the corresponding means of invoking each operation on the real implementation and some information as to how we should generate arguments to the operation. Here is an example of such a contract, using <a href="https://fast-check.dev/">fast-check</a> to generate arguments:</p>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">defineContract</span><span class="p">,</span><span class="w"> </span><span class="nx">operationFor</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;lxts&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">fc</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;fast-check&quot;</span><span class="p">;</span>
+
+<span class="kd">interface</span><span class="w"> </span><span class="nx">Account</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">credit</span><span class="p">(</span><span class="nx">amount</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="ow">void</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">debit</span><span class="p">(</span><span class="nx">amount</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">boolean</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">    </span><span class="nx">available</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">number</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">operation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">operationFor</span><span class="o">&lt;</span><span class="nx">Account</span><span class="p">,</span><span class="w"> </span><span class="kt">number</span><span class="o">&gt;</span><span class="p">();</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">amount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">fc</span><span class="p">.</span><span class="nx">tuple</span><span class="p">(</span>
+<span class="w">    </span><span class="nx">fc</span><span class="p">.</span><span class="nx">integer</span><span class="p">({</span><span class="w"> </span><span class="nx">min</span><span class="o">:</span><span class="w"> </span><span class="kt">1</span><span class="p">,</span><span class="w"> </span><span class="nx">max</span><span class="o">:</span><span class="w"> </span><span class="kt">10_000</span><span class="w"> </span><span class="p">})</span>
+<span class="p">);</span>
+
+<span class="k">export</span><span class="w"> </span><span class="kd">const</span><span class="w"> </span><span class="nx">accountContract</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">defineContract</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">initial</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="mf">10</span><span class="nx">_000</span><span class="p">,</span>
+
+<span class="w">    </span><span class="nx">operations</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">credit</span><span class="o">:</span><span class="w"> </span><span class="kt">operation</span><span class="p">({</span>
+<span class="w">            </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="kt">amount</span><span class="p">,</span>
+
+<span class="w">            </span><span class="nx">execute</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">account</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">n</span><span class="p">])</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">account</span><span class="p">.</span><span class="nx">credit</span><span class="p">(</span><span class="nx">n</span><span class="p">),</span>
+
+<span class="w">            </span><span class="nx">transition</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">balance</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">n</span><span class="p">])</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
+<span class="w">                </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="kt">balance</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">n</span><span class="p">,</span>
+<span class="w">                </span><span class="nx">result</span><span class="o">:</span><span class="w"> </span><span class="kt">undefined</span><span class="p">,</span>
+<span class="w">            </span><span class="p">}),</span>
+<span class="w">        </span><span class="p">}),</span>
+
+<span class="w">        </span><span class="nx">debit</span><span class="o">:</span><span class="w"> </span><span class="kt">operation</span><span class="p">({</span>
+<span class="w">            </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="kt">amount</span><span class="p">,</span>
+
+<span class="w">            </span><span class="nx">execute</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">account</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">n</span><span class="p">])</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">account</span><span class="p">.</span><span class="nx">debit</span><span class="p">(</span><span class="nx">n</span><span class="p">),</span>
+
+<span class="w">            </span><span class="nx">transition</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">balance</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">n</span><span class="p">])</span><span class="w"> </span><span class="p">=&gt;</span>
+<span class="w">                </span><span class="nx">n</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nx">balance</span>
+<span class="w">                    </span><span class="o">?</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="kt">balance</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">n</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">}</span>
+<span class="w">                    </span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="kt">balance</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="o">:</span><span class="w"> </span><span class="kt">false</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="p">}),</span>
+
+<span class="w">        </span><span class="nx">available</span><span class="o">:</span><span class="w"> </span><span class="kt">operation</span><span class="p">({</span>
+<span class="w">            </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="kt">fc.constant</span><span class="p">([]</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="p">),</span>
+
+<span class="w">            </span><span class="nx">execute</span><span class="o">:</span><span class="w"> </span><span class="kt">account</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">account</span><span class="p">.</span><span class="nx">available</span><span class="p">(),</span>
+
+<span class="w">            </span><span class="nx">transition</span><span class="o">:</span><span class="w"> </span><span class="kt">balance</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span>
+<span class="w">                </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="kt">balance</span><span class="p">,</span>
+<span class="w">                </span><span class="nx">result</span><span class="o">:</span><span class="w"> </span><span class="kt">balance</span><span class="p">,</span>
+<span class="w">            </span><span class="p">}),</span>
+<span class="w">        </span><span class="p">}),</span>
+<span class="w">    </span><span class="p">},</span>
+
+<span class="w">    </span><span class="nx">observe</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">execute</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">account</span><span class="o">:</span><span class="w"> </span><span class="kt">Account</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">account</span><span class="p">.</span><span class="nx">available</span><span class="p">(),</span>
+<span class="w">        </span><span class="nx">expected</span><span class="o">:</span><span class="w"> </span><span class="kt">balance</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">balance</span><span class="p">,</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="p">});</span>
+</code></pre></div>
+
+
+<p>For each operation, <code>execute</code> describes how we invoke the operation on the real implementation, and <code>transition</code> gives its sequential semantics in terms of the abstract model. The optional <code>observe</code> section gives us a way to inspect the implementation after all of the operations have completed. This is useful, for example, in detecting incorrect changes to the balance resulting from operations which themselves return no value.</p>
+<p>Since we will be evaluating the transition functions repeatedly, and potentially considering several different continuations from the same model state, we ask that the transition functions be deterministic and free from side effects, including mutations of model values shared by different branches of the verification search.</p>
+<p>In a real application, the abstract model can often be considerably simpler than the representation of the application state in the database. For example, while the database representation of a payment reservation might include internal identifiers, timestamps for auditing purposes, and bookkeeping fields for background jobs, we might only be interested in modeling the amount of the reservation and whether it has been captured or released.</p>
+<h3>Writing a test with LXTS</h3>
+<p>Given a test fixture which produces an implementation of <code>Account</code> with an initial balance of 10,000 cents, we can make use of the contract in a Vitest test suite as follows:</p>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">testContract</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;lxts/vitest&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">accountContract</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;./account-contract&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">createAccountSetup</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;./account-fixture&quot;</span><span class="p">;</span>
+
+<span class="nx">testContract</span><span class="p">(</span><span class="s2">&quot;account&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">accountContract</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">setup</span><span class="o">:</span><span class="w"> </span><span class="kt">createAccountSetup</span><span class="p">(),</span>
+
+<span class="w">    </span><span class="nx">seed</span><span class="o">:</span><span class="w"> </span><span class="kt">0xc0ffee</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">maxSearchNodes</span><span class="o">:</span><span class="w"> </span><span class="kt">100_000</span><span class="p">,</span>
+
+<span class="w">    </span><span class="nx">sequential</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">runs</span><span class="o">:</span><span class="w"> </span><span class="kt">50</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">maxOperations</span><span class="o">:</span><span class="w"> </span><span class="kt">10</span><span class="p">,</span>
+<span class="w">    </span><span class="p">},</span>
+
+<span class="w">    </span><span class="nx">concurrent</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">runs</span><span class="o">:</span><span class="w"> </span><span class="kt">100</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">strategy</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;model-guided&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">maxPrepareOperations</span><span class="o">:</span><span class="w"> </span><span class="kt">3</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">maxOperationsPerWorker</span><span class="o">:</span><span class="w"> </span><span class="kt">4</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">scheduler</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;synchronized-start&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="p">},</span>
+
+<span class="w">    </span><span class="nx">scenario</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;competing withdrawals cannot overdraw&quot;</span><span class="p">,</span>
+
+<span class="w">            </span><span class="nx">workload</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nx">prepare</span><span class="o">:</span><span class="w"> </span><span class="p">[],</span>
+
+<span class="w">                </span><span class="nx">workers</span><span class="o">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                    </span><span class="p">[{</span><span class="w"> </span><span class="nx">operation</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;debit&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">7</span><span class="nx">_500</span><span class="p">]</span><span class="w"> </span><span class="p">}],</span>
+<span class="w">                    </span><span class="p">[{</span><span class="w"> </span><span class="nx">operation</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;debit&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="p">[</span><span class="mf">7</span><span class="nx">_500</span><span class="p">]</span><span class="w"> </span><span class="p">}],</span>
+<span class="w">                </span><span class="p">],</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="p">});</span>
+</code></pre></div>
+
+
+<p>The above registers tests for generated sequential workloads, generated concurrent workloads, and a particular concurrent scenario that we've specified by hand (corresponding to our original hand-written test). The <code>model-guided</code> strategy makes use of the model to choose operations whose relative ordering is likely to matter; I will describe the strategy in the next article.</p>
+<p>The test fixture could give us an in-memory implementation of the account, a repository backed by PostgreSQL, or a client which invokes operations on a locally running web service. For each workload, we need to set up a fresh instance of the application state consistent with the initial state given by the contract. Of course, within a given workload, all of the concurrent workers must be interacting with the same logical account, even if they are doing so through separate connections or instances of a client.</p>
+<p>We can use the same contract to test different implementations of the account, and there is no particular requirement that the implementation itself be written in TypeScript. For further examples of constructing contracts and fixtures, see the <a href="https://ethmcc.github.io/lxts/">LXTS documentation</a>.</p>
+<h2>Some limitations of the approach</h2>
+<p>There are a few things to keep in mind in deciding which interfaces of an application to test in this way and how to specify their behavior.</p>
+<p>First, there is the usual concern in specification-based testing about the correctness of the specification itself. Much of the value of giving an independent specification of an interface comes from the relative simplicity of the specification, and in particular from the ability to understand the specification without having to understand the details of the implementation. If in writing the sequential specification of an application we simply reimplement much of the application, we should not be particularly surprised if we have introduced many of the same defects into the specification.</p>
+<p>Second, we may have defects which are unobservable with respect to our choice of abstraction. For example, a defective implementation of a payment operation may produce duplicate audit records or emails while otherwise producing entirely correct results and changes to the state of the payments. We would not expect our verification procedure to detect such defects unless we have made some provision for observing the relevant behavior and have accounted for it in the specification.</p>
+<p>Third, we should give some consideration to whether linearizability is the correctness condition we actually want of a given interface. If, for example, we have an operation for reading from an eventually consistent replica, we may be quite happy with some behaviors of that operation which would violate the linearizability of the interface as a whole. Similarly, an operation in an asynchronous application which acknowledges the acceptance of some work need not be specified as having completed all of that work by the time it returns.</p>
+<p>Finally, a finite collection of successful tests does not establish that an implementation is linearizable. And since LXTS confines itself to histories of completed operations, there are other properties of concurrent software which it does not directly address, e.g. freedom from starvation or the eventual completion of work accepted by the application. 
+<!--[TODO]-->
+I plan to discuss some of these properties in a follow-up article.
+<!--I will discuss some of these properties in <a href="{filename}linearizability-temporal-logic-and-refinement.md">Linearizability, Temporal Logic, and Refinement</a>. --></p>
+<h2>The Practical Value of Executable Specifications</h2>
+<p>One of the reasons I find this approach to testing appealing is that, for many of the applications I have worked on, it is possible to give a quite simple account of the intended behavior of the application at the level of its interface, even where the implementation of the application is quite involved.</p>
+<p>Given such an account, it seems natural that we should be able to make use of it in automating our testing work, both in checking the results of our experiments and, to some extent, in determining what experiments we ought to do. There is a considerable amount of work in computer science on questions of this sort, and I think a lot of the ideas from that work can be made use of in the development of fairly ordinary application software.</p>
+<p>An interesting aspect of giving the testing library an executable specification is that we may also be able to use it in deciding what sorts of concurrent tests to perform. In the next article, 
+<!-- [TODO] <a href="{filename}generating-concurrent-workloads.md">Generating Concurrent Workloads from Sequential Specifications</a>,  -->
+I will consider this problem in the context of payment reservations and give an account of the model-guided generation strategy in LXTS.</p>
+<p>LXTS is presently in alpha. For those interested in experimenting with the library or reading more about the generation and verification procedures, I've made the documentation and initial releases available here:</p>
+<ul>
+<li><a href="https://ethmcc.github.io/lxts/" rel="external">LXTS documentation</a></li>
+<li><a href="https://ethmcc.github.io/lxts/quickstart/">Getting started</a></li>
+<li><a href="https://ethmcc.github.io/lxts/campaigns/">Generated testing campaigns</a></li>
+</ul>
+<h2>References</h2>
+<ul>
+<li>Herlihy, M. P., Wing, J. M. (1990). <a href="https://doi.org/10.1145/78969.78972">Linearizability: A Correctness Condition for Concurrent Objects.</a> ACM Transactions on Programming Languages and Systems, 12(3), 463–492.</li>
+<li>Claessen, K., Hughes, J. (2000). <a href="https://doi.org/10.1145/351240.351266">QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs.</a> ICFP.</li>
+</ul>
+<h2>In this series</h2>
+<p>This is the first article in <em>Testing Concurrency Through Sequential Semantics</em>.</p>
+<ol>
+<li><strong>Testing Concurrent Applications with Sequential Specifications</strong> (this article)
+<!-- [TODO] 2. <a href="../generating-concurrent-workloads">Generating Concurrent Workloads from Sequential Specifications</a> --></li>
+</ol>
+<p>with more to come. </p>
+<!-- 3. [The Mathematics of Linearizability Checking]({filename}mathematics-of-linearizability.md)
+4. [Commutativity and Semantic Contention]({filename}commutativity-and-semantic-contention.md)
+5. [Concurrent Property-Based Testing: A Survey of Existing Approaches]({filename}concurrent-property-based-testing-survey.md)
+6. [Linearizability, Temporal Logic, and Refinement]({filename}linearizability-temporal-logic-and-refinement.md) -->
+    </section>
+
+
+    <p class="Article-tags">tagged in
+      <a href="../tag/typescript.html">typescript</a>
+      <a href="../tag/concurrency.html">concurrency</a>
+      <a href="../tag/property-based-testing.html">property-based testing</a>
+      <a href="../tag/linearizability.html">linearizability</a>
+      <a href="../tag/lxts.html">lxts</a>
+      <a href="../tag/testing-concurrency-through-sequential-semantics-series.html">testing concurrency through sequential semantics series</a>
+    </p>
+
+  </article>
+</div>
+<div id="progress" class="Progress"></div>
+      </div>
+    </div>
+
+<footer class="Site-footer">
+  <div class="u-separator"></div>
+</footer>
+  <script src="../theme/webassets-external/d25734465c6073ad0c9cfd9a468e4ca9_progress.js"></script>
+
+  <script src="../theme/webassets-external/74feef3de78375d60f02c0877037635e_article.js"></script>
+  </body>
+</html>
