@@ -1158,6 +1158,7 @@ figcaption {
 
 .handwritten-greeting {
   position: relative;
+  container-type: inline-size;
   width: 100%;
   max-width: 360px;
   margin: 1.5em 0;
@@ -1188,11 +1189,15 @@ figcaption {
   right: 0;
   bottom: 0;
   left: 0;
-  display: flex;
+  width: auto;
+  display: grid;
   align-items: center;
   color: transparent;
-  font-size: max(1rem, min(3vw, 2rem));
+  font-size: max(0.75rem, min(8cqw, 2rem));
   white-space: nowrap;
+  text-align: justify;
+  -moz-text-align-last: justify;
+       text-align-last: justify;
   z-index: 1;
 }
 
