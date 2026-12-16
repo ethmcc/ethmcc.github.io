@@ -58,7 +58,7 @@
 
 
 <p>Using the package is simple. The class by default accepts input sudoku puzzles formatted as 2D arrays of digits between <code>1-9</code>, with <code>0</code> representing a blanks:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Here&#39;s a sample sudoku puzzle</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># Here's a sample sudoku puzzle</span>
 <span class="n">grid</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
     <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span>
@@ -80,7 +80,7 @@
 
 <p>Sudoku() returns a generator holding all the possible solutions.</p>
 <div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">solution</span> <span class="ow">in</span> <span class="n">solutions</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;----</span><span class="se">\n</span><span class="s2">Solution:</span><span class="se">\n</span><span class="s2">----&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"----</span><span class="se">\n</span><span class="s2">Solution:</span><span class="se">\n</span><span class="s2">----"</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">solution</span><span class="p">)</span>
 </code></pre></div>
 
@@ -125,11 +125,11 @@ Solution:
 just the traditional sudoku ruleset.</p>
 <p>But variant constraints can make this fun! Let's use the king
 and knight "chess sudoku" rules and add a consecutive rule:</p>
-<div class="highlight"><pre><span></span><code><span class="n">solutions</span> <span class="o">=</span> <span class="n">Sudoku</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="s2">&quot;king&quot;</span><span class="p">,</span> <span class="s2">&quot;knight&quot;</span><span class="p">,</span> <span class="s2">&quot;consecutive&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">solutions</span> <span class="o">=</span> <span class="n">Sudoku</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="s2">"king"</span><span class="p">,</span> <span class="s2">"knight"</span><span class="p">,</span> <span class="s2">"consecutive"</span><span class="p">)</span>
 
 <span class="c1"># Printing out and numbering all the solutions:</span>
 <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">solution</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">solutions</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;----</span><span class="se">\n</span><span class="s2">Solution #</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">:</span><span class="se">\n</span><span class="s2">----&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"----</span><span class="se">\n</span><span class="s2">Solution #</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">:</span><span class="se">\n</span><span class="s2">----"</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">solution</span><span class="p">)</span>
 </code></pre></div>
 
@@ -241,7 +241,7 @@ Solution<span class="w"> </span><span class="c1">#7:</span>
 <p>The solutions are returned as Sudoku objects, the Sudoku <code>__str__</code> 
 dunder method formats them nicely for printing, but they can also 
 be converted back into a 2D grid list using <code>.to_grid()</code>: </p>
-<div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;----</span><span class="se">\n</span><span class="s2">A solution grid:</span><span class="se">\n</span><span class="s2">----&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">"----</span><span class="se">\n</span><span class="s2">A solution grid:</span><span class="se">\n</span><span class="s2">----"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">solutions</span><span class="o">.</span><span class="n">to_grid</span><span class="p">())</span>
 </code></pre></div>
 
@@ -271,22 +271,22 @@ which uses Knuth's efficient algorithm X behind the scenes, you can use
 it for all kinds of other combinatorial problems:</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">n_queens_problem</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">8</span><span class="p">):</span>
     <span class="n">constraints</span> <span class="o">=</span> <span class="p">{</span>
-        <span class="p">(</span><span class="s2">&quot;queen_on_position&quot;</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span> <span class="p">(</span>
-            <span class="p">(</span><span class="s2">&quot;queen_on_rank&quot;</span><span class="p">,</span> <span class="n">i</span><span class="p">),</span>
-            <span class="p">(</span><span class="s2">&quot;queen_on_file&quot;</span><span class="p">,</span> <span class="n">j</span><span class="p">),</span>
-            <span class="p">(</span><span class="s2">&quot;queen_on_backward_diag&quot;</span><span class="p">,</span> <span class="n">i</span> <span class="o">-</span> <span class="n">j</span> <span class="o">+</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span>
-            <span class="p">(</span><span class="s2">&quot;queen_on_forward_diag&quot;</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="p">),</span>
+        <span class="p">(</span><span class="s2">"queen_on_position"</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span> <span class="p">(</span>
+            <span class="p">(</span><span class="s2">"queen_on_rank"</span><span class="p">,</span> <span class="n">i</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"queen_on_file"</span><span class="p">,</span> <span class="n">j</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"queen_on_backward_diag"</span><span class="p">,</span> <span class="n">i</span> <span class="o">-</span> <span class="n">j</span> <span class="o">+</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"queen_on_forward_diag"</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="p">),</span>
         <span class="p">)</span>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
     <span class="p">}</span>
     <span class="k">return</span> <span class="n">SMC</span><span class="p">(</span>
-        <span class="n">constraints</span><span class="p">,</span> <span class="n">must_satisfy</span><span class="o">=</span><span class="p">[(</span><span class="n">r</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">&quot;queen_on_rank&quot;</span><span class="p">,</span> <span class="s2">&quot;queen_on_file&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">)]</span>
+        <span class="n">constraints</span><span class="p">,</span> <span class="n">must_satisfy</span><span class="o">=</span><span class="p">[(</span><span class="n">r</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"queen_on_rank"</span><span class="p">,</span> <span class="s2">"queen_on_file"</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">)]</span>
     <span class="p">)</span>
 
 
 <span class="n">N</span> <span class="o">=</span> <span class="mi">8</span>
 <span class="nb">print</span><span class="p">(</span>
-    <span class="sa">f</span><span class="s2">&quot;----</span><span class="se">\n</span><span class="s2">Found </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">n_queens_problem</span><span class="p">(</span><span class="n">N</span><span class="p">))</span><span class="si">}</span><span class="s2"> solutions to the </span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2"> queens problem&quot;</span>
+    <span class="sa">f</span><span class="s2">"----</span><span class="se">\n</span><span class="s2">Found </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">n_queens_problem</span><span class="p">(</span><span class="n">N</span><span class="p">))</span><span class="si">}</span><span class="s2"> solutions to the </span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2"> queens problem"</span>
 <span class="p">)</span>
 </code></pre></div>
 

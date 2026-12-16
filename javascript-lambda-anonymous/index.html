@@ -68,9 +68,9 @@ are <em>value types</em>. For value types, we get the following behavior as one 
 <span class="kc">true</span>
 <span class="o">&gt;</span><span class="w"> </span><span class="mf">2</span><span class="o">+</span><span class="mf">2</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">4</span>
 <span class="kc">true</span>
-<span class="o">&gt;</span><span class="w"> </span><span class="s1">&#39;four&#39;</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">&#39;four&#39;</span>
+<span class="o">&gt;</span><span class="w"> </span><span class="s1">'four'</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'four'</span>
 <span class="kc">true</span>
-<span class="o">&gt;</span><span class="w"> </span><span class="s1">&#39;f&#39;</span><span class="o">+</span><span class="s1">&#39;our&#39;</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">&#39;four&#39;</span>
+<span class="o">&gt;</span><span class="w"> </span><span class="s1">'f'</span><span class="o">+</span><span class="s1">'our'</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s1">'four'</span>
 <span class="kc">true</span>
 </code></pre></div>
 
@@ -120,7 +120,7 @@ identifier:</p>
 <div class="highlight"><pre><span></span><code><span class="o">&gt;</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nx">fooVar</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">foo</span><span class="w"> </span><span class="p">(</span><span class="nx">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nx">x</span><span class="o">+</span><span class="nx">x</span><span class="w"> </span><span class="p">};</span>
 <span class="kc">undefined</span>
 <span class="o">&gt;</span><span class="w"> </span><span class="nx">fooVar</span><span class="p">.</span><span class="nx">name</span><span class="p">;</span>
-<span class="s1">&#39;foo&#39;</span>
+<span class="s1">'foo'</span>
 <span class="o">&gt;</span><span class="w"> </span><span class="nx">foo</span><span class="p">(</span><span class="mf">2</span><span class="p">);</span>
 <span class="nx">Uncaught</span><span class="w"> </span><span class="ne">ReferenceError</span><span class="o">:</span><span class="w"> </span><span class="nx">foo</span><span class="w"> </span><span class="nx">is</span><span class="w"> </span><span class="nx">not</span><span class="w"> </span><span class="nx">defined</span>
 </code></pre></div>
@@ -150,7 +150,7 @@ constructed, even works for arrow functions: </p>
 <div class="highlight"><pre><span></span><code><span class="o">&gt;</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nx">foo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">x</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="nx">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">x</span><span class="p">};</span>
 <span class="kc">undefined</span>
 <span class="o">&gt;</span><span class="w"> </span><span class="nx">foo</span><span class="p">.</span><span class="nx">name</span><span class="p">;</span>
-<span class="s1">&#39;foo&#39;</span>
+<span class="s1">'foo'</span>
 <span class="o">&gt;</span><span class="w"> </span><span class="nx">foo</span><span class="p">(</span><span class="mf">2</span><span class="p">);</span>
 <span class="mf">4</span>
 </code></pre></div>
@@ -160,8 +160,8 @@ constructed, even works for arrow functions: </p>
 <code>fooVar</code>, rest assured we can have genuinely <em>“named anonymous functions”</em> in JavaScript: </p>
 <div class="highlight"><pre><span></span><code><span class="o">&gt;</span><span class="w"> </span><span class="mf">0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">foo</span><span class="w"> </span><span class="p">(</span><span class="nx">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="k">return</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">(</span><span class="mf">2</span><span class="p">);</span>
 <span class="mf">4</span>
-<span class="o">&gt;</span><span class="w"> </span><span class="s2">&quot;this function is named &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">foo</span><span class="w"> </span><span class="p">(</span><span class="nx">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="k">return</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">x</span><span class="p">}</span><span class="w"> </span><span class="p">.</span><span class="w"> </span><span class="nx">name</span><span class="p">;</span>
-<span class="s2">&quot;this function is named foo&quot;</span>
+<span class="o">&gt;</span><span class="w"> </span><span class="s2">"this function is named "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="nx">foo</span><span class="w"> </span><span class="p">(</span><span class="nx">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="k">return</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">x</span><span class="p">}</span><span class="w"> </span><span class="p">.</span><span class="w"> </span><span class="nx">name</span><span class="p">;</span>
+<span class="s2">"this function is named foo"</span>
 <span class="o">&gt;</span><span class="w"> </span><span class="nx">foo</span><span class="p">(</span><span class="mf">2</span><span class="p">);</span>
 <span class="nx">Uncaught</span><span class="w"> </span><span class="ne">ReferenceError</span><span class="o">:</span><span class="w"> </span><span class="nx">foo</span><span class="w"> </span><span class="nx">is</span><span class="w"> </span><span class="nx">not</span><span class="w"> </span><span class="nx">defined</span>
 </code></pre></div>

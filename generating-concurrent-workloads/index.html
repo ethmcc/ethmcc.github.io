@@ -53,12 +53,12 @@
 <p>A workload we might construct for this purpose consists of a sequential preparation phase in which we create a reservation, followed by a concurrent phase:</p>
 <div class="highlight"><pre><span></span><code>Preparation:
 
-    reserve(&quot;payment-1&quot;, 100)
+    reserve("payment-1", 100)
 
 Concurrent execution:
 
-    Worker A: capture(&quot;payment-1&quot;)
-    Worker B: release(&quot;payment-1&quot;)
+    Worker A: capture("payment-1")
+    Worker B: release("payment-1")
 </code></pre></div>
 
 
@@ -103,8 +103,8 @@ Concurrent execution:
 </table>
 <p>For an initial balance of 1,000 dollars, the ordering of the withdrawals does not affect their respective results or the resulting state of the account. However, when the initial balance is 100 dollars, the result of each withdrawal depends on whether it is performed first or second.</p>
 <p>We can think of the latter situation as exhibiting some degree of contention at the level of the semantics of the operations. This is a different notion of contention than the one we ordinarily discuss in the context of implementing concurrent software, where we might be concerned with operations contending for a lock or modifying the same database row. We are interested here in how the operations interfere with one another in the abstract model, and in particular how their observable behavior depends on their ordering.</p>
-<p>I will use the term <em>semantic contention</em> in this sense throughout the article. The notion is closely related to several well-established notions of commutativity and interference in the literature. I will give a more mathematical account of these relationships in a future article
-<!--[TODO] in <a href="../commutativity-and-semantic-contention">Commutativity and Semantic Contention</a>-->.</p>
+<p>I will use the term <em>semantic contention</em> in this sense throughout the article. The notion is closely related to several well-established notions of commutativity and interference in the literature. I will give a more mathematical account of these relationships in a future article.
+<!--[TODO] in <a href="../commutativity-and-semantic-contention">Commutativity and Semantic Contention</a>.--></p>
 <p>Notice that semantic contention between two operations depends not only on the operations and their arguments, but also on the state of the model. So if we want to make use of this idea in generating workloads, we should also give some attention to the generation of interesting preparation operations.</p>
 <h3>Model-guided generation in LXTS</h3>
 <p>The model-guided generation strategy in LXTS makes use of the executable sequential specification to discover these sorts of interactions. Roughly, the procedure is as follows:</p>
@@ -151,7 +151,7 @@ Concurrent execution:
 <p>There are several ways we might go about arranging this in a test. If we were writing a test specifically for this defect, we could modify the implementation to allow the test to synchronize the workers at the point between the read and the write. However, in the context of generating general-purpose tests at the interface of an application, it would be nice to obtain interesting executions without having to instrument the implementation in this way.</p>
 <p>LXTS provides a synchronized-start scheduler, with which we can arrange for the workers to begin their operations together. There is also an optional feedback-directed execution policy, which attempts to make use of information obtained from one execution of a workload in arranging further executions of that workload.</p>
 <p>For example, using the <code>accountContract</code> and <code>createAccountSetup</code> fixture from <a href="../testing-concurrency-through-sequential-semantics">the introductory article</a>:</p>
-<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">checkContract</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;lxts&quot;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">checkContract</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"lxts"</span><span class="p">;</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">campaign</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">checkContract</span><span class="p">(</span><span class="nx">accountContract</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">setup</span><span class="o">:</span><span class="w"> </span><span class="kt">createAccountSetup</span><span class="p">(),</span>
@@ -159,10 +159,10 @@ Concurrent execution:
 <span class="w">    </span><span class="nx">seed</span><span class="o">:</span><span class="w"> </span><span class="kt">0xc0ffee</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">runs</span><span class="o">:</span><span class="w"> </span><span class="kt">100</span><span class="p">,</span>
 
-<span class="w">    </span><span class="nx">strategy</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;model-guided&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">strategy</span><span class="o">:</span><span class="w"> </span><span class="s2">"model-guided"</span><span class="p">,</span>
 
 <span class="w">    </span><span class="nx">policy</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;feedback-directed&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="s2">"feedback-directed"</span><span class="p">,</span>
 <span class="w">        </span><span class="nx">maxRetries</span><span class="o">:</span><span class="w"> </span><span class="kt">4</span><span class="p">,</span>
 <span class="w">        </span><span class="nx">delayStepMs</span><span class="o">:</span><span class="w"> </span><span class="kt">1</span><span class="p">,</span>
 <span class="w">        </span><span class="nx">maxDelayMs</span><span class="o">:</span><span class="w"> </span><span class="kt">4</span><span class="p">,</span>
@@ -187,14 +187,14 @@ Concurrent execution:
 <div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nx">deserializeHistory</span><span class="p">,</span>
 <span class="w">    </span><span class="nx">verifyHistory</span><span class="p">,</span>
-<span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;lxts&quot;</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"lxts"</span><span class="p">;</span>
 
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">readFile</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;node:fs/promises&quot;</span><span class="p">;</span>
-<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">accountContract</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;./account-contract&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">readFile</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"node:fs/promises"</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">accountContract</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">"./account-contract"</span><span class="p">;</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">serialized</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">readFile</span><span class="p">(</span>
-<span class="w">    </span><span class="s2">&quot;failing-history.json&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;utf8&quot;</span>
+<span class="w">    </span><span class="s2">"failing-history.json"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"utf8"</span>
 <span class="p">);</span>
 
 <span class="kd">const</span><span class="w"> </span><span class="nx">history</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">deserializeHistory</span><span class="p">(</span><span class="nx">serialized</span><span class="p">);</span>

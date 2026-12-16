@@ -55,16 +55,16 @@
 
 
 <p>To configure your shell to use <code>pyenv</code> automatically as you navigate directories, you need to initialize both <code>pyenv</code> and <code>pyenv-virtualenv</code> each time you start a shell. Here's how I configured my <code>.zshrc</code> config file:</p>
-<div class="highlight"><pre><span></span><code>%<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;eval &quot;$(pyenv init -)&quot;&#39;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.zshrc
-%<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">&#39;eval &quot;$(pyenv virtualenv-init -)&quot;&#39;</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.zshrc
+<div class="highlight"><pre><span></span><code>%<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'eval "$(pyenv init -)"'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.zshrc
+%<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'eval "$(pyenv virtualenv-init -)"'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.zshrc
 </code></pre></div>
 
 
 <hr>
 <h3>Setting the global Python version</h3>
 <p>You'll want to install the latest version of Python and set it as your global Python installation. When I wrote this, the latest Python stable release was 3.8.3:</p>
-<div class="highlight"><pre><span></span><code>pyenv<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;3.8.3&#39;</span>
-pyenv<span class="w"> </span>global<span class="w"> </span><span class="s1">&#39;3.8.3&#39;</span>
+<div class="highlight"><pre><span></span><code>pyenv<span class="w"> </span>install<span class="w"> </span><span class="s1">'3.8.3'</span>
+pyenv<span class="w"> </span>global<span class="w"> </span><span class="s1">'3.8.3'</span>
 </code></pre></div>
 
 

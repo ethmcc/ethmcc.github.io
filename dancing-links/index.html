@@ -125,7 +125,7 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">_make_choice</span><span class="p">(</span><span class="n">choice</span><span class="p">)</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">it</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dancing_links</span><span class="p">()</span>
         <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
-            <span class="c1"># If we can&#39;t make all the initial choices, puzzle is unsolveable.</span>
+            <span class="c1"># If we can't make all the initial choices, puzzle is unsolveable.</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">it</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(())</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -159,7 +159,7 @@
 find all the solutions.</p>
 <p>The only important optimization is Knuth's "S heuristic":</p>
 <div class="highlight"><pre><span></span><code>    When choosing a new unsatisfied column, we always pick
-    the column with the fewest number of 1&#39;s (constraint
+    the column with the fewest number of 1's (constraint
     with the fewest number of choices).
 </code></pre></div>
 

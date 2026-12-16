@@ -102,10 +102,10 @@ Prelude&gt;
 
 
 <p>What does <code>condFlipWord</code> do? Well, it takes an <code>Int</code> and outputs a monadic <code>String</code>, or rather, a function from <code>String</code> to <code>String</code>. Looking at the logic of <code>isLong</code> and <code>condRev</code> it's easy to see what their Kleisli composition does:</p>
-<div class="highlight"><pre><span></span><code><span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="n">condFlipWord</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="s">&quot;jumping&quot;</span>
-<span class="s">&quot;gnipmuj&quot;</span>
-<span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="n">condFlipWord</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="s">&quot;jumping&quot;</span>
-<span class="s">&quot;jumping&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="n">condFlipWord</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="s">"jumping"</span>
+<span class="s">"gnipmuj"</span>
+<span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="n">condFlipWord</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="s">"jumping"</span>
+<span class="s">"jumping"</span>
 </code></pre></div>
 
 
@@ -113,8 +113,8 @@ Prelude&gt;
 <p>It will be helpful to use the library function <code>words</code>. Let's check its type and play around with it:</p>
 <div class="highlight"><pre><span></span><code><span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">:</span><span class="n">t</span><span class="w"> </span><span class="n">words</span>
 <span class="nf">words</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="p">[</span><span class="kt">String</span><span class="p">]</span>
-<span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="n">words</span><span class="w"> </span><span class="s">&quot;this is a sentence&quot;</span>
-<span class="p">[</span><span class="s">&quot;this&quot;</span><span class="p">,</span><span class="s">&quot;is&quot;</span><span class="p">,</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="s">&quot;sentence&quot;</span><span class="p">]</span>
+<span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="n">words</span><span class="w"> </span><span class="s">"this is a sentence"</span>
+<span class="p">[</span><span class="s">"this"</span><span class="p">,</span><span class="s">"is"</span><span class="p">,</span><span class="s">"a"</span><span class="p">,</span><span class="s">"sentence"</span><span class="p">]</span>
 </code></pre></div>
 
 
@@ -131,8 +131,8 @@ Prelude&gt;
 <span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">:</span><span class="n">t</span><span class="w"> </span><span class="n">condFlipWords</span>
 <span class="nf">condFlipWords</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="p">[[</span><span class="n">a</span><span class="p">]]</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="p">[[</span><span class="n">a</span><span class="p">]]</span>
 
-<span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="n">condFlipWords</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="p">(</span><span class="n">words</span><span class="w"> </span><span class="s">&quot;this is a sentence&quot;</span><span class="p">)</span>
-<span class="p">[</span><span class="s">&quot;this&quot;</span><span class="p">,</span><span class="s">&quot;is&quot;</span><span class="p">,</span><span class="s">&quot;a&quot;</span><span class="p">,</span><span class="s">&quot;ecnetnes&quot;</span><span class="p">]</span>
+<span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="n">condFlipWords</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="p">(</span><span class="n">words</span><span class="w"> </span><span class="s">"this is a sentence"</span><span class="p">)</span>
+<span class="p">[</span><span class="s">"this"</span><span class="p">,</span><span class="s">"is"</span><span class="p">,</span><span class="s">"a"</span><span class="p">,</span><span class="s">"ecnetnes"</span><span class="p">]</span>
 </code></pre></div>
 
 
@@ -141,7 +141,7 @@ Prelude&gt;
 <p>We just have to be careful about the position of arguments and where we apply the compositions:</p>
 <div class="highlight"><pre><span></span><code><span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">:</span><span class="n">t</span><span class="w"> </span><span class="n">condFlipWords</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="n">words</span>
 <span class="o">&lt;</span><span class="n">interactive</span><span class="o">&gt;:</span><span class="mi">1</span><span class="kt">:</span><span class="mi">17</span><span class="kt">:</span><span class="w"> </span><span class="ne">error</span><span class="kt">:</span>
-<span class="w">    </span><span class="err">•</span><span class="w"> </span><span class="kt">Couldn&#39;t</span><span class="w"> </span><span class="n">match</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="err">‘</span><span class="p">[</span><span class="kt">String</span><span class="p">]</span><span class="err">’</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="err">‘</span><span class="kt">Int</span><span class="err">’</span>
+<span class="w">    </span><span class="err">•</span><span class="w"> </span><span class="kt">Couldn't</span><span class="w"> </span><span class="n">match</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="err">‘</span><span class="p">[</span><span class="kt">String</span><span class="p">]</span><span class="err">’</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="err">‘</span><span class="kt">Int</span><span class="err">’</span>
 
 <span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">:</span><span class="n">t</span><span class="w"> </span><span class="n">flip</span><span class="w"> </span><span class="n">condFlipWords</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="n">words</span>
 <span class="nf">flip</span><span class="w"> </span><span class="n">condFlipWords</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="n">words</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Int</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="p">[[</span><span class="kt">Char</span><span class="p">]]</span>
@@ -151,7 +151,7 @@ Prelude&gt;
 <p>Great! We also need to <code>unwords</code> it to get back from <code>[[Char]]</code> (i.e. <code>[String]</code>) to <code>String</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">:</span><span class="n">t</span><span class="w"> </span><span class="n">unwords</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="p">(</span><span class="n">flip</span><span class="w"> </span><span class="n">condFlipWords</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="n">words</span><span class="p">)</span>
 <span class="o">&lt;</span><span class="n">interactive</span><span class="o">&gt;:</span><span class="mi">1</span><span class="kt">:</span><span class="mi">12</span><span class="kt">:</span><span class="w"> </span><span class="ne">error</span><span class="kt">:</span>
-<span class="w">    </span><span class="err">•</span><span class="w"> </span><span class="kt">Couldn&#39;t</span><span class="w"> </span><span class="n">match</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="err">‘</span><span class="kt">Int</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="p">[[</span><span class="kt">Char</span><span class="p">]]</span><span class="err">’</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="err">‘</span><span class="p">[</span><span class="kt">String</span><span class="p">]</span><span class="err">’</span>
+<span class="w">    </span><span class="err">•</span><span class="w"> </span><span class="kt">Couldn't</span><span class="w"> </span><span class="n">match</span><span class="w"> </span><span class="kr">type</span><span class="w"> </span><span class="err">‘</span><span class="kt">Int</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="p">[[</span><span class="kt">Char</span><span class="p">]]</span><span class="err">’</span><span class="w"> </span><span class="n">with</span><span class="w"> </span><span class="err">‘</span><span class="p">[</span><span class="kt">String</span><span class="p">]</span><span class="err">’</span>
 </code></pre></div>
 
 
@@ -179,8 +179,8 @@ Prelude&gt;
 
 
 <p>Here's the final behavior of our function:</p>
-<div class="highlight"><pre><span></span><code><span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="n">flipWords</span><span class="w"> </span><span class="s">&quot;this is a sentence&quot;</span>
-<span class="s">&quot;this is a ecnetnes&quot;</span>
+<div class="highlight"><pre><span></span><code><span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="n">flipWords</span><span class="w"> </span><span class="s">"this is a sentence"</span>
+<span class="s">"this is a ecnetnes"</span>
 </code></pre></div>
 
 
