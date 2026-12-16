@@ -286,12 +286,12 @@ Worker B:                        |-- debit(120) --|
 <p>Finally, a finite collection of successful tests does not establish that an implementation is linearizable. And since LXTS confines itself to histories of completed operations, there are other properties of concurrent software which it does not directly address, e.g. freedom from starvation or the eventual completion of work accepted by the application. 
 <!--[TODO]-->
 I plan to discuss some of these properties in a follow-up article.
-<!--I will discuss some of these properties in <a href="{filename}linearizability-temporal-logic-and-refinement.md">Linearizability, Temporal Logic, and Refinement</a>. --></p>
+<!--I will discuss some of these properties in <a href="../linearizability-temporal-logic-and-refinement">Linearizability, Temporal Logic, and Refinement</a>. --></p>
 <h2>The Practical Value of Executable Specifications</h2>
 <p>One of the reasons I find this approach to testing appealing is that, for many of the applications I have worked on, it is possible to give a quite simple account of the intended behavior of the application at the level of its interface, even where the implementation of the application is quite involved.</p>
 <p>Given such an account, it seems natural that we should be able to make use of it in automating our testing work, both in checking the results of our experiments and, to some extent, in determining what experiments we ought to do. There is a considerable amount of work in computer science on questions of this sort, and I think a lot of the ideas from that work can be made use of in the development of fairly ordinary application software.</p>
 <p>An interesting aspect of giving the testing library an executable specification is that we may also be able to use it in deciding what sorts of concurrent tests to perform. In the next article, 
-<a href="{filename}generating-concurrent-workloads.md">Generating Concurrent Workloads from Sequential Specifications</a>, 
+<a href="../generating-concurrent-workloads">Generating Concurrent Workloads from Sequential Specifications</a>, 
 I will consider this problem in the context of payment reservations and give an account of the model-guided generation strategy in LXTS.</p>
 <p>LXTS is presently in alpha. For those interested in experimenting with the library or reading more about the generation and verification procedures, I've made the documentation and initial releases available here:</p>
 <ul>
@@ -311,10 +311,10 @@ I will consider this problem in the context of payment reservations and give an 
 <li><a href="../generating-concurrent-workloads">Generating Concurrent Workloads from Sequential Specifications</a></li>
 </ol>
 <p>with more to come. </p>
-<!-- 3. [The Mathematics of Linearizability Checking]({filename}mathematics-of-linearizability.md)
-4. [Commutativity and Semantic Contention]({filename}commutativity-and-semantic-contention.md)
-5. [Concurrent Property-Based Testing: A Survey of Existing Approaches]({filename}concurrent-property-based-testing-survey.md)
-6. [Linearizability, Temporal Logic, and Refinement]({filename}linearizability-temporal-logic-and-refinement.md) -->
+<!-- 3. [The Mathematics of Linearizability Checking](../mathematics-of-linearizability)
+4. [Commutativity and Semantic Contention](../commutativity-and-semantic-contention)
+5. [Concurrent Property-Based Testing: A Survey of Existing Approaches](../concurrent-property-based-testing-survey)
+6. [Linearizability, Temporal Logic, and Refinement](../linearizability-temporal-logic-and-refinement) -->
     </section>
 
 
