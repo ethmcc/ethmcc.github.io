@@ -189,6 +189,24 @@ body {
   hyphens: auto;
 }
 
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.3em 0;
+}
+
+th:not([align]) {
+  text-align: left;
+}
+
+th + th,
+td + td {
+  padding-left: max(0.75em, min(4vw, 2em));
+}
+
 /* headers */
 h1,
 h2,
