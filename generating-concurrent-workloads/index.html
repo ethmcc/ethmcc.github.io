@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title> Generating Concurrent Workloads from Sequential Specifications >ethmcc </title>
+    <meta name="author" content="Ethan McCarthy">
+    <meta property="description" content="Using the sequential semantics of an application to generate interesting concurrent tests, with preliminary results from PostgreSQL-backed payment services.">
+    <meta name="viewport" content="width=device-width, initial-scale=0.85">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <meta property="og:title" content=" Generating Concurrent Workloads from Sequential Specifications ">
+    <meta property="og:description" content=" Using the sequential semantics of an application to generate interesting concurrent tests, with preliminary results from PostgreSQL-backed payment services. ">
+    <meta property="og:image" content="https://ethmcc.github.io/images/vert10.jpg"/>
+    <meta property="og:url" content=" ../generating-concurrent-workloads ">
+
+    <link rel="stylesheet" href="../theme/css/style.min.css?2b818a7c">
+  </head>
+  
+  <body class="Site">
+<header class="Site-header">
+  <nav class="Nav">
+    <div class="Nav-home">
+      <a href="..">>ethmcc</a>
+    </div>
+    <div class="Nav-sections">
+      <a class="Nav-section Nav-section--active" href="../archives">/posts</a>
+      <a class="Nav-section " href="../projects">/projects</a>
+      <a class="Nav-section " href="../resume">/resume</a>
+    </div>
+  </nav>
+  <div class="u-separator"></div>
+</header>
+    <div class="Site-content">
+      <div class="u-container">
+<div class="Page">
+  <nav class="Article-toc" aria-label="Table of contents" hidden>
+    <div class="Article-toc-scroll">
+      <p class="Article-toc-title">On this page</p>
+      <ol class="Article-toc-list"></ol>
+    </div>
+  </nav>
+  <article role="main" class="Article">
+    <h1 class="Article-title"> Generating Concurrent Workloads from Sequential Specifications</h1>
+    <div class="Article-meta">
+      <time datetime="2026-12-15" class="Article-date">Dec 15, 2026</time>
+    </div>
+
+    <section class="Article-content">
+        <p>In <a href="../testing-concurrency-through-sequential-semantics">Testing Concurrent Applications with Sequential Specifications</a>, I described a means of testing concurrent application software by giving a specification of its sequential behavior. In particular, given the invocations, completions and results of a collection of operations, we can search for a sequential ordering which respects the real-time precedence of the operations and accounts for their observed results. This gives us a fairly general correctness condition for the executions we obtain in our tests.</p>
+<p>There is a separate question of how we ought to go about obtaining those executions. Given a fairly large application interface, there may be quite a lot of choices as to the operations we execute, their arguments, and the state of the application at the time we execute them. Some of these choices will be considerably more interesting than others. In developing <a href="https://ethmcc.github.io/lxts/">LXTS</a>, a library for property-based testing of concurrent TypeScript applications, I've been exploring how we can make use of the sequential specification itself in making some of these choices.</p>
+<p>It is useful to distinguish two aspects of the problem. We would like to generate collections of operations which are likely to interfere with one another in interesting ways, and we would also like to arrange for the executions of those operations to overlap in ways which expose defects in their implementations. The information we have about the abstract semantics of the operations is of more direct use in addressing the first of these problems.</p>
+<h2>Generating interesting concurrent workloads</h2>
+<p>Consider an application which provides operations for reserving some funds, capturing a reservation, and releasing a reservation. A test case in which we concurrently attempt to capture two different, nonexistent reservations is probably of little interest to us. On the other hand, we would be quite interested in testing what happens when we attempt to capture and release the same reservation concurrently.</p>
+<p>A workload we might construct for this purpose consists of a sequential preparation phase in which we create a reservation, followed by a concurrent phase:</p>
+<div class="highlight"><pre><span></span><code>Preparation:
+
+    reserve(&quot;payment-1&quot;, 100)
+
+Concurrent execution:
+
+    Worker A: capture(&quot;payment-1&quot;)
+    Worker B: release(&quot;payment-1&quot;)
+</code></pre></div>
+
+
+<p>In generating such workloads, it would be useful to have some general means of characterizing what makes this particular interaction interesting. We would like to obtain workloads of this sort without having to explicitly specify to the testing framework that captures and releases of the same reservation are worth exercising concurrently.</p>
+<h3>Semantic contention</h3>
+<p>Suppose we have an operation for withdrawing money from an account which returns whether or not the withdrawal succeeded, leaving the balance unchanged if there are insufficient funds. Consider the results of performing two withdrawals of 75 dollars in both sequential orders, for two different initial balances:</p>
+<table>
+<thead>
+<tr>
+<th>Initial balance</th>
+<th>First operation</th>
+<th>Second operation</th>
+<th>Final balance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$1,000</td>
+<td>A succeeds</td>
+<td>B succeeds</td>
+<td>$850</td>
+</tr>
+<tr>
+<td>$1,000</td>
+<td>B succeeds</td>
+<td>A succeeds</td>
+<td>$850</td>
+</tr>
+<tr>
+<td>$100</td>
+<td>A succeeds</td>
+<td>B fails</td>
+<td>$25</td>
+</tr>
+<tr>
+<td>$100</td>
+<td>B succeeds</td>
+<td>A fails</td>
+<td>$25</td>
+</tr>
+</tbody>
+</table>
+<p>For an initial balance of 1,000 dollars, the ordering of the withdrawals does not affect their respective results or the resulting state of the account. However, when the initial balance is 100 dollars, the result of each withdrawal depends on whether it is performed first or second.</p>
+<p>We can think of the latter situation as exhibiting some degree of contention at the level of the semantics of the operations. This is a different notion of contention than the one we ordinarily discuss in the context of implementing concurrent software, where we might be concerned with operations contending for a lock or modifying the same database row. We are interested here in how the operations interfere with one another in the abstract model, and in particular how their observable behavior depends on their ordering.</p>
+<p>I will use the term <em>semantic contention</em> in this sense throughout the article. The notion is closely related to several well-established notions of commutativity and interference in the literature. I will give a more mathematical account of these relationships in <a href="{filename}commutativity-and-semantic-contention.md">Commutativity and Semantic Contention</a>.</p>
+<p>Notice that semantic contention between two operations depends not only on the operations and their arguments, but also on the state of the model. So if we want to make use of this idea in generating workloads, we should also give some attention to the generation of interesting preparation operations.</p>
+<h3>Model-guided generation in LXTS</h3>
+<p>The model-guided generation strategy in LXTS makes use of the executable sequential specification to discover these sorts of interactions. Roughly, the procedure is as follows:</p>
+<ol>
+<li>Generate a sequence of preparation operations, favoring operations which change the model state.</li>
+<li>Generate candidate pairs of operations and their arguments.</li>
+<li>Evaluate each candidate pair in both sequential orders, starting from the prepared model state.</li>
+<li>Favor pairs for which the ordering affects either the resulting model state or the respective results of the operations.</li>
+<li>Make use of the selected operations in constructing a concurrent workload.</li>
+</ol>
+<p>In the case of the payment reservation example, the preparation phase gives us an opportunity to establish a reservation. In evaluating a capture and a release of that reservation in both orders, we can discover that the results of the operations depend on their ordering. This gives the generator some reason to select these operations for concurrent execution.</p>
+<p>We have obtained this information without requiring the developer to supply a separate description of which operations interfere with one another. Also, we have made no use of information about the actual resources accessed by the operations in the implementation, which in an application test may not be readily available to us.</p>
+<p>We should note that the choice of argument generators is still quite important. If, for example, our generator independently picks reservation identifiers from an enormous domain, we are unlikely even to generate a pair of operations acting on the same reservation. In practice, we can choose small domains of identifiers, or otherwise arrange for our argument generators to produce inputs with interesting relationships.</p>
+<p>The procedure also retains a component of unguided exploration. For example, two increments of a counter which return no value commute in the abstract model, and yet their concurrent execution in a defective implementation may result in a lost update. We would like to generate tests of such operations as well. The preference for order-sensitive interactions is a heuristic for generation, rather than a restriction on the workloads we are willing to test.</p>
+<h3>Some preliminary results</h3>
+<p>In developing LXTS, I have experimented with the model-guided and random generation strategies against two deliberately defective PostgreSQL-backed payment service implementations. The first implementation permits duplicate captures of a reservation under certain circumstances, and the second exhibits a race condition between the capture and release of a reservation.</p>
+<p>For each strategy, I ran campaigns using the same 20 generation seeds, allowing up to 50 generated workloads per campaign. Counting the number of campaigns in which we obtained a counterexample, we have the following results:</p>
+<table>
+<thead>
+<tr>
+<th>Defect</th>
+<th align="right">Model-guided</th>
+<th align="right">Random</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duplicate capture</td>
+<td align="right">20/20 (100%)</td>
+<td align="right">4/20 (20%)</td>
+</tr>
+<tr>
+<td>Capture/release race</td>
+<td align="right">18/20 (90%)</td>
+<td align="right">5/20 (25%)</td>
+</tr>
+</tbody>
+</table>
+<p>The experimental configuration is described further in the <a href="https://ethmcc.github.io/lxts/campaigns/">LXTS campaign documentation</a>.</p>
+<p>Of course, these results concern only two defective implementations in the same application domain. We have also used a relatively simple random generation strategy as our baseline, and our budget is given in terms of the number of workloads executed, without accounting for differences in the computational overhead of generating the workloads. Moreover, using the same generation seeds does not give us any guarantee of uniformity in the execution schedules of PostgreSQL.</p>
+<p>I do think the results are encouraging, particularly given how little additional information the model-guided generator requires of the programmer. It would be interesting to see how the approach fares over a broader collection of application domains and concurrency defects.</p>
+<h2>Arranging the concurrent execution</h2>
+<p>Even having constructed a workload which we suspect might expose a concurrency defect, we may need to make several attempts at executing it before we actually encounter the defect. For example, suppose we have a defective implementation of a debit which first reads the balance of an account and subsequently writes the adjusted balance. To witness a lost update, we would like both workers to read the original balance before either worker writes its adjustment.</p>
+<p>There are several ways we might go about arranging this in a test. If we were writing a test specifically for this defect, we could modify the implementation to allow the test to synchronize the workers at the point between the read and the write. However, in the context of generating general-purpose tests at the interface of an application, it would be nice to obtain interesting executions without having to instrument the implementation in this way.</p>
+<p>LXTS provides a synchronized-start scheduler, with which we can arrange for the workers to begin their operations together. There is also an optional feedback-directed execution policy, which attempts to make use of information obtained from one execution of a workload in arranging further executions of that workload.</p>
+<p>For example, using the <code>accountContract</code> and <code>createAccountSetup</code> fixture from <a href="{filename}testing-concurrency-through-sequential-semantics.md">the introductory article</a>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">checkContract</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;lxts&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">campaign</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">checkContract</span><span class="p">(</span><span class="nx">accountContract</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">setup</span><span class="o">:</span><span class="w"> </span><span class="kt">createAccountSetup</span><span class="p">(),</span>
+
+<span class="w">    </span><span class="nx">seed</span><span class="o">:</span><span class="w"> </span><span class="kt">0xc0ffee</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">runs</span><span class="o">:</span><span class="w"> </span><span class="kt">100</span><span class="p">,</span>
+
+<span class="w">    </span><span class="nx">strategy</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;model-guided&quot;</span><span class="p">,</span>
+
+<span class="w">    </span><span class="nx">policy</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">kind</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;feedback-directed&quot;</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">maxRetries</span><span class="o">:</span><span class="w"> </span><span class="kt">4</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">delayStepMs</span><span class="o">:</span><span class="w"> </span><span class="kt">1</span><span class="p">,</span>
+<span class="w">        </span><span class="nx">maxDelayMs</span><span class="o">:</span><span class="w"> </span><span class="kt">4</span><span class="p">,</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="p">});</span>
+</code></pre></div>
+
+
+<p>Under appropriate conditions, the policy compares the observed results of the leading operations of a verified workload with the results given by the model when we evaluate those operations in both sequential orders. When exactly one of the two orders accounts for the observed results, the policy can adjust the relative start times of the workers in subsequent executions of the workload, favoring the inferred order.</p>
+<p>We should be careful about what information we have actually obtained here. In finding a sequential ordering which accounts for the results of the operations, we have not necessarily recovered any information about the ordering of particular instructions executed within the implementation. Nor can we guarantee any particular internal execution schedule by adjusting the start times of the workers. The adjustments are simply another means of varying our experiments at the boundary of the application.</p>
+<h2>Counterexamples and reproducibility</h2>
+<p>An important part of the value of a property-based testing library is its ability to simplify counterexamples. Given a failing test consisting of twenty operations, we may be able to simplify the test considerably by removing some of the operations and checking whether the simpler workload still produces a counterexample.</p>
+<p>There is an additional difficulty in shrinking counterexamples to properties of concurrent software. Having removed an operation from a workload, if the resulting workload executes without witnessing a defect, we cannot necessarily conclude that the removed operation was in any way essential to the original defect. We may simply have failed to obtain an interesting execution of the new workload. So the result of shrinking a concurrent workload should be understood as a simpler counterexample which we were able to obtain within some experimental budget, rather than as a necessarily minimal counterexample.</p>
+<p>In the context of concurrent property-based testing, it is also useful to distinguish several different things we might mean by reproducing a test:</p>
+<ul>
+<li>Reproducing the generation of the workload, e.g. by using the same generation seed and configuration.</li>
+<li>Reproducing a failing execution of the workload.</li>
+<li>Reproducing the verification of a failing history.</li>
+</ul>
+<p>Given the same generation seed, and assuming the relevant generator semantics and configuration have not changed, we can reproduce the generation of a workload. However, we may have quite a bit of difficulty in reproducing the particular execution of that workload which gave us the original counterexample, since this may depend on scheduling decisions made by systems external to the test harness.</p>
+<p>We can, however, preserve the history of the failing execution. LXTS provides facilities for serializing histories and for verifying them without running the implementation again:</p>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">deserializeHistory</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">verifyHistory</span><span class="p">,</span>
+<span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;lxts&quot;</span><span class="p">;</span>
+
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">readFile</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;node:fs/promises&quot;</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">accountContract</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;./account-contract&quot;</span><span class="p">;</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">serialized</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">readFile</span><span class="p">(</span>
+<span class="w">    </span><span class="s2">&quot;failing-history.json&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;utf8&quot;</span>
+<span class="p">);</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">history</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">deserializeHistory</span><span class="p">(</span><span class="nx">serialized</span><span class="p">);</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">verification</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">verifyHistory</span><span class="p">(</span>
+<span class="w">    </span><span class="nx">accountContract</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">history</span><span class="p">,</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nx">nodeBudget</span><span class="o">:</span><span class="w"> </span><span class="kt">100_000</span><span class="w"> </span><span class="p">}</span>
+<span class="p">);</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">verification</span><span class="p">.</span><span class="nx">status</span><span class="p">);</span>
+</code></pre></div>
+
+
+<p>Given the original history and the corresponding contract, we can re-establish the invalidity of the history (given sufficient resources for the verification search), even if we are unable to reproduce the concurrency defect on demand.</p>
+<p>In attempting to reproduce the failing execution itself, we may also want to preserve information about how the experiment was arranged. For example, the worker start offsets of a failing attempt obtained with a feedback-directed execution policy can be retained and used in a subsequent attempt to reproduce the defect. Again, these offsets do not give us a complete specification of the original execution schedule.</p>
+<h2>Further empirical questions</h2>
+<p>There is quite a bit of empirical work to be done in assessing the effectiveness of model-guided workload generation. In particular, I would like to investigate the types of concurrency defects for which the information given by an observational noncommutativity predicate is of most use, and compare the results against more sophisticated workload generation strategies. In making such comparisons, we should also account for the time spent generating workloads, executing them, and verifying the histories.</p>
+<p>It would be interesting to isolate the different aspects of the current procedure in such an evaluation: the choice of preparation operations, the selection of order-sensitive interactions, the use of unguided exploration, and the effects of varying the relative starting times of the workers.</p>
+<p>In particular, the results above do not establish the effectiveness of the generation procedure independently of the application domain and execution environment in which we have tested it. I would like to know under what circumstances the information obtainable from the model is of sufficient value to justify the cost of obtaining it. There is a related mathematical question of what other information about the interactions of operations we might obtain from a specification, which I will return to in <a href="{filename}commutativity-and-semantic-contention.md">Commutativity and Semantic Contention</a>.</p>
+<h2>Experimenting at the Application Interface</h2>
+<p>In the case of an application whose actual concurrency occurs largely in external systems, I think there is a lot of value in being able to conduct experiments at the level of the application interface. We can use an independent account of the semantics of that interface to guide the choice of experiments, without needing to give the testing library an account of how the operations are implemented or how the underlying systems are scheduled. The subsequent verification of the history is independent of the heuristic by which we chose the workload. In a follow-up article discussing the mathematics of linearizability checking, I will give a more precise account of that verification procedure.</p>
+<p>The library is presently in alpha. The <a href="https://ethmcc.github.io/lxts/">LXTS documentation</a> includes examples of contracts and <a href="https://ethmcc.github.io/lxts/campaigns/">generated testing campaigns</a>.</p>
+<h2>In this series</h2>
+<p>This is the second article in <em>Testing Concurrency Through Sequential Semantics</em>.</p>
+<ol>
+<li><a href="../testing-concurrency-through-sequential-semantics">Testing Concurrent Applications with Sequential Specifications</a></li>
+<li><strong>Generating Concurrent Workloads from Sequential Specifications</strong> (this article)</li>
+</ol>
+<p>with more to come. </p>
+<!-- 3. [The Mathematics of Linearizability Checking]({filename}mathematics-of-linearizability.md)
+4. [Commutativity and Semantic Contention]({filename}commutativity-and-semantic-contention.md)
+5. [Concurrent Property-Based Testing: A Survey of Existing Approaches]({filename}concurrent-property-based-testing-survey.md)
+6. [Linearizability, Temporal Logic, and Refinement]({filename}linearizability-temporal-logic-and-refinement.md) -->
+    </section>
+
+
+    <p class="Article-tags">tagged in
+      <a href="../tag/typescript.html">typescript</a>
+      <a href="../tag/concurrency.html">concurrency</a>
+      <a href="../tag/property-based-testing.html">property-based testing</a>
+      <a href="../tag/linearizability.html">linearizability</a>
+      <a href="../tag/lxts.html">lxts</a>
+      <a href="../tag/testing-concurrency-through-sequential-semantics-series.html">testing concurrency through sequential semantics series</a>
+    </p>
+
+  </article>
+</div>
+<div id="progress" class="Progress"></div>
+      </div>
+    </div>
+
+<footer class="Site-footer">
+  <div class="u-separator"></div>
+</footer>
+  <script src="../theme/webassets-external/d25734465c6073ad0c9cfd9a468e4ca9_progress.js"></script>
+
+  <script src="../theme/webassets-external/74feef3de78375d60f02c0877037635e_article.js"></script>
+  </body>
+</html>

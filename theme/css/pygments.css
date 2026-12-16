@@ -1,90 +1,44 @@
 .highlight .hll { background-color: #ffffcc }
-.highlight .c { color: #999988; font-style: italic } /* Comment */
+.highlight :is(.c, .cm, .c1) { color: #999988; font-style: italic } /* Comments */
 .highlight .err { color: #a61717; background-color: #e3d2d2 } /* Error */
-.highlight .k { color: #000000; font-weight: bold } /* Keyword */
-.highlight .o { color: #000000; font-weight: bold } /* Operator */
-.highlight .cm { color: #999988; font-style: italic } /* Comment.Multiline */
-.highlight .cp { color: #999999; font-weight: bold; font-style: italic } /* Comment.Preproc */
-.highlight .c1 { color: #999988; font-style: italic } /* Comment.Single */
-.highlight .cs { color: #999999; font-weight: bold; font-style: italic } /* Comment.Special */
+.highlight :is(.k, .kc, .kd, .kn, .kp, .kr, .o, .ow) { color: #000000; font-weight: bold } /* Keywords and operators */
+.highlight :is(.cp, .cs) { color: #999999; font-weight: bold; font-style: italic } /* Comment directives */
 .highlight .gd { color: #000000; background-color: #ffdddd } /* Generic.Deleted */
 .highlight .ge { color: #000000; font-style: italic } /* Generic.Emph */
-.highlight .gr { color: #aa0000 } /* Generic.Error */
+.highlight :is(.gr, .gt) { color: #aa0000 } /* Generic errors and traceback */
 .highlight .gh { color: #999999 } /* Generic.Heading */
 .highlight .gi { color: #000000; background-color: #ddffdd } /* Generic.Inserted */
 .highlight .go { color: #888888 } /* Generic.Output */
 .highlight .gp { color: #555555 } /* Generic.Prompt */
 .highlight .gs { font-weight: bold } /* Generic.Strong */
 .highlight .gu { color: #aaaaaa } /* Generic.Subheading */
-.highlight .gt { color: #aa0000 } /* Generic.Traceback */
-.highlight .kc { color: #000000; font-weight: bold } /* Keyword.Constant */
-.highlight .kd { color: #000000; font-weight: bold } /* Keyword.Declaration */
-.highlight .kn { color: #000000; font-weight: bold } /* Keyword.Namespace */
-.highlight .kp { color: #000000; font-weight: bold } /* Keyword.Pseudo */
-.highlight .kr { color: #000000; font-weight: bold } /* Keyword.Reserved */
-.highlight .kt { color: #445588; font-weight: bold } /* Keyword.Type */
-.highlight .m { color: #009999 } /* Literal.Number */
-.highlight .s { color: #d01040 } /* Literal.String */
-.highlight .na { color: #008080 } /* Name.Attribute */
+.highlight :is(.kt, .nc) { color: #445588; font-weight: bold } /* Types and classes */
+.highlight :is(.m, .mf, .mh, .mi, .mo, .il) { color: #009999 } /* Numbers */
+.highlight :is(.s, .sb, .sc, .sd, .s2, .se, .sh, .si, .sx, .s1) { color: #d01040 } /* Strings */
+.highlight :is(.na, .no, .nv, .vc, .vg, .vi) { color: #008080 } /* Names */
 .highlight .nb { color: #0086B3 } /* Name.Builtin */
-.highlight .nc { color: #445588; font-weight: bold } /* Name.Class */
-.highlight .no { color: #008080 } /* Name.Constant */
 .highlight .nd { color: #3c5d5d; font-weight: bold } /* Name.Decorator */
 .highlight .ni { color: #800080 } /* Name.Entity */
-.highlight .ne { color: #990000; font-weight: bold } /* Name.Exception */
-.highlight .nf { color: #990000; font-weight: bold } /* Name.Function */
-.highlight .nl { color: #990000; font-weight: bold } /* Name.Label */
+.highlight :is(.ne, .nf, .nl) { color: #990000; font-weight: bold } /* Exceptions and functions */
 .highlight .nn { color: #555555 } /* Name.Namespace */
 .highlight .nt { color: #000080 } /* Name.Tag */
-.highlight .nv { color: #008080 } /* Name.Variable */
-.highlight .ow { color: #000000; font-weight: bold } /* Operator.Word */
 .highlight .w { color: #bbbbbb } /* Text.Whitespace */
-.highlight .mf { color: #009999 } /* Literal.Number.Float */
-.highlight .mh { color: #009999 } /* Literal.Number.Hex */
-.highlight .mi { color: #009999 } /* Literal.Number.Integer */
-.highlight .mo { color: #009999 } /* Literal.Number.Oct */
-.highlight .sb { color: #d01040 } /* Literal.String.Backtick */
-.highlight .sc { color: #d01040 } /* Literal.String.Char */
-.highlight .sd { color: #d01040 } /* Literal.String.Doc */
-.highlight .s2 { color: #d01040 } /* Literal.String.Double */
-.highlight .se { color: #d01040 } /* Literal.String.Escape */
-.highlight .sh { color: #d01040 } /* Literal.String.Heredoc */
-.highlight .si { color: #d01040 } /* Literal.String.Interpol */
-.highlight .sx { color: #d01040 } /* Literal.String.Other */
 .highlight .sr { color: #009926 } /* Literal.String.Regex */
-.highlight .s1 { color: #d01040 } /* Literal.String.Single */
 .highlight .ss { color: #990073 } /* Literal.String.Symbol */
 .highlight .bp { color: #999999 } /* Name.Builtin.Pseudo */
-.highlight .vc { color: #008080 } /* Name.Variable.Class */
-.highlight .vg { color: #008080 } /* Name.Variable.Global */
-.highlight .vi { color: #008080 } /* Name.Variable.Instance */
-.highlight .il { color: #009999 } /* Literal.Number.Integer.Long */
 
 @media (prefers-color-scheme: dark) {
-  /* Lghter comments for contrast on highlighted lines. */
+  /* Lighter comments for contrast on highlighted lines. */
   .highlight { color: #f8f8f2 }
   .highlight .hll { background-color: #363849 }
 
-  /* Comments, whitespace and console output */
-  .highlight :is(.c, .ch, .cm, .cp, .cpf, .c1, .cs, .w, .go) { color: #a1afd4 }
-
-  /* Keywords, operators and tags */
-  .highlight :is(.k, .kd, .kn, .kp, .kr, .o, .ow, .nt) { color: #ff79c6 }
-
-  /* Types, builtins and namespaces */
-  .highlight :is(.kt, .nb, .nc, .ne, .nn, .gh, .gp) { color: #8be9fd }
-
-  /* Functions, attributes and decorators */
-  .highlight :is(.nf, .fm, .na, .nd) { color: #50fa7b }
-
-  /* Numbers, constants and escapes */
-  .highlight :is(.m, .mb, .mf, .mh, .mi, .mo, .il, .kc, .no, .se, .gu) { color: #bd93f9 }
-
-  /* Strings */
-  .highlight :is(.s, .sb, .sc, .sd, .s1, .s2, .sh, .sr, .ss, .sx, .dl) { color: #f1fa8c }
-
-  /* Interpolation and special names */
-  .highlight :is(.sa, .si, .bp, .ni, .nl) { color: #ffb86c }
+  .highlight :is(.c, .ch, .cm, .cp, .cpf, .c1, .cs, .w, .go) { color: #a1afd4 } /* Comments, whitespace and console output */
+  .highlight :is(.k, .kd, .kn, .kp, .kr, .o, .ow, .nt) { color: #ff7998 } /* Keywords, operators and tags */
+  .highlight :is(.kt, .nb, .nc, .ne, .nn, .gh, .gp) { color: #8bc4fd } /* Types, builtins and namespaces */
+  .highlight :is(.nf, .fm, .na, .nd) { color: #4fdd8a } /* Functions, attributes and decorators */
+  .highlight :is(.m, .mb, .mf, .mh, .mi, .mo, .il, .kc, .no, .se, .gu) { color: #9d93f9 } /* Numbers, constants and escapes */
+  .highlight :is(.s, .sb, .sc, .sd, .s1, .s2, .sh, .sr, .ss, .sx, .dl) { color: #f1fa8c } /* Strings */
+  .highlight :is(.sa, .si, .bp, .ni, .nl) { color: #ffb86c } /* Interpolation and special names */
   .highlight :is(.nv, .vc, .vg, .vi, .vm, .ge) { color: inherit }
 
   .highlight :is(.gr, .gt, .gd) { color: #ff8585 }
