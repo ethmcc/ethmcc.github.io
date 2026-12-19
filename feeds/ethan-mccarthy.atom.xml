@@ -848,7 +848,7 @@ that different parts of the system will consume to carry out tasks for the user.
 
 
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;%&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;time&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;python&lt;span class="w"&gt; &lt;/span&gt;primes.py
-&lt;span class="m"&gt;22043&lt;/span&gt;
+&lt;span class="m"&gt;22044&lt;/span&gt;
 python&lt;span class="w"&gt; &lt;/span&gt;primes.py&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="m"&gt;233&lt;/span&gt;.53s&lt;span class="w"&gt; &lt;/span&gt;user&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;0&lt;/span&gt;.44s&lt;span class="w"&gt; &lt;/span&gt;system&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;99&lt;/span&gt;%&lt;span class="w"&gt; &lt;/span&gt;cpu&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;3&lt;/span&gt;:54.17&lt;span class="w"&gt; &lt;/span&gt;total
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
@@ -892,7 +892,7 @@ node&lt;span class="w"&gt; &lt;/span&gt;primes.js&lt;span class="w"&gt;  &lt;/sp
 &lt;p&gt;But wait, Python also has an implementation with a tracing JIT compiler, called pypy. So can Python achieve the same performance?&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;%&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;time&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;pypy&lt;span class="w"&gt; &lt;/span&gt;primes.py
 &lt;span class="m"&gt;22044&lt;/span&gt;
-pypy&lt;span class="w"&gt; &lt;/span&gt;test.py&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="m"&gt;102&lt;/span&gt;.81s&lt;span class="w"&gt; &lt;/span&gt;user&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;0&lt;/span&gt;.39s&lt;span class="w"&gt; &lt;/span&gt;system&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;99&lt;/span&gt;%&lt;span class="w"&gt; &lt;/span&gt;cpu&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;:43.39&lt;span class="w"&gt; &lt;/span&gt;total
+pypy&lt;span class="w"&gt; &lt;/span&gt;primes.py&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="m"&gt;102&lt;/span&gt;.81s&lt;span class="w"&gt; &lt;/span&gt;user&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;0&lt;/span&gt;.39s&lt;span class="w"&gt; &lt;/span&gt;system&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;99&lt;/span&gt;%&lt;span class="w"&gt; &lt;/span&gt;cpu&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;1&lt;/span&gt;:43.39&lt;span class="w"&gt; &lt;/span&gt;total
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
