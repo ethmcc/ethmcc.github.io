@@ -96,7 +96,7 @@ python<span class="w"> </span>primes.py<span class="w">  </span><span class="m">
 </code></pre></div>
 
 
-<p>Wow! 83 times slower. Nothing too suprising, though: just the difference between an interpreted language like Python, and a compiled language like C. </p>
+<p>Wow! CPython took about 84 times as long as the C program. Nothing too surprising, though, given that we're comparing interpreted Python with compiled C.</p>
 <p>But wait, I do use another scripting language regularly: JavaScript. Let's see how JavaScript fares.</p>
 <div class="highlight"><pre><span></span><code><span class="kd">function</span><span class="w"> </span><span class="nx">isPrime</span><span class="p">(</span><span class="nx">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">floor</span><span class="p">(</span><span class="nx">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">2</span><span class="p">);</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -121,7 +121,7 @@ node<span class="w"> </span>primes.js<span class="w">  </span><span class="m">1<
 </code></pre></div>
 
 
-<p>What?! 87 percent faster than the compiled C program? Is JavaScript really faster than C?</p>
+<p>What?! Node took 44% less time than the compiled C program? Is JavaScript really faster than C?</p>
 <p>Well, not quite, we forgot to turn optimization on when we compiled our C code: </p>
 <div class="highlight"><pre><span></span><code>%<span class="w"> </span>gcc<span class="w"> </span>-O<span class="w"> </span>-o<span class="w"> </span>primes<span class="w"> </span>primes.c
 %<span class="w"> </span><span class="nb">time</span><span class="w"> </span>./primes
@@ -130,7 +130,7 @@ node<span class="w"> </span>primes.js<span class="w">  </span><span class="m">1<
 </code></pre></div>
 
 
-<p>We can let out a sigh of relief, C with basic optimizations is still 71% faster than our JavaScript code.<sup id="fnref:footnote"><a class="footnote-ref" href="#fn:footnote">1</a></sup> </p>
+<p>We can let out a sigh of relief. With basic optimizations, our C program took 34% less time than our JavaScript code.<sup id="fnref:footnote"><a class="footnote-ref" href="#fn:footnote">1</a></sup></p>
 <p>So why is JavaScript so fast? Well, node uses V8, which utilizes a tracing JIT compiler. While code is running, it looks for segments of "hot" code to optimize into machine code. Since our program is two big hot loops, they get optimized and JavaScript runs this simple algorithm on the order of as fast as C.</p>
 <p>But wait, Python also has an implementation with a tracing JIT compiler, called pypy. So can Python achieve the same performance?</p>
 <div class="highlight"><pre><span></span><code>%<span class="w"> </span><span class="nb">time</span><span class="w"> </span>pypy<span class="w"> </span>primes.py
@@ -140,8 +140,8 @@ pypy<span class="w"> </span>primes.py<span class="w">  </span><span class="m">10
 
 
 <p>Over twice as fast as the CPython running time, but still orders of magnitude slower than JavaScript. What's going on? If both pypy and the V8 engine use the same basic techniques, shouldn't the performance be similar?</p>
-<p>Let's look at the code: they all have pretty much the same structure. What stands out in the Python version and not in the C and JavaScript versions is the use of Python's <code>range</code> iterator.</p>
-<p>Python doesn't have C-style loops, but we can emulate it with a while loop and post-increment:</p>
+<p>Let's look at the code. All three versions have pretty much the same structure. One difference stands out. The Python version uses a <code>for</code> loop over <code>range</code> where C and JavaScript use an explicit counter.</p>
+<p>Python doesn't have C-style <code>for</code> loops, but we can get pretty close with a <code>while</code> loop and an explicit <code>i += 1</code> at the end of each iteration.</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">isPrime</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
   <span class="n">i</span> <span class="o">=</span> <span class="mi">2</span>
   <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="o">//</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span>
@@ -168,7 +168,7 @@ pypy<span class="w"> </span>primes2.py<span class="w">  </span><span class="m">4
 </code></pre></div>
 
 
-<p>Wow! Of course, this is still 2.8 times slower than our node result, but at least we seem to be in the same ballpark.</p>
+<p>Wow! This still took 2.8 times as long as our Node run, but at least we seem to be in the same ballpark.</p>
 <p>Now, before you run off to your Python code bases to remove idiomatic loops and iterators, and replace them with <code>while</code> loops and imperative looping variables, keep in mind: when running with CPython, there is no such win to be had. A CPython implementation will be just as slow either way. Stick with the nice, readable iterator loops.</p>
 <p>The lesson here is that pypy and tracing JIT is no silver bullet to Python performance. V8-like results on idomatic Python are not here yet, and a Python for loop is still not a place you want to be if you're running a <span class="math">\(\Theta(n^2)\)</span> algorithm. </p>
 <div class="footnote">
