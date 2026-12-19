@@ -2487,7 +2487,7 @@ to a full set of 8 distinct equivalent versions of itself via such dihedral symm
 permutations of the digits preserves the rules. In Miracle Sudoku, the only
 way to relabel the digits while preserving the consecutive constraint is to
 reverse their order (swap 1 with 9, 2 with 8, and so on).&lt;/p&gt;
-&lt;h2&gt;Theorems:&lt;/h2&gt;
+&lt;h2&gt;Theorems&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;There are exactly 72 fully-filled Miracle Sudoku boards.&lt;ul&gt;
 &lt;li&gt;There are a total of 72/8 = 9 essentially unique fully-filled Miracle Sudoku boards up to rotations and mirroring, one for each choice of the center digit as 1 through 9.&lt;/li&gt;
