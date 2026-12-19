@@ -47,17 +47,17 @@
     <section class="Article-content">
         <p>In <a href="../miracle-sudoku">a previous post</a>, I enumerated the solutions to a recently-introduced variant sudoku called <em>Miracle Sudoku</em>, which combines several chess-sudoku constraints together with an adjacency constraint. </p>
 <p>In this post, I'll demonstrate the variant sudoku library I wrote to produce those counts.</p>
-<p>The set <code>multicover</code> module, with the dancing links implementation, and the <code>variant_sudoku</code> module are all combined into a single Python package that I've called <code>sudoku</code>. We can import the Sudoku class like this:</p>
+<p>I've combined the <code>multicover</code> and <code>variant_sudoku</code> modules into a single Python package called <code>sudoku</code>. The solver uses a set-based implementation of Algorithm X. Let's start by importing the <code>Sudoku</code> class.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">sudoku</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sudoku</span>
 </code></pre></div>
 
 
-<p>You can also go ahead and import the <code>SetMultiCover</code> class using relative imports, if you want to apply it to other combinatorial problems:</p>
+<p>We can also import <code>SetMultiCover</code> directly to solve other combinatorial problems.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">sudoku.multicover</span><span class="w"> </span><span class="kn">import</span> <span class="n">SetMultiCover</span> <span class="k">as</span> <span class="n">SMC</span>
 </code></pre></div>
 
 
-<p>Using the package is simple. The class by default accepts input sudoku puzzles formatted as 2D arrays of digits between <code>1-9</code>, with <code>0</code> representing a blanks:</p>
+<p>By default, <code>Sudoku</code> accepts a 2D array of digits from <code>1</code> to <code>9</code>, with <code>0</code> representing a blank.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Here's a sample sudoku puzzle</span>
 <span class="n">grid</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
@@ -73,19 +73,19 @@
 </code></pre></div>
 
 
-<p>We can solve the puzzle by calling Sudoku() on it:</p>
+<p>Let's pass the grid to <code>Sudoku()</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="n">solutions</span> <span class="o">=</span> <span class="n">Sudoku</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
 </code></pre></div>
 
 
-<p>Sudoku() returns a generator holding all the possible solutions.</p>
+<p><code>Sudoku()</code> returns an iterator. Each time through the loop we get an independent, immutable <code>Solution</code> object, so we can keep any solution we like as we search for the next one.</p>
 <div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">solution</span> <span class="ow">in</span> <span class="n">solutions</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"----</span><span class="se">\n</span><span class="s2">Solution:</span><span class="se">\n</span><span class="s2">----"</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">solution</span><span class="p">)</span>
 </code></pre></div>
 
 
-<p>The Sudoku class implements a <code>__str__</code> dunder method, so we'll get a nicely formatted printed output:</p>
+<p>The <code>__str__</code> method on <code>Solution</code> prints the board one row at a time.</p>
 <details>
 <summary>Output ... </summary>
 
@@ -238,11 +238,9 @@ Solution<span class="w"> </span><span class="c1">#7:</span>
 
 </details>
 
-<p>The solutions are returned as Sudoku objects, the Sudoku <code>__str__</code> 
-dunder method formats them nicely for printing, but they can also 
-be converted back into a 2D grid list using <code>.to_grid()</code>: </p>
+<p>After the loop, <code>solution</code> still refers to the last board we printed. We can use <code>solution.to_grid()</code> to turn it into a list of rows. Calling <code>solutions.to_grid()</code> on the iterator also works, but I prefer to call the method on the solution I want.</p>
 <div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="s2">"----</span><span class="se">\n</span><span class="s2">A solution grid:</span><span class="se">\n</span><span class="s2">----"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">solutions</span><span class="o">.</span><span class="n">to_grid</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">solution</span><span class="o">.</span><span class="n">to_grid</span><span class="p">())</span>
 </code></pre></div>
 
 
@@ -266,9 +264,7 @@ A<span class="w"> </span>solution<span class="w"> </span>grid:
 
 </details>
 
-<p>The sudoku package is built on a powerful set-multicover module
-which uses Knuth's efficient algorithm X behind the scenes, you can use
-it for all kinds of other combinatorial problems:</p>
+<p>Let's use the same <code>SetMultiCover</code> class to solve the N-queens problem.</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">n_queens_problem</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">8</span><span class="p">):</span>
     <span class="n">constraints</span> <span class="o">=</span> <span class="p">{</span>
         <span class="p">(</span><span class="s2">"queen_on_position"</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span> <span class="p">(</span>
@@ -280,7 +276,7 @@ it for all kinds of other combinatorial problems:</p>
         <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="p">[(</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
     <span class="p">}</span>
     <span class="k">return</span> <span class="n">SMC</span><span class="p">(</span>
-        <span class="n">constraints</span><span class="p">,</span> <span class="n">must_satisfy</span><span class="o">=</span><span class="p">[(</span><span class="n">r</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"queen_on_rank"</span><span class="p">,</span> <span class="s2">"queen_on_file"</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">8</span><span class="p">)]</span>
+        <span class="n">constraints</span><span class="p">,</span> <span class="n">must_satisfy</span><span class="o">=</span><span class="p">[(</span><span class="n">r</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"queen_on_rank"</span><span class="p">,</span> <span class="s2">"queen_on_file"</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
     <span class="p">)</span>
 
 
@@ -302,9 +298,7 @@ Found<span class="w"> </span><span class="m">92</span><span class="w"> </span>so
 </details>
 
 <h2>Try it yourself</h2>
-<p>If you'd like to play with the package yourself online without downloading the package, I've put it up <a href="https://repl.it/@ethmcc1/variantSudokuSolver">on repl.it</a> for your convenience. </p>
-<p>Keep in mind that although the package is <em>very fast</em>, the spaces of various variant sudoku solutions are <em>enormous</em>, so you could benefit from running the code on your local machine, or a faster cloud server if you have access to one!</p>
-<iframe height="600px" width="100%" src="https://repl.it/@ethmcc1/variantSudokuSolver?lite=true" scrolling="no" frameborder="no" allowtransparency="true" allowfullscreen="true" sandbox="allow-forms allow-pointer-lock allow-popups allow-same-origin allow-scripts allow-modals"></iframe>
+<p>You can find the <a href="https://github.com/ethmcc/sudoku"><code>sudoku</code> package on GitHub</a>. If you're experimenting with variants, keep in mind that even a fast solver can take a long time to enumerate every solution to a sparsely filled grid.</p>
     </section>
 
 

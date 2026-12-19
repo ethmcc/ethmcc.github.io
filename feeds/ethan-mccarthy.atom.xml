@@ -2142,19 +2142,19 @@ find all the solutions.&lt;/p&gt;
 }
 &lt;/script&gt;</content><category term="programming"/><category term="python"/><category term="sudoku"/><category term="exact cover"/><category term="project"/></entry><entry><title>A variant sudoku solver</title><link href="https://ethmcc.github.io/sudoku" rel="alternate"/><published>2020-05-18T00:00:00-04:00</published><updated>2020-05-18T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-05-18:/sudoku</id><summary type="html">&lt;p&gt;In &lt;a href="../miracle-sudoku"&gt;a previous post&lt;/a&gt;, I enumerated the solutions to a recently-introduced variant sudoku called &lt;em&gt;Miracle Sudoku&lt;/em&gt;, which combines several chess-sudoku constraints together with an adjacency constraint. &lt;/p&gt;
 &lt;p&gt;In this post, I'll demonstrate the variant sudoku library I wrote to produce those counts.&lt;/p&gt;
-&lt;p&gt;The set &lt;code&gt;multicover&lt;/code&gt; module, with the dancing links implementation …&lt;/p&gt;</summary><content type="html">&lt;p&gt;In &lt;a href="../miracle-sudoku"&gt;a previous post&lt;/a&gt;, I enumerated the solutions to a recently-introduced variant sudoku called &lt;em&gt;Miracle Sudoku&lt;/em&gt;, which combines several chess-sudoku constraints together with an adjacency constraint. &lt;/p&gt;
+&lt;p&gt;I've combined the &lt;code&gt;multicover&lt;/code&gt; and &lt;code&gt;variant_sudoku&lt;/code&gt; modules into a …&lt;/p&gt;</summary><content type="html">&lt;p&gt;In &lt;a href="../miracle-sudoku"&gt;a previous post&lt;/a&gt;, I enumerated the solutions to a recently-introduced variant sudoku called &lt;em&gt;Miracle Sudoku&lt;/em&gt;, which combines several chess-sudoku constraints together with an adjacency constraint. &lt;/p&gt;
 &lt;p&gt;In this post, I'll demonstrate the variant sudoku library I wrote to produce those counts.&lt;/p&gt;
-&lt;p&gt;The set &lt;code&gt;multicover&lt;/code&gt; module, with the dancing links implementation, and the &lt;code&gt;variant_sudoku&lt;/code&gt; module are all combined into a single Python package that I've called &lt;code&gt;sudoku&lt;/code&gt;. We can import the Sudoku class like this:&lt;/p&gt;
+&lt;p&gt;I've combined the &lt;code&gt;multicover&lt;/code&gt; and &lt;code&gt;variant_sudoku&lt;/code&gt; modules into a single Python package called &lt;code&gt;sudoku&lt;/code&gt;. The solver uses a set-based implementation of Algorithm X. Let's start by importing the &lt;code&gt;Sudoku&lt;/code&gt; class.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;sudoku&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;Sudoku&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;You can also go ahead and import the &lt;code&gt;SetMultiCover&lt;/code&gt; class using relative imports, if you want to apply it to other combinatorial problems:&lt;/p&gt;
+&lt;p&gt;We can also import &lt;code&gt;SetMultiCover&lt;/code&gt; directly to solve other combinatorial problems.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;sudoku.multicover&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;SetMultiCover&lt;/span&gt; &lt;span class="k"&gt;as&lt;/span&gt; &lt;span class="n"&gt;SMC&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;Using the package is simple. The class by default accepts input sudoku puzzles formatted as 2D arrays of digits between &lt;code&gt;1-9&lt;/code&gt;, with &lt;code&gt;0&lt;/code&gt; representing a blanks:&lt;/p&gt;
+&lt;p&gt;By default, &lt;code&gt;Sudoku&lt;/code&gt; accepts a 2D array of digits from &lt;code&gt;1&lt;/code&gt; to &lt;code&gt;9&lt;/code&gt;, with &lt;code&gt;0&lt;/code&gt; representing a blank.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="c1"&gt;# Here's a sample sudoku puzzle&lt;/span&gt;
 &lt;span class="n"&gt;grid&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;
     &lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;3&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;2&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;1&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;5&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="mi"&gt;0&lt;/span&gt;&lt;span class="p"&gt;],&lt;/span&gt;
@@ -2170,19 +2170,19 @@ find all the solutions.&lt;/p&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;We can solve the puzzle by calling Sudoku() on it:&lt;/p&gt;
+&lt;p&gt;Let's pass the grid to &lt;code&gt;Sudoku()&lt;/code&gt;.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="n"&gt;solutions&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;Sudoku&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;grid&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;Sudoku() returns a generator holding all the possible solutions.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;Sudoku()&lt;/code&gt; returns an iterator. Each time through the loop we get an independent, immutable &lt;code&gt;Solution&lt;/code&gt; object, so we can keep any solution we like as we search for the next one.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;solution&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="n"&gt;solutions&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
     &lt;span class="nb"&gt;print&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"----&lt;/span&gt;&lt;span class="se"&gt;\n&lt;/span&gt;&lt;span class="s2"&gt;Solution:&lt;/span&gt;&lt;span class="se"&gt;\n&lt;/span&gt;&lt;span class="s2"&gt;----"&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
     &lt;span class="nb"&gt;print&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;solution&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;The Sudoku class implements a &lt;code&gt;__str__&lt;/code&gt; dunder method, so we'll get a nicely formatted printed output:&lt;/p&gt;
+&lt;p&gt;The &lt;code&gt;__str__&lt;/code&gt; method on &lt;code&gt;Solution&lt;/code&gt; prints the board one row at a time.&lt;/p&gt;
 &lt;details&gt;
 &lt;summary&gt;Output ... &lt;/summary&gt;
 
@@ -2335,11 +2335,9 @@ Solution&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c1"&gt;#7:&lt;/span&
 
 &lt;/details&gt;
 
-&lt;p&gt;The solutions are returned as Sudoku objects, the Sudoku &lt;code&gt;__str__&lt;/code&gt; 
-dunder method formats them nicely for printing, but they can also 
-be converted back into a 2D grid list using &lt;code&gt;.to_grid()&lt;/code&gt;: &lt;/p&gt;
+&lt;p&gt;After the loop, &lt;code&gt;solution&lt;/code&gt; still refers to the last board we printed. We can use &lt;code&gt;solution.to_grid()&lt;/code&gt; to turn it into a list of rows. Calling &lt;code&gt;solutions.to_grid()&lt;/code&gt; on the iterator also works, but I prefer to call the method on the solution I want.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;print&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"----&lt;/span&gt;&lt;span class="se"&gt;\n&lt;/span&gt;&lt;span class="s2"&gt;A solution grid:&lt;/span&gt;&lt;span class="se"&gt;\n&lt;/span&gt;&lt;span class="s2"&gt;----"&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
-&lt;span class="nb"&gt;print&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;solutions&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;to_grid&lt;/span&gt;&lt;span class="p"&gt;())&lt;/span&gt;
+&lt;span class="nb"&gt;print&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;solution&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;to_grid&lt;/span&gt;&lt;span class="p"&gt;())&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
@@ -2363,9 +2361,7 @@ A&lt;span class="w"&gt; &lt;/span&gt;solution&lt;span class="w"&gt; &lt;/span&gt
 
 &lt;/details&gt;
 
-&lt;p&gt;The sudoku package is built on a powerful set-multicover module
-which uses Knuth's efficient algorithm X behind the scenes, you can use
-it for all kinds of other combinatorial problems:&lt;/p&gt;
+&lt;p&gt;Let's use the same &lt;code&gt;SetMultiCover&lt;/code&gt; class to solve the N-queens problem.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;n_queens_problem&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;n&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="mi"&gt;8&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
     &lt;span class="n"&gt;constraints&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
         &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"queen_on_position"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;i&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;j&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;
@@ -2377,7 +2373,7 @@ it for all kinds of other combinatorial problems:&lt;/p&gt;
         &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;i&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;j&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="p"&gt;[(&lt;/span&gt;&lt;span class="n"&gt;i&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="n"&gt;j&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;i&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="nb"&gt;range&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;n&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;j&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="nb"&gt;range&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;n&lt;/span&gt;&lt;span class="p"&gt;)]&lt;/span&gt;
     &lt;span class="p"&gt;}&lt;/span&gt;
     &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;SMC&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;
-        &lt;span class="n"&gt;constraints&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;must_satisfy&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="p"&gt;[(&lt;/span&gt;&lt;span class="n"&gt;r&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;i&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;r&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"queen_on_rank"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s2"&gt;"queen_on_file"&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;i&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="nb"&gt;range&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mi"&gt;8&lt;/span&gt;&lt;span class="p"&gt;)]&lt;/span&gt;
+        &lt;span class="n"&gt;constraints&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;must_satisfy&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="p"&gt;[(&lt;/span&gt;&lt;span class="n"&gt;r&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;i&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;r&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;"queen_on_rank"&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s2"&gt;"queen_on_file"&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt; &lt;span class="k"&gt;for&lt;/span&gt; &lt;span class="n"&gt;i&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="nb"&gt;range&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;n&lt;/span&gt;&lt;span class="p"&gt;)]&lt;/span&gt;
     &lt;span class="p"&gt;)&lt;/span&gt;
 
 
@@ -2399,9 +2395,7 @@ Found&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;92&lt;/span&gt;&l
 &lt;/details&gt;
 
 &lt;h2&gt;Try it yourself&lt;/h2&gt;
-&lt;p&gt;If you'd like to play with the package yourself online without downloading the package, I've put it up &lt;a href="https://repl.it/@ethmcc1/variantSudokuSolver"&gt;on repl.it&lt;/a&gt; for your convenience. &lt;/p&gt;
-&lt;p&gt;Keep in mind that although the package is &lt;em&gt;very fast&lt;/em&gt;, the spaces of various variant sudoku solutions are &lt;em&gt;enormous&lt;/em&gt;, so you could benefit from running the code on your local machine, or a faster cloud server if you have access to one!&lt;/p&gt;
-&lt;iframe height="600px" width="100%" src="https://repl.it/@ethmcc1/variantSudokuSolver?lite=true" scrolling="no" frameborder="no" allowtransparency="true" allowfullscreen="true" sandbox="allow-forms allow-pointer-lock allow-popups allow-same-origin allow-scripts allow-modals"&gt;&lt;/iframe&gt;</content><category term="programming"/><category term="python"/><category term="sudoku"/><category term="exact cover"/><category term="project"/></entry><entry><title>Starting with pyenv-virtualenv in macOS</title><link href="https://ethmcc.github.io/pyenv-virtualenv" rel="alternate"/><published>2020-05-13T00:00:00-04:00</published><updated>2020-05-13T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-05-13:/pyenv-virtualenv</id><summary type="html">&lt;p&gt;There are a few plugins and programs available to support development in virtual environments with Python in macOS, but I've had most success with a combination of &lt;code&gt;pyenv&lt;/code&gt; and &lt;code&gt;pyenv-virtualenv&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;You can find the &lt;a href="https://github.com/ethmcc/sudoku"&gt;&lt;code&gt;sudoku&lt;/code&gt; package on GitHub&lt;/a&gt;. If you're experimenting with variants, keep in mind that even a fast solver can take a long time to enumerate every solution to a sparsely filled grid.&lt;/p&gt;</content><category term="programming"/><category term="python"/><category term="sudoku"/><category term="exact cover"/><category term="project"/></entry><entry><title>Starting with pyenv-virtualenv in macOS</title><link href="https://ethmcc.github.io/pyenv-virtualenv" rel="alternate"/><published>2020-05-13T00:00:00-04:00</published><updated>2020-05-13T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-05-13:/pyenv-virtualenv</id><summary type="html">&lt;p&gt;There are a few plugins and programs available to support development in virtual environments with Python in macOS, but I've had most success with a combination of &lt;code&gt;pyenv&lt;/code&gt; and &lt;code&gt;pyenv-virtualenv&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;Here's the approach I take. I'll assume you have &lt;code&gt;Homebrew&lt;/code&gt; installed on your system and are running &lt;code&gt;zsh&lt;/code&gt; for your …&lt;/p&gt;</summary><content type="html">&lt;p&gt;There are a few plugins and programs available to support development in virtual environments with Python in macOS, but I've had most success with a combination of &lt;code&gt;pyenv&lt;/code&gt; and &lt;code&gt;pyenv-virtualenv&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;Here's the approach I take. I'll assume you have &lt;code&gt;Homebrew&lt;/code&gt; installed on your system and are running &lt;code&gt;zsh&lt;/code&gt; for your shell. If you're in another shell, you'd at least have to replace the shell configuration file names as appropriate. &lt;/p&gt;
 &lt;hr&gt;
@@ -2469,9 +2463,9 @@ Simon Anthony of Cracking the Cryptic: &lt;a href="https://www.youtube.com/watch
 &lt;p&gt;Sudoku and Chess Sudoku constraints are purely combinatorial, 
 meaning a board with fewer than 8 given digits cannot be uniquely solvable. 
 The consecutive constraint, however, allows for a dramatic reduction in the number of given digits.&lt;/p&gt;
-&lt;p&gt;I decided to explore solutions to Miracle Sudoku by viewing them as an &lt;em&gt;exact cover&lt;/em&gt; problem, 
-solved in Python using Donald Knuth’s &lt;em&gt;“dancing links”&lt;/em&gt; implementation of Algorithm X. 
-I hope to write up my implementation in a future programming post.&lt;/p&gt;
+&lt;p&gt;I treated Miracle Sudoku as an &lt;em&gt;exact cover&lt;/em&gt; problem and solved it in Python
+using a set-based implementation of Algorithm X. I describe the solver in
+&lt;a href="../sudoku"&gt;a follow-up post&lt;/a&gt;.&lt;/p&gt;
 &lt;h2&gt;Rules of the game:&lt;/h2&gt;
 &lt;p&gt;A Miracle Sudoku is a variant Sudoku with the following additional constraints:&lt;/p&gt;
 &lt;ul&gt;
@@ -2489,11 +2483,10 @@ I hope to write up my implementation in a future programming post.&lt;/p&gt;
 logically equivalent to the original. 
 It is not hard to see that each fully-filled Miracle Sudoku board corresponds 
 to a full set of 8 distinct equivalent versions of itself via such dihedral symmetries.&lt;/p&gt;
-&lt;p&gt;In a variant Sudoku with a purely combinatorial ruleset, 
-any of the 9!=326,880 permutations of the label set preserves the ruleset, 
-but there is only one permutation of the labels on a Miracle Sudoku which
-will preserves the adjacency constraint: inverting the labels of the 
-digits 1 through 9 (relabelling each 9 as a 1, 8 as a 2, etc).&lt;/p&gt;
+&lt;p&gt;In a variant Sudoku with purely combinatorial rules, any of the 9! = 362,880
+permutations of the digits preserves the rules. In Miracle Sudoku, the only
+way to relabel the digits while preserving the consecutive constraint is to
+reverse their order (swap 1 with 9, 2 with 8, and so on).&lt;/p&gt;
 &lt;h2&gt;Theorems:&lt;/h2&gt;
 &lt;ul&gt;
 &lt;li&gt;There are exactly 72 fully-filled Miracle Sudoku boards.&lt;ul&gt;
@@ -2506,12 +2499,12 @@ digits 1 through 9 (relabelling each 9 as a 1, 8 as a 2, etc).&lt;/p&gt;
 &lt;li&gt;In fact, the givens in any uniquely solvable Miracle Sudoku puzzle must bear at least two distinct numerals (in distinct rows and columns).&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
-&lt;li&gt;There are 174,816 ways to set two givens such that the resulting Miracle Sudoku puzzle is uniquely solvable.&lt;ul&gt;
-&lt;li&gt;This gives 174,816/8 = 21,852 essentially unique Miracle Sudoku puzzles bearing two givens (although many of these will quickly converge on each other when solving).&lt;/li&gt;
-&lt;li&gt;A random choice of two distinct givens will result in a valid, uniquely solvable Miracle Sudoku puzzle just under 75% of the time.&lt;/li&gt;
+&lt;li&gt;Exactly 87,408 Miracle Sudoku puzzles with two givens have a unique solution.&lt;ul&gt;
+&lt;li&gt;Up to rotations and reflections, that gives 87,408 / 8 = 10,926 essentially unique puzzles.&lt;/li&gt;
+&lt;li&gt;Suppose we pick two different cells uniformly at random. If we fill them with two different digits chosen uniformly at random, the probability of a unique solution is 87,408 / 233,280 ≈ 37.47%.&lt;/li&gt;
+&lt;li&gt;If we choose each digit independently, allowing repeats, the probability is 87,408 / 262,440 ≈ 33.31%.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/li&gt;
-&lt;li&gt;A table of the 5 essentially unique Miracle Sudoku solutions is presented below, along with a table of all the full 72.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2&gt;Table of Miracle Sudoku boards&lt;/h2&gt;
 &lt;p&gt;I’ve included a table below of the five essentially-unique 

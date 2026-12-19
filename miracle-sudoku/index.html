@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <title> On Miracle Sudoku >ethmcc </title>
     <meta name="author" content="Ethan McCarthy">
-    <meta property="description" content="An exploration of a pleasing variant sudoku with Knuth’s "Dancing Links".">
+    <meta property="description" content="An exploration of a pleasing variant sudoku with a set-based implementation of Algorithm X.">
     <meta name="viewport" content="width=device-width, initial-scale=0.85">
     <link rel="apple-touch-icon" href="/icon.png">
     <meta property="og:title" content=" On Miracle Sudoku ">
-    <meta property="og:description" content=" An exploration of a pleasing variant sudoku with Knuth’s "Dancing Links". ">
+    <meta property="og:description" content=" An exploration of a pleasing variant sudoku with a set-based implementation of Algorithm X. ">
     <meta property="og:image" content="https://ethmcc.github.io/images/vert10.jpg"/>
     <meta property="og:url" content=" ../miracle-sudoku ">
 
@@ -52,9 +52,9 @@ Simon Anthony of Cracking the Cryptic: <a href="https://www.youtube.com/watch?v=
 <p>Sudoku and Chess Sudoku constraints are purely combinatorial, 
 meaning a board with fewer than 8 given digits cannot be uniquely solvable. 
 The consecutive constraint, however, allows for a dramatic reduction in the number of given digits.</p>
-<p>I decided to explore solutions to Miracle Sudoku by viewing them as an <em>exact cover</em> problem, 
-solved in Python using Donald Knuth’s <em>“dancing links”</em> implementation of Algorithm X. 
-I hope to write up my implementation in a future programming post.</p>
+<p>I treated Miracle Sudoku as an <em>exact cover</em> problem and solved it in Python
+using a set-based implementation of Algorithm X. I describe the solver in
+<a href="../sudoku">a follow-up post</a>.</p>
 <h2>Rules of the game:</h2>
 <p>A Miracle Sudoku is a variant Sudoku with the following additional constraints:</p>
 <ul>
@@ -72,11 +72,10 @@ I hope to write up my implementation in a future programming post.</p>
 logically equivalent to the original. 
 It is not hard to see that each fully-filled Miracle Sudoku board corresponds 
 to a full set of 8 distinct equivalent versions of itself via such dihedral symmetries.</p>
-<p>In a variant Sudoku with a purely combinatorial ruleset, 
-any of the 9!=326,880 permutations of the label set preserves the ruleset, 
-but there is only one permutation of the labels on a Miracle Sudoku which
-will preserves the adjacency constraint: inverting the labels of the 
-digits 1 through 9 (relabelling each 9 as a 1, 8 as a 2, etc).</p>
+<p>In a variant Sudoku with purely combinatorial rules, any of the 9! = 362,880
+permutations of the digits preserves the rules. In Miracle Sudoku, the only
+way to relabel the digits while preserving the consecutive constraint is to
+reverse their order (swap 1 with 9, 2 with 8, and so on).</p>
 <h2>Theorems:</h2>
 <ul>
 <li>There are exactly 72 fully-filled Miracle Sudoku boards.<ul>
@@ -89,12 +88,12 @@ digits 1 through 9 (relabelling each 9 as a 1, 8 as a 2, etc).</p>
 <li>In fact, the givens in any uniquely solvable Miracle Sudoku puzzle must bear at least two distinct numerals (in distinct rows and columns).</li>
 </ul>
 </li>
-<li>There are 174,816 ways to set two givens such that the resulting Miracle Sudoku puzzle is uniquely solvable.<ul>
-<li>This gives 174,816/8 = 21,852 essentially unique Miracle Sudoku puzzles bearing two givens (although many of these will quickly converge on each other when solving).</li>
-<li>A random choice of two distinct givens will result in a valid, uniquely solvable Miracle Sudoku puzzle just under 75% of the time.</li>
+<li>Exactly 87,408 Miracle Sudoku puzzles with two givens have a unique solution.<ul>
+<li>Up to rotations and reflections, that gives 87,408 / 8 = 10,926 essentially unique puzzles.</li>
+<li>Suppose we pick two different cells uniformly at random. If we fill them with two different digits chosen uniformly at random, the probability of a unique solution is 87,408 / 233,280 ≈ 37.47%.</li>
+<li>If we choose each digit independently, allowing repeats, the probability is 87,408 / 262,440 ≈ 33.31%.</li>
 </ul>
 </li>
-<li>A table of the 5 essentially unique Miracle Sudoku solutions is presented below, along with a table of all the full 72.</li>
 </ul>
 <h2>Table of Miracle Sudoku boards</h2>
 <p>I’ve included a table below of the five essentially-unique 
