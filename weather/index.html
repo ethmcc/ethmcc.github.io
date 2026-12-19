@@ -45,22 +45,20 @@
     </div>
 
     <section class="Article-content">
-        <p>I wrote an Android application for keeping a journal on the local weather.</p>
+        <p>What do you write about when you're trying to get in the habit of writing a little every day? I figured I could always start with the weather.</p>
 <div class="figure">
 <img alt="Keep a daily Weather Journal! Grab the local weather report for your location and write a little bit each day." src="../images/weather_demo_1.png" />
 </div>
-<p>Getting in the practice of writing a bit daily can be a helpful grounding exercise. Weather Journal is a native Android application, written in Java, with the simple premise of being a place to go each day to maintain a bit of writing ritual.</p>
-<p>It interfaces with Android location services for GPS location, and interfaces with a third-party web API to fetch your local weather report.</p>
-<p>Journal entries are stored in a local SQLite database, and can be edited or deleted from the app. The app also interfaces with the file system to export journal notes to text files, wherever you may want to archive them.</p>
-<hr class="docutils" />
-<div class="section" id="pictures">
-<h2>Pictures</h2>
-<p>Below you can see some more demo screenshots to get an idea of the app:</p>
+<p>I wrote Weather Journal in Java for Android. The app gets your location from Android's location services and fetches the local weather report from a web API. That gives you a starting point for the day's entry.</p>
+<div class="section" id="editing-and-exporting-entries">
+<h2>Editing and exporting entries</h2>
+<p>The journal itself lives in a SQLite database on your phone. You can go back and edit an old entry or delete it.</p>
 <div class="figure">
-<img alt="Of course, you can edit ould journal entries, or delete them as you like." src="../images/weather_demo_2.png" />
+<img alt="Options for editing or deleting a journal entry." src="../images/weather_demo_2.png" />
 </div>
+<p>You can also export your notes as plain text files if you'd like to keep an archive elsewhere.</p>
 <div class="figure">
-<img alt="Want to export your journal entries to archive elsewhere? The Weather Journal can do that!" src="../images/weather_demo_3.png" />
+<img alt="Exporting journal entries to text files." src="../images/weather_demo_3.png" />
 </div>
 </div>
 

@@ -2,12 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title> A JavaScript Quine, and the recursion theorem >ethmcc </title>
+    <title> A JavaScript Quine and the Recursion Theorem >ethmcc </title>
     <meta name="author" content="Ethan McCarthy">
     <meta property="description" content="A very aesthetically pleasing ECMAScript 6 Quine, and an upsetting proof of Kleene's fixed-point theorem.">
     <meta name="viewport" content="width=device-width, initial-scale=0.85">
     <link rel="apple-touch-icon" href="/icon.png">
-    <meta property="og:title" content=" A JavaScript Quine, and the recursion theorem ">
+    <meta property="og:title" content=" A JavaScript Quine and the Recursion Theorem ">
     <meta property="og:description" content=" A very aesthetically pleasing ECMAScript 6 Quine, and an upsetting proof of Kleene's fixed-point theorem. ">
     <meta property="og:image" content="https://ethmcc.github.io/images/vert10.jpg"/>
     <meta property="og:url" content=" ../a-javascript-quine ">
@@ -39,64 +39,71 @@
     </div>
   </nav>
   <article role="main" class="Article">
-    <h1 class="Article-title"> A JavaScript Quine, and the recursion theorem</h1>
+    <h1 class="Article-title"> A JavaScript Quine and the Recursion Theorem</h1>
     <div class="Article-meta">
       <time datetime="2020-08-20" class="Article-date">Aug 20, 2020</time>
     </div>
 
     <section class="Article-content">
-        <p>I saw the following JavaScript quine (<em>modern</em> JavaScript: ES6 and up) presented in <a href="https://youtu.be/6avJHaC3C2U?t=1802">Dylan Beatie's talk at NDC London 2020</a>: </p>
+        <p>I saw this lovely JavaScript quine in <a href="https://youtu.be/6avJHaC3C2U?t=1802">Dylan Beattie's talk at NDC London 2020</a>.</p>
 <div class="highlight"><pre><span></span><code><span class="nx">$</span><span class="o">=</span><span class="nx">_</span><span class="p">=&gt;</span><span class="sb">`$=</span><span class="si">${</span><span class="nx">$</span><span class="si">}</span><span class="sb">;$()`</span><span class="p">;</span><span class="nx">$</span><span class="p">()</span>
 </code></pre></div>
 
 
-<p>The same approach can be rendered with a few more parentheses as an <a href="https://duckduckgo.com/?q=!ducky+IIFE">IIFE</a>:</p>
+<p>The value of that expression is a string containing the very program you just typed. Here's the same trick with a few more parentheses and an immediately invoked function expression.</p>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nx">$</span><span class="o">=</span><span class="p">()=&gt;</span><span class="sb">`($=</span><span class="si">${</span><span class="nx">$</span><span class="si">}</span><span class="sb">)()`</span><span class="p">)()</span>
 </code></pre></div>
 
 
-<p>Either way, although this quine is brilliantly short, it's actually fairly easily parseable at sight. The only genuine bit of obfuscation is that <code>$</code> is being used as a variable name. You might reasonably assume this is a trick to get the variable name to match up with the template literal string (the sort of thing that does actually happen frequently with quines), but here it doesn't actually serve any purpose apart from obfuscation. We could use another variable name and we'd still have a quine just the same:</p>
+<p>You might be suspicious of the <code>$</code> at first. Was there some clever business going on with the dollar sign in the template literal? Well, let's rename the function.</p>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nx">func</span><span class="o">=</span><span class="p">()=&gt;</span><span class="sb">`(func=</span><span class="si">${</span><span class="nx">func</span><span class="si">}</span><span class="sb">)()`</span><span class="p">)()</span>
 </code></pre></div>
 
 
-<p>Pop open a console in your web browser and try it out. </p>
-<p>We can parse it by hand a bit more clearly if we look first at this bit of code:</p>
-<div class="highlight"><pre><span></span><code><span class="nx">func</span><span class="o">=</span><span class="nx">_</span><span class="p">=&gt;</span><span class="sb">`func=</span><span class="si">${</span><span class="nx">X</span><span class="si">}</span><span class="sb">;func();`</span><span class="p">;</span><span class="nx">func</span><span class="p">();</span>
+<p>Still works! These examples assume a non-strict script where the names are free to use. Here's a version you can also try in strict mode.</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="sb">`const f = </span><span class="si">${</span><span class="nx">f</span><span class="si">}</span><span class="sb">; f()`</span><span class="p">;</span><span class="w"> </span><span class="nx">f</span><span class="p">()</span>
 </code></pre></div>
 
 
-<p>If <code>X</code> were a defined expression in our source code, this would be valid JavaScript code. The first statement (terminated by the semi-colon) assigns an arrow function to the variable name <code>func</code>. The second statement executes the function we just stored in <code>func</code>. </p>
-<p>The arrow function itself ignores its input and just returns what looks like a JavaScript assignment from a template placeholder to the variable named <code>func</code>, followed by an execution statement. </p>
-<p>Plugging in <code>func</code> itself: </p>
-<div class="highlight"><pre><span></span><code><span class="nx">func</span><span class="o">=</span><span class="nx">_</span><span class="p">=&gt;</span><span class="sb">`func=</span><span class="si">${</span><span class="nx">func</span><span class="si">}</span><span class="sb">;func();`</span><span class="p">;</span><span class="nx">func</span><span class="p">();</span>
+<h2>Where's the other copy?</h2>
+<p>Try taking the program apart at the equals sign and the semicolon. There are three pieces.</p>
+<ol>
+<li>The string <code>"const f = "</code> (including the last space).</li>
+<li>The source of the arrow function.</li>
+<li>The string <code>"; f()"</code>.</li>
+</ol>
+<p>The template literal supplies the first and last pieces verbatim. And what does it put in the hole in the middle? Converting <code>f</code> to a string gives us the source of the arrow function, right down to the spaces, courtesy of <a href="https://tc39.es/ecma262/#sec-function.prototype.tostring"><code>Function.prototype.toString()</code></a> when the host makes the source available.</p>
+<p>Notice how little the function knows about its surroundings. Add a space <em>inside</em> the arrow function and the space comes along for the ride. Add one just before the final call to <code>f()</code> and you've spoiled the quine.</p>
+<h2>Kleene's recursion theorem</h2>
+<p>This feels a bit like cheating. But it also suggests a way to get a program to do something considerably more interesting with its own source than simply hand it back to us.</p>
+<p>Here's <a href="https://plato.stanford.edu/entries/recursive-functions/">Kleene's recursion theorem</a> in the usual notation. For any total computable function <span class="math">\(f\)</span> on program indices there is an index <span class="math">\(e\)</span> such that</p>
+<div class="math">$$
+\varphi_e = \varphi_{f(e)}.
+$$</div>
+<p>Think of <span class="math">\(f\)</span> as a program that rewrites programs. We're looking for a program that behaves exactly the same before and after the rewrite, on every input, including the ones on which it runs forever. The rewrite can change every last character of the source.</p>
+<p>For example, suppose the rewrite adds one to whatever number the program returns. What on earth could a fixed point look like? Well, a program that never returns on any input will do nicely.</p>
+<h2>Putting the wrapper back on</h2>
+<p>Let's work with an ordinary effective numbering of programs, with a universal interpreter. Write <span class="math">\(D(a)\)</span> for the index of the following little program, where the number <span class="math">\(a\)</span> is written into the source as a constant.</p>
+<div class="highlight"><pre><span></span><code>on input x:
+    run program a on the pair (a, x)
 </code></pre></div>
 
 
-<p>Now we have a fully valid piece of JavaScript code. The thing that makes this quine actually work, and makes the JavaScript language almost a cheating language for writing quines in, is JavaScript's <code>Function.prototype.toString()</code> method, described <a href="https://tc39.es/ecma262/#sec-function.prototype.tostring">here in the ECMAScript 262 specification</a>:</p>
-<blockquote>
-<p>If <code>Type(func)</code> is <code>Object</code> and <code>func</code> has a <code>SourceText</code> internal slot and <code>func</code> <code>SourceText</code> is a sequence of Unicode code points and <code>! HostHasSourceTextAvailable(func)</code> is <code>true</code>, then
-Return <code>! UTF16Encode(func.[[SourceText]])</code>.</p>
-</blockquote>
-<p>In other words, when we load our arrow expression into the variable <code>func</code>, the <code>Function</code> constructor gets called and remembers the source-code within the <code>SourceText</code> internal slot of the <code>new</code> <code>Function</code> object constructed. Then that source code just gets printed out when we call the <code>toString</code> method on the function or, in this case, when the template literal's placeholder calls the <code>toString()</code> method implicitly. </p>
-<hr>
-<p>However, this "cheating" makes JavaScript a perfect example language for proving Kleene's Recursion Theorem. Let's first look at the formal statement of the recursion theorem:</p>
-<blockquote>
-<p>Let <span class="math">\(f:\omega\rightarrow\omega\)</span> be computable. There is an index <span class="math">\(e\in\omega\)</span> such that <span class="math">\(\varphi_e=\varphi_{f(e)}\)</span>. </p>
-</blockquote>
-<p>Now let's suppose we take JavaScript functions as our model of computation (which assumes we've looked after some pesky details, like that we've implemented some suitable class to handle arbitrarily large integer inputs, JavaScript's memory bound of <span class="math">\(2^{32}\)</span> notwithstanding our imagination). </p>
-<p>How is our indexing of partial-computable functions defined? To obtain the <span class="math">\(e'th\)</span> partial-computable function <span class="math">\(\varphi_e\)</span>, render <span class="math">\(e\)</span> in base <span class="math">\(1,112,064\)</span>, interpret it as a UTF-16 string, and run it as JavaScript source through a JavaScript interpreter. (There are a number of reasonable ways to define input and output here, or for a cleaner take, we could abstract away input-ouput and view the <span class="math">\(e'th\)</span> program as representing the <span class="math">\(e'th\)</span> computably-enumerable set.)</p>
-<p>Since JavaScript has a <code>.toString()</code> method built into its functions, finding fixed points is easy: given a total computable function <span class="math">\(f\)</span>, let <code>source</code> be some source code fed into our algorithm (however we've decided to handle input), compute <span class="math">\(f(f.toString())\)</span> and execute it like so: </p>
-<div class="highlight"><pre><span></span><code><span class="nx">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">source</span><span class="w"> </span><span class="p">}</span>
-<span class="nx">f</span><span class="o">=</span><span class="nb">eval</span><span class="p">(</span><span class="nx">$</span><span class="p">{</span><span class="nx">source</span><span class="p">});</span>
-<span class="nx">f</span><span class="p">(</span><span class="nx">f</span><span class="p">.</span><span class="nx">toString</span><span class="p">())();</span>
+<p>We can compute <span class="math">\(D(a)\)</span> without knowing whether program <span class="math">\(a\)</span> ever halts. All we're doing is filling in a template. In particular, we can use <span class="math">\(D\)</span> in another program. Write this one and call its index <span class="math">\(b\)</span>.</p>
+<div class="highlight"><pre><span></span><code>on input (a, x):
+    e = D(a)
+    run program f(e) on input x
 </code></pre></div>
 
 
-<p>Interpret this source code as the UTF-16 string <code>f=${_e}$;\n f(f.toString())();</code> representing a number <span class="math">\(e\)</span> in base <span class="math">\(1,112,064\)</span>. Then by definition <span class="math">\(\varphi_e=\varphi_{f(e)}\)</span>. </p>
-<hr>
-<p>Of course, if you don't want to ordain JavaScript as our distinguished model of computation, you might complain about this proof: JavaScript after all is just cheating by storing the source code of our functions. But in fact, if we can prove Kleene's recursion theorem for JavaScript, then any othe language or computation model will follow by a simple lifting argument, assuming either model can simulate computations in the other. </p>
-<p>The essence of this argument is a pattern of mind-bending reasoning that comes up frequently in computability theory: because the recursion theorem <em>might as well hold</em>, it in fact <em>must hold</em>. But those details are for another post. </p>
+<p>Now take <span class="math">\(e = D(b)\)</span>. What happens when we run it on <span class="math">\(x\)</span>?</p>
+<div class="math">$$
+\varphi_{D(b)}(x)
+= \varphi_b(b,x)
+= \varphi_{f(D(b))}(x).
+$$</div>
+<p>The first equality is what the wrapper does. The second is what we wrote program <span class="math">\(b\)</span> to do. And there's our fixed point.</p>
+<p>The bit I find upsetting is that <span class="math">\(b\)</span> never had to know its own index. It takes <em>somebody else's</em> index as an argument and puts the wrapper around it. We just happened to pass it <span class="math">\(b\)</span>.</p>
 <script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
     var align = "center",
         indent = "0em",

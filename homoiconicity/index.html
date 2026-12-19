@@ -45,87 +45,36 @@
     </div>
 
     <section class="Article-content">
-        <p>Recently I wanted to use the word <em>homoiconic</em> to describe 
-a design feature. I have my own idea of what meaning is 
-conveyed by the word, but decided I should probably look up 
-modern usage to see what meaning others might take from it. </p>
-<p>I encountered a lot of arguments, and a lot of concern over 
-whether the term was even meaningful. </p>
-<p>From Wiki <em>?DefinitionOfHomoiconic</em> :</p>
+        <p>Recently I wanted to use the word <em>homoiconic</em> to describe a design feature. I thought I'd better look it up first to see what other people would take me to mean.</p>
+<p>Well, I found an argument. Several arguments, actually. Here are a few of the questions that kept coming up, paraphrased.</p>
 <blockquote>
-<p>There is some debate about what exactly consitutes
-homoiconicity, and about which languages are 
-homoiconic</p>
+<p>Is homoiconicity well-defined? Is the word mathematically rigorous? Is there a test that can be applied to show that Lisp is homoiconic but C isn't?</p>
 </blockquote>
-<p>Unfortunately this page does not exist on the current Wiki 
-as of September 2022.</p>
-<p>Questions of the following type abound on forums, which I paraphrase:</p>
-<blockquote>
-<p>Is homoiconicity well-defined? 
-Is the word mathematically rigorous? 
-Is there a test that can be applied to 
-show that Lisp is homoiconic but C isn't?</p>
-</blockquote>
-<p>To approach this question at face value, every definition I've seen attempting 
-to apply homoiconicity as a formal
-property of a language focuses on "the internal representation of code", 
-that is, they are concerned with the <em>implementation</em>. 
-If we were to try to mathematically formalize this, perhaps we could apply 
-the definition then to a formal semantics.</p>
-<p>Every approach to formalizing the semantics of C that I have seen certainly 
-doesn't take an approach that could be described as homoiconic. 
-One would expect that a natural understanding of the semantics of C 
-would discuss memory and addresses, rather than something that looks like C expressions. 
-Indeed, any language based more on procedures than on expressions, simply does 
-not have in mind the concept of homoiconicity as a design feature.</p>
-<p>Both K&amp;C and the ANSI C standard themselves are informal (mathematically) natural 
-language descriptions, 
-whereas the specifications for e.g. SML and Scheme provide formal semantics. 
-The Scheme specification, in particular, provide a fairly homoiconic 
-formal semantics in terms of mathematical objects that look very much 
-directly like Scheme expressions.</p>
-<p>However, I doubt that formally rigorous mathematical definitions will actually help 
-much here, or provide better meaning or understanding to programmers. </p>
-<p>For example, a very practical and meaningful distinction between the code-as-data 
-properties of Lisp, versus those of C, can be noticed in the following observation:</p>
-<blockquote>
-<p>You can write a Scheme interpreter in about 20 lines of Scheme.</p>
-<p>You'd be hard-pressed to write a C interpreter in less than 20,000 lines of C.  </p>
-</blockquote>
-<p>This is an observation that is directly relevant to a programmer. </p>
-<p>While it would certainly be of mathematical interest to provide some sort of formalism that 
-could help mathematicians to study this, the observation is clearly 
-meaningful and valid whether or not mathematicians have provided a 
-formalism to help explain it.</p>
-<p>Most formal mathematical definitions would not notice a difference between 20 
-lines and 20,000 lines, so a completely naive approach would be likely to fail,
-although I would not bet the house against there being some more subtle way to 
-formally tease out the difference. I would not expect this to work well for C 
-itself, because again: C doesn't have a clearly suitable formal semantics.</p>
+<p>Here's the little trick I'd like a definition to help me talk about.</p>
+<div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nb">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w">                </span><span class="c1">; 5</span>
+<span class="o">'</span><span class="p">(</span><span class="nb">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w">               </span><span class="c1">; (+ 2 3)</span>
+<span class="p">(</span><span class="nb">cdr</span><span class="w"> </span><span class="o">'</span><span class="p">(</span><span class="nb">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="p">))</span><span class="w">         </span><span class="c1">; (2 3)</span>
+<span class="p">(</span><span class="nb">cons</span><span class="w"> </span><span class="ss">'*</span><span class="w"> </span><span class="p">(</span><span class="nb">cdr</span><span class="w"> </span><span class="o">'</span><span class="p">(</span><span class="nb">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="p">)))</span><span class="w"> </span><span class="c1">; (* 2 3)</span>
+</code></pre></div>
+
+
+<p>On the first line I asked Scheme to do some arithmetic. On the second I put a single quote in front of the expression and got a list. On the last two lines I went to work on that list with the same old <code>car</code> and <code>cdr</code> sort of machinery I'd use to manipulate a grocery list.</p>
+<p>Notice that I haven't multiplied anything yet. I've written a little program that turns an expression for a sum into an expression for a product.</p>
+<h2>Whose representation?</h2>
+<p>A lot of the definitions I encountered turned on the phrase “internal representation of code”. Internal to what? I haven't the foggiest idea how my Scheme compiler represents addition by the time it's ready to generate machine code. For the purposes of my little program above, I don't need to know.</p>
+<p>Of course I can write a C program that takes a string containing <code>"2 + 3"</code> and replaces the plus sign with an asterisk. Now try it with <code>"2 + 3 + 4"</code>, and tell me which addition you meant. In Scheme, compare the two lists</p>
+<div class="highlight"><pre><span></span><code><span class="o">'</span><span class="p">(</span><span class="nb">+</span><span class="w"> </span><span class="p">(</span><span class="nb">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span>
+<span class="o">'</span><span class="p">(</span><span class="nb">+</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">(</span><span class="nb">+</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="mi">4</span><span class="p">))</span>
+</code></pre></div>
+
+
+<p>In either case I can change the outermost operation with exactly the same <code>cons</code> trick. The part I care about is that the structure of the expression is right there for me to get my hands on.</p>
 <h2>As a design concept</h2>
-<p>The approach of asking whether a language "has homoiconicity", or has not, 
-as in some sort of desirable marketing term to attract users, doesn't seem 
-particularly fruitful. To my work as a programmer, the concept of homoiconicity 
-has been more productively understood as a <em>design concept</em>.</p>
-<p>Consider the design of the UNIX shell: one runs programs in the shell by typing 
-commands, but that same sequence of commands can itself be packaged into a program itself 
-as a shell script. That is, there is homoiconicity between user interaction 
-with programs, and programs themselves. </p>
-<p>The "everything is a file" principle similarly provides 
-<em>uniformity of representation</em> between numerous other concepts, 
-e.g. between devices and device drivers.</p>
-<p>It is then the advantages that homoiconicity can provide which should be weighed: 
-extensibility, automatic extension of new features across 
-old programs without needing to rewrite the old, etc. Homoiconicity, that is, the 
-technique of 
-<em>choosing a uniform representation for objects across otherwise distinct contexts</em>, 
-can then be considered, among other techniques, as a means of 
-realizing these advantages.</p>
+<p>The question I wanted to ask as a programmer was where else I could get some mileage out of choosing a uniform representation for things I use in different contexts.</p>
+<p>Consider the UNIX shell. I spend a few minutes at the prompt getting a pipeline just right. How do I turn the result of that little interactive session into a program I can run tomorrow? Often I can paste the very same line into a shell script.</p>
+<p>That's a looser analogy. I haven't shown you how to take a pipeline apart with shell built-ins the way I took apart a Scheme expression. What I like in both designs is how little translating I have to do when I go from one activity to the other.</p>
 <h2>History of the term</h2>
-<p>Thinking of homoiconicity as a <em>design concept</em>, rather than as a formal 
-property of a language, is at least not without historical basis. Here we see the first 
-recorded use of the term in programming, by Moores and L. Peter Deutsch, 
-describing their TRAC® language<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> in the 1965 ACM Proceedings: </p>
+<p>I was pleased to find that the people who introduced the term were talking about a design decision too. Here's Calvin Mooers and L. Peter Deutsch describing TRAC®<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup> in their 1965 paper <em>TRAC, a text-handling language</em>.</p>
 <blockquote>
 <p>One of the main design goals was that the 
 input script of TRAC (what is typed in by the 
@@ -137,9 +86,6 @@ the term <em>homo-iconic</em> is applicable, from
 <em>homo</em> meaning the same, and <em>icon</em> meaning 
 representation.  </p>
 </blockquote>
-<p>We can see first of all that the term is used as a design concept, 
-and that they refer primarily to implementation, rather 
-than formal properties of the language itself.</p>
 <p>They attribute the terminology to the suggestion of 
 Warren S. McCulloch, after C.S. Peirce, and cite LISP
 as an inspiration: </p>
@@ -153,9 +99,7 @@ to being homo-iconic (excluding the machine-language functions).</p>
 <hr>
 <ol>
 <li id="fn:1">
-<p>Incidentally, TRAC® language (with the registered trademark symbol) 
-is one of the three beginner languages recommended by Ted Nelson 
-in <em>Computer Lib</em>, after BASIC and before APL.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+<p>Incidentally, TRAC® (with the registered trademark symbol) is one of the three beginner languages recommended by Ted Nelson in <em>Computer Lib</em>, after BASIC and before APL.&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
 </li>
 </ol>
 </div>

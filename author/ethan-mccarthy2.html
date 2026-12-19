@@ -47,24 +47,24 @@
  </div><!-- /.entry-content -->
         </article></li>
         <li><article class="hentry">
-                <header> <h2 class="entry-title"><a href="../a-javascript-quine" rel="bookmark" title="Permalink to A JavaScript Quine, and the recursion theorem">A JavaScript Quine, and the recursion theorem</a></h2> </header>
+                <header> <h2 class="entry-title"><a href="../a-javascript-quine" rel="bookmark" title="Permalink to A JavaScript Quine and the Recursion Theorem">A JavaScript Quine and the Recursion Theorem</a></h2> </header>
                 <footer class="post-info">
                     <time class="published" datetime="2020-08-20T00:00:00-04:00"> Aug 20, 2020 </time>
                     <address class="vcard author">By
                         <a class="url fn" href="../author/ethan-mccarthy.html">Ethan McCarthy</a>
                     </address>
                 </footer><!-- /.post-info -->
-                <div class="entry-content"> <p>I saw the following JavaScript quine (<em>modern</em> JavaScript: ES6 and up) presented in <a href="https://youtu.be/6avJHaC3C2U?t=1802">Dylan Beatie's talk at NDC London 2020</a>: </p>
+                <div class="entry-content"> <p>I saw this lovely JavaScript quine in <a href="https://youtu.be/6avJHaC3C2U?t=1802">Dylan Beattie's talk at NDC London 2020</a>.</p>
 <div class="highlight"><pre><span></span><code><span class="nx">$</span><span class="o">=</span><span class="nx">_</span><span class="p">=&gt;</span><span class="sb">`$=</span><span class="si">${</span><span class="nx">$</span><span class="si">}</span><span class="sb">;$()`</span><span class="p">;</span><span class="nx">$</span><span class="p">()</span>
 </code></pre></div>
 
 
-<p>The same approach can be rendered with a few more parentheses as an <a href="https://duckduckgo.com/?q=!ducky+IIFE">IIFE</a>:</p>
+<p>The value of that expression is a string containing the very program you just typed. Here's the same trick with a few more parentheses and an immediately invoked function expression.</p>
 <div class="highlight"><pre><span></span><code><span class="p">(</span><span class="nx">$</span><span class="o">=</span><span class="p">()=&gt;</span><span class="sb">`($=</span><span class="si">${</span><span class="nx">$</span><span class="si">}</span><span class="sb">)()`</span><span class="p">)()</span>
 </code></pre></div>
 
 
-<p>Either way, although this quine is brilliantly short, it's actually fairly easily parseable at sight …</p> </div><!-- /.entry-content -->
+<p>You might be suspicious of …</p> </div><!-- /.entry-content -->
         </article></li>
         <li><article class="hentry">
                 <header> <h2 class="entry-title"><a href="../sql-murder-mystery" rel="bookmark" title="Permalink to SQL Murder Mystery">SQL Murder Mystery</a></h2> </header>
@@ -74,9 +74,9 @@
                         <a class="url fn" href="../author/ethan-mccarthy.html">Ethan McCarthy</a>
                     </address>
                 </footer><!-- /.post-info -->
-                <div class="entry-content"> <p>Northwestern's Knight Labs has a fun little diversion for practicing your SQL commands.</p>
+                <div class="entry-content"> <p>Northwestern's Knight Lab has a fun little diversion for practicing your SQL commands.</p>
 <blockquote>
-<p>A crime has taken place and the detective needs your help. The detective gave you the crime scene report, but you somehow lost it. You vaguely remember that the crime was a ​murder​ that occurred sometime on …</p></blockquote> </div><!-- /.entry-content -->
+<p>A crime has taken place and the detective needs your help. The detective gave you the crime scene report, but you somehow lost it. You vaguely remember that the crime was a murder that occurred sometime on …</p></blockquote> </div><!-- /.entry-content -->
         </article></li>
         <li><article class="hentry">
                 <header> <h2 class="entry-title"><a href="../flip-words-kata-haskell" rel="bookmark" title="Permalink to Flipping words in Haskell">Flipping words in Haskell</a></h2> </header>
@@ -86,8 +86,13 @@
                         <a class="url fn" href="../author/ethan-mccarthy.html">Ethan McCarthy</a>
                     </address>
                 </footer><!-- /.post-info -->
-                <div class="entry-content"> <p>The following was a very simple programming kata I ran through in Haskell and had fun with. It lends itself to a very natural solution with Monads.</p>
-<p>I didn't see any other submission that took a monadic approach to this problem at all, so I thought I'd share. Here's the …</p> </div><!-- /.entry-content -->
+                <div class="entry-content"> <p>Here's a little Haskell kata I had fun with. Reverse each word of five or more characters, leaving the shorter words alone.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">flipWords</span><span class="w"> </span><span class="s">"hello, this is a sentence"</span>
+<span class="c1">-- ",olleh this is a ecnetnes"</span>
+</code></pre></div>
+
+
+<p>The comma comes along for the ride. I'll use <code>words</code> and <code>unwords</code> here, so runs of whitespace …</p> </div><!-- /.entry-content -->
         </article></li>
         <li><article class="hentry">
                 <header> <h2 class="entry-title"><a href="../javascript-lambda-anonymous" rel="bookmark" title="Permalink to Lambdas and anonymous functions in JavaScript">Lambdas and anonymous functions in JavaScript</a></h2> </header>
@@ -98,10 +103,12 @@
                     </address>
                 </footer><!-- /.post-info -->
                 <div class="entry-content"> <h2>Functions are values</h2>
-<p>There's a lot of confusion in the JavaScript community around the term “lambda”. </p>
-<p>I'll eschew pointing to any particular examples, as they can get pretty heated. 
-It all revolves around the terms "lambda expression" (or "lambda", for short), a 
-term which originated in the mathematical side of …</p> </div><!-- /.entry-content -->
+<p>Is this an anonymous function?</p>
+<div class="highlight"><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="kr">double</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">x</span><span class="p">;</span>
+</code></pre></div>
+
+
+<p>I didn't give the arrow function a name of its own. On the other hand, I can call it by name, and if I ask JavaScript for <code>double.name</code>, it tells me <code>"double"</code>. I think a lot …</p> </div><!-- /.entry-content -->
         </article></li>
         <li><article class="hentry">
                 <header> <h2 class="entry-title"><a href="../sudoku-multicover" rel="bookmark" title="Permalink to Representing Sudoku variants as set multicover problems">Representing Sudoku variants as set multicover problems</a></h2> </header>
@@ -138,15 +145,20 @@ term which originated in the mathematical side of …</p> </div><!-- /.entry-con
 <p>I've combined the <code>multicover</code> and <code>variant_sudoku</code> modules into a …</p> </div><!-- /.entry-content -->
         </article></li>
         <li><article class="hentry">
-                <header> <h2 class="entry-title"><a href="../pyenv-virtualenv" rel="bookmark" title="Permalink to Starting with pyenv-virtualenv in macOS">Starting with pyenv-virtualenv in macOS</a></h2> </header>
+                <header> <h2 class="entry-title"><a href="../pyenv-virtualenv" rel="bookmark" title="Permalink to Starting with pyenv-virtualenv on macOS">Starting with pyenv-virtualenv on macOS</a></h2> </header>
                 <footer class="post-info">
                     <time class="published" datetime="2020-05-13T00:00:00-04:00"> May 13, 2020 </time>
                     <address class="vcard author">By
                         <a class="url fn" href="../author/ethan-mccarthy.html">Ethan McCarthy</a>
                     </address>
                 </footer><!-- /.post-info -->
-                <div class="entry-content"> <p>There are a few plugins and programs available to support development in virtual environments with Python in macOS, but I've had most success with a combination of <code>pyenv</code> and <code>pyenv-virtualenv</code>.</p>
-<p>Here's the approach I take. I'll assume you have <code>Homebrew</code> installed on your system and are running <code>zsh</code> for your …</p> </div><!-- /.entry-content -->
+                <div class="entry-content"> <p>I like to be able to <code>cd</code> into this blog's directory and have the right Python interpreter and Pelican installation waiting for me. Here's how I set that up on macOS with Homebrew and zsh in 2020.</p>
+<h3>Installing <code>pyenv</code> and <code>pyenv-virtualenv</code></h3>
+<div class="highlight"><pre><span></span><code>brew<span class="w"> </span>install<span class="w"> </span>pyenv<span class="w"> </span>pyenv-virtualenv
+</code></pre></div>
+
+
+<p>I ran these commands once …</p> </div><!-- /.entry-content -->
         </article></li>
         <li><article class="hentry">
                 <header> <h2 class="entry-title"><a href="../miracle-sudoku" rel="bookmark" title="Permalink to On Miracle Sudoku">On Miracle Sudoku</a></h2> </header>

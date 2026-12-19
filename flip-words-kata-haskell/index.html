@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <title> Flipping words in Haskell >ethmcc </title>
     <meta name="author" content="Ethan McCarthy">
-    <meta property="description" content="A Code Kata involving a couple of Monads.">
+    <meta property="description" content="A Haskell kata using the Reader monad and a little function composition.">
     <meta name="viewport" content="width=device-width, initial-scale=0.85">
     <link rel="apple-touch-icon" href="/icon.png">
     <meta property="og:title" content=" Flipping words in Haskell ">
-    <meta property="og:description" content=" A Code Kata involving a couple of Monads. ">
+    <meta property="og:description" content=" A Haskell kata using the Reader monad and a little function composition. ">
     <meta property="og:image" content="https://ethmcc.github.io/images/vert10.jpg"/>
     <meta property="og:url" content=" ../flip-words-kata-haskell ">
 
@@ -45,16 +45,15 @@
     </div>
 
     <section class="Article-content">
-        <p>The following was a very simple programming kata I ran through in Haskell and had fun with. It lends itself to a very natural solution with Monads.</p>
-<p>I didn't see any other submission that took a monadic approach to this problem at all, so I thought I'd share. Here's the problem:</p>
-<blockquote>
-<p>Write a function which takes a string as input, e.g. "hello, this is a sentence", and then outputs another string where each word (space delimited) longer than 5 characters is reversed. So for our example input, the output should be: ",olleh this is a ecnetnes".</p>
-</blockquote>
-<p>In a procedural language, especially ones with excellent support for string manipulation like Python or Javascript, the most obvious approach is to split up the input string into words by splitting along <code>" "</code>, then walk through that list of words with a loop, with an if-block checking if the length of the word is long enough and then reversing it.</p>
-<p>Of course, Haskell has enough syntactic sugar to do a list comprehension, or we could <code>words</code> our string and then walk through it with a <code>foldl</code> (or for perfomance's sake probably a <code>foldr</code> would be superior), concatenating at each step of the fold with either the next string or the reverse of the next string depending on your Boolean value. In the end, this solution would look a lot like a solution written in Python or Javascript, and it's the approach I saw taken in every other submission on the kata.</p>
-<p>However, the best code in Haskell, in my opinion, doesn't just devolve back into simulating for loops and if blocks. Haskell reads cleanest when it starts with very simple functions, and then combines those functions in standard ways to build up bigger functions.</p>
+        <p>Here's a little Haskell kata I had fun with. Reverse each word of five or more characters, leaving the shorter words alone.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">flipWords</span><span class="w"> </span><span class="s">"hello, this is a sentence"</span>
+<span class="c1">-- ",olleh this is a ecnetnes"</span>
+</code></pre></div>
+
+
+<p>The comma comes along for the ride. I'll use <code>words</code> and <code>unwords</code> here, so runs of whitespace will come back as single spaces.</p>
+<p>The obvious solution is to walk through the words and ask of each one, “Is it long enough? If so, reverse it.” What interested me was that we use the same word twice, once to answer the question and once to do the reversing. There's a monad for that.</p>
 <h2>Building the word transformation with the Reader monad</h2>
-<p>The thing about this style of programming is that the minute you start doing it, you immediately run into Monads.</p>
 <p>Alright, let's get started. I'll be working in the interactive environment:</p>
 <div class="highlight"><pre><span></span><code>$<span class="w"> </span>ghci
 GHCi,<span class="w"> </span>version<span class="w"> </span><span class="m">8</span>.8.4:<span class="w"> </span>https://www.haskell.org/ghc/<span class="w">  </span>:?<span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="nb">help</span>
@@ -63,8 +62,7 @@ Prelude&gt;
 </code></pre></div>
 
 
-<p>The whole time, I'll be using ghci to check type annotations of expressions we write, using the <code>:type</code> command. Looking at how GHC interprets our type annotations will actually drive a lot of our coding: we're practicing <em>type driven development</em>, perhaps? </p>
-<p>We only really need two basic functions here. We could probably do with less, but to keep it super clear, let's write two: <code>condRev</code>, which either reverses or doesn't reverse a string, depending on a Boolean parameter, and <code>isLong</code>, which takes an <code>Int</code> and a <code>String</code> and let's us know whether the string is longer than the int.</p>
+<p>I'll let GHCi's <code>:type</code> command (or <code>:t</code> for short) drive a lot of the coding. Let's start with two functions. <code>condRev</code> takes a Boolean and decides whether to reverse a list. <code>isLong</code> checks whether a list is at least as long as a given minimum.</p>
 <div class="highlight"><pre><span></span><code><span class="kt">Prelude</span><span class="o">&gt;</span><span class="w"> </span><span class="n">condRev</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="nf">\</span><span class="n">b</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kr">if</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="n">reverse</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="n">s</span>
 <span class="kt">Prelude</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">:</span><span class="n">t</span><span class="w"> </span><span class="n">condRev</span>
 <span class="nf">condRev</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Bool</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="p">[</span><span class="n">a</span><span class="p">]</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="p">[</span><span class="n">a</span><span class="p">]</span>
@@ -75,20 +73,28 @@ Prelude&gt;
 </code></pre></div>
 
 
-<p>Now you might not notice it, but we're working already in a Monad! Specifically, we're in the <code>(-&gt;) r</code> monad. We'll need <code>Control.Monad</code>, so let's import it:</p>
+<p>We'll need the composition operator <code>(&gt;=&gt;)</code> from <code>Control.Monad</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kt">Prelude</span><span class="o">&gt;</span><span class="w"> </span><span class="kr">import</span><span class="w"> </span><span class="nn">Control.Monad</span>
 <span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span>
 </code></pre></div>
 
 
-<p>The <code>(-&gt;) r</code> Monad is a context for computation where all the monadic objects are functions with an <code>r</code> input. For us, by the way, <code>r</code> is the parameterized type <code>[a]</code> in GHCi's type annotations above. Actually, for our problem we're specifically interested in <code>[Char]</code>, or more readably, <code>String</code>.</p>
-<h3>Why use the <code>(-&gt;) String</code> monad?</h3>
-<p>How do we know we want to be in the <code>(-&gt;) String</code> Monad?</p>
-<p>Well, <code>isLong</code> is a function taking an <code>Int</code> and a <code>String</code> and outputting a <code>Bool</code>, but we don't want to think about it that way: we'd rather think of it as a function taking an <code>Int</code> as a parameter, and then returning a function <code>:: String -&gt; Bool</code>, i.e. a <code>(-&gt;) String Bool</code>. If we write <code>m</code> for our <code>(-&gt;) String</code> Monad, then we can write this as <code>m Bool</code>. It's a <em>monadic Boolean</em>.</p>
-<p>Same thing for <code>condRev</code>. It's certainly a function that takes a <code>Bool</code> and a <code>String</code> and outputs a <code>String</code>, but we'd rather think of it as a function that takes a <code>Bool</code> and then outputs a function <code>:: String -&gt; String</code>, i.e. a monadic string.</p>
+<h3>Why use the Reader monad?</h3>
+<p>Let's specialize those types to strings and put in the parentheses that Haskell usually lets us leave out.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">isLong</span><span class="w">  </span><span class="ow">::</span><span class="w"> </span><span class="kt">Int</span><span class="w">  </span><span class="ow">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Bool</span><span class="p">)</span>
+<span class="nf">condRev</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Bool</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">String</span><span class="p">)</span>
+</code></pre></div>
+
+
+<p>Read the first line from left to right. Give <code>isLong</code> a minimum length and you get back a function that's waiting for a word. Give <code>condRev</code> a Boolean and you get back another function waiting for a word. In fact, they're waiting for the <em>same</em> word.</p>
+<p>That's the Reader monad for functions, <code>(-&gt;) r</code>, with <code>String</code> playing the part of <code>r</code>. If we abbreviate <code>String -&gt; a</code> as <code>m a</code>, our two types look like this.</p>
+<div class="highlight"><pre><span></span><code><span class="nf">isLong</span><span class="w">  </span><span class="ow">::</span><span class="w"> </span><span class="kt">Int</span><span class="w">  </span><span class="ow">-&gt;</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="kt">Bool</span>
+<span class="nf">condRev</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Bool</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="kt">String</span>
+</code></pre></div>
+
+
 <h3>Composing the word transformation</h3>
-<p>In short: the data we're really interested in manipulating is all parameterized by strings, so it makes sense to be in the <code>(-&gt;) String</code> Monad.</p>
-<p>From our perspective inside the <code>(-&gt;) String</code> Monad, we think of <code>isLong</code> as a monadic function of type <code>:: Int -&gt; m Bool</code>, and <code>condRev</code> as a monadic function of type <code>:: Bool -&gt; m String</code>. We want to compose these two monadic functions and get a monadic function of type <code>:: Int -&gt; m String</code>, so we use the Kleisli arrow:</p>
+<p>We'd like to hook those two up at the <code>Bool</code> and get an <code>Int -&gt; m String</code>. Take a look at the type of Kleisli composition.</p>
 <div class="highlight"><pre><span></span><code><span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">:</span><span class="n">t</span><span class="w"> </span><span class="p">(</span><span class="o">&gt;=&gt;</span><span class="p">)</span>
 <span class="p">(</span><span class="o">&gt;=&gt;</span><span class="p">)</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Monad</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="ow">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="n">c</span>
 </code></pre></div>
@@ -101,7 +107,12 @@ Prelude&gt;
 </code></pre></div>
 
 
-<p>What does <code>condFlipWord</code> do? Well, it takes an <code>Int</code> and outputs a monadic <code>String</code>, or rather, a function from <code>String</code> to <code>String</code>. Looking at the logic of <code>isLong</code> and <code>condRev</code> it's easy to see what their Kleisli composition does:</p>
+<p>What did we get for our trouble? For functions, the Kleisli composition above expands to</p>
+<div class="highlight"><pre><span></span><code><span class="nf">condFlipWord</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="n">word</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="n">condRev</span><span class="w"> </span><span class="p">(</span><span class="n">isLong</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="n">word</span><span class="p">)</span><span class="w"> </span><span class="n">word</span>
+</code></pre></div>
+
+
+<p>There's the word twice, just as promised. The Boolean gets passed along from one function to the next, and both get to read the same input.</p>
 <div class="highlight"><pre><span></span><code><span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="n">condFlipWord</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="s">"jumping"</span>
 <span class="s">"gnipmuj"</span>
 <span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="n">condFlipWord</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="s">"jumping"</span>
@@ -119,8 +130,7 @@ Prelude&gt;
 
 
 <h2>Applying the transformation to every word</h2>
-<p>Now we're already running into another Monad, albeit likely a more familiar one.</p>
-<p>Yep, it's <code>[]</code>, the List monad. Of course, the functor for mapping functions into a List datatype is <code>map</code>. But we don't want to <code>map</code> our whole <code>condFlipWords</code> function there:</p>
+<p>Lists are monads too, though all we'll need here is <code>map</code>. Watch what happens if we hand it <code>condFlipWord</code> directly.</p>
 <div class="highlight"><pre><span></span><code><span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">:</span><span class="n">t</span><span class="w"> </span><span class="n">map</span><span class="w"> </span><span class="n">condFlipWord</span>
 <span class="nf">map</span><span class="w"> </span><span class="n">condFlipWord</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="p">[</span><span class="kt">Int</span><span class="p">]</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="p">[[</span><span class="n">a</span><span class="p">]</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="p">[</span><span class="n">a</span><span class="p">]]</span>
 </code></pre></div>
@@ -155,7 +165,7 @@ Prelude&gt;
 </code></pre></div>
 
 
-<p>Oops! Our final curried output of <code>flip condFlipWords . words</code> is of type <code>:: [String]</code>, but the uncurried output is of type <code>:: Int -&gt; [String]</code>, which we can't plug into <code>unwords</code>. We <em>only want to unwords the output</em>. Again, that means a composition: in this case using <code>(unwords .)</code>. Let's check its type first to make sure this operator makes sense to use:</p>
+<p>Oops! After we supply the sentence we still have a function waiting for an <code>Int</code>. We want to apply <code>unwords</code> to the list we get <em>after</em> supplying that last argument. Let's check the type of <code>(unwords .)</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">:</span><span class="n">t</span><span class="w"> </span><span class="p">(</span><span class="n">unwords</span><span class="w"> </span><span class="o">.</span><span class="p">)</span>
 <span class="p">(</span><span class="n">unwords</span><span class="w"> </span><span class="o">.</span><span class="p">)</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="p">[</span><span class="kt">String</span><span class="p">])</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">String</span>
 </code></pre></div>
@@ -179,12 +189,15 @@ Prelude&gt;
 
 
 <p>Here's the final behavior of our function:</p>
-<div class="highlight"><pre><span></span><code><span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="n">flipWords</span><span class="w"> </span><span class="s">"this is a sentence"</span>
-<span class="s">"this is a ecnetnes"</span>
+<div class="highlight"><pre><span></span><code><span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="n">flipWords</span><span class="w"> </span><span class="s">"hello, this is a sentence"</span>
+<span class="s">",olleh this is a ecnetnes"</span>
+<span class="kt">Prelude</span><span class="w"> </span><span class="kt">Control</span><span class="o">.</span><span class="kt">Monad</span><span class="o">&gt;</span><span class="w"> </span><span class="n">flipWords</span><span class="w"> </span><span class="s">"four fives"</span>
+<span class="s">"four sevif"</span>
 </code></pre></div>
 
 
-<p>Here's the whole code:</p>
+<p>For comparison, if we let ourselves name the minimum length, that last bit of juggling simplifies to <code>condFlipSentence n = unwords . condFlipWords n . words</code>. I'd probably write it that way outside of a kata.</p>
+<p>Here's the whole experiment in one place.</p>
 <div class="highlight"><pre><span></span><code><span class="kr">import</span><span class="w"> </span><span class="nn">Control.Monad</span>
 
 <span class="nf">condRev</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="nf">\</span><span class="n">b</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kr">if</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="n">reverse</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="n">s</span>

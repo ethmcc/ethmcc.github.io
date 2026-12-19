@@ -535,91 +535,37 @@ The algorithm constructs many familiar names, like &lt;em&gt;Maddison&lt;/em&gt;
 and some original ones, like &lt;em&gt;Skylerine&lt;/em&gt; and &lt;em&gt;Deanora&lt;/em&gt;.&lt;/p&gt;
 &lt;p&gt;I was lucky to have Jordan as a professor at Wisconsin, and he was gracious enough
 to serve on my thesis committee. Listening to him (yeah, I bought the audiobook too)
-took my right back to Madison.&lt;/p&gt;</content><category term="mathematics"/><category term="mathematics"/><category term="programming"/><category term="books"/><category term="go"/></entry><entry><title>On Homoiconicity</title><link href="https://ethmcc.github.io/homoiconicity" rel="alternate"/><published>2022-09-27T00:00:00-04:00</published><updated>2022-09-27T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2022-09-27:/homoiconicity</id><summary type="html">&lt;p&gt;Recently I wanted to use the word &lt;em&gt;homoiconic&lt;/em&gt; to describe 
-a design feature. I have my own idea of what meaning is 
-conveyed by the word, but decided I should probably look up 
-modern usage to see what meaning others might take from it. &lt;/p&gt;
-&lt;p&gt;I encountered a lot of arguments …&lt;/p&gt;</summary><content type="html">&lt;p&gt;Recently I wanted to use the word &lt;em&gt;homoiconic&lt;/em&gt; to describe 
-a design feature. I have my own idea of what meaning is 
-conveyed by the word, but decided I should probably look up 
-modern usage to see what meaning others might take from it. &lt;/p&gt;
-&lt;p&gt;I encountered a lot of arguments, and a lot of concern over 
-whether the term was even meaningful. &lt;/p&gt;
-&lt;p&gt;From Wiki &lt;em&gt;?DefinitionOfHomoiconic&lt;/em&gt; :&lt;/p&gt;
+took my right back to Madison.&lt;/p&gt;</content><category term="mathematics"/><category term="mathematics"/><category term="programming"/><category term="books"/><category term="go"/></entry><entry><title>On Homoiconicity</title><link href="https://ethmcc.github.io/homoiconicity" rel="alternate"/><published>2022-09-27T00:00:00-04:00</published><updated>2022-09-27T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2022-09-27:/homoiconicity</id><summary type="html">&lt;p&gt;Recently I wanted to use the word &lt;em&gt;homoiconic&lt;/em&gt; to describe a design feature. I thought I'd better look it up first to see what other people would take me to mean.&lt;/p&gt;
+&lt;p&gt;Well, I found an argument. Several arguments, actually. Here are a few of the questions that kept coming up …&lt;/p&gt;</summary><content type="html">&lt;p&gt;Recently I wanted to use the word &lt;em&gt;homoiconic&lt;/em&gt; to describe a design feature. I thought I'd better look it up first to see what other people would take me to mean.&lt;/p&gt;
+&lt;p&gt;Well, I found an argument. Several arguments, actually. Here are a few of the questions that kept coming up, paraphrased.&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;There is some debate about what exactly consitutes
-homoiconicity, and about which languages are 
-homoiconic&lt;/p&gt;
+&lt;p&gt;Is homoiconicity well-defined? Is the word mathematically rigorous? Is there a test that can be applied to show that Lisp is homoiconic but C isn't?&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;Unfortunately this page does not exist on the current Wiki 
-as of September 2022.&lt;/p&gt;
-&lt;p&gt;Questions of the following type abound on forums, which I paraphrase:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Is homoiconicity well-defined? 
-Is the word mathematically rigorous? 
-Is there a test that can be applied to 
-show that Lisp is homoiconic but C isn't?&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;To approach this question at face value, every definition I've seen attempting 
-to apply homoiconicity as a formal
-property of a language focuses on "the internal representation of code", 
-that is, they are concerned with the &lt;em&gt;implementation&lt;/em&gt;. 
-If we were to try to mathematically formalize this, perhaps we could apply 
-the definition then to a formal semantics.&lt;/p&gt;
-&lt;p&gt;Every approach to formalizing the semantics of C that I have seen certainly 
-doesn't take an approach that could be described as homoiconic. 
-One would expect that a natural understanding of the semantics of C 
-would discuss memory and addresses, rather than something that looks like C expressions. 
-Indeed, any language based more on procedures than on expressions, simply does 
-not have in mind the concept of homoiconicity as a design feature.&lt;/p&gt;
-&lt;p&gt;Both K&amp;amp;C and the ANSI C standard themselves are informal (mathematically) natural 
-language descriptions, 
-whereas the specifications for e.g. SML and Scheme provide formal semantics. 
-The Scheme specification, in particular, provide a fairly homoiconic 
-formal semantics in terms of mathematical objects that look very much 
-directly like Scheme expressions.&lt;/p&gt;
-&lt;p&gt;However, I doubt that formally rigorous mathematical definitions will actually help 
-much here, or provide better meaning or understanding to programmers. &lt;/p&gt;
-&lt;p&gt;For example, a very practical and meaningful distinction between the code-as-data 
-properties of Lisp, versus those of C, can be noticed in the following observation:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;You can write a Scheme interpreter in about 20 lines of Scheme.&lt;/p&gt;
-&lt;p&gt;You'd be hard-pressed to write a C interpreter in less than 20,000 lines of C.  &lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;This is an observation that is directly relevant to a programmer. &lt;/p&gt;
-&lt;p&gt;While it would certainly be of mathematical interest to provide some sort of formalism that 
-could help mathematicians to study this, the observation is clearly 
-meaningful and valid whether or not mathematicians have provided a 
-formalism to help explain it.&lt;/p&gt;
-&lt;p&gt;Most formal mathematical definitions would not notice a difference between 20 
-lines and 20,000 lines, so a completely naive approach would be likely to fail,
-although I would not bet the house against there being some more subtle way to 
-formally tease out the difference. I would not expect this to work well for C 
-itself, because again: C doesn't have a clearly suitable formal semantics.&lt;/p&gt;
+&lt;p&gt;Here's the little trick I'd like a definition to help me talk about.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;2&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;3&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt;                &lt;/span&gt;&lt;span class="c1"&gt;; 5&lt;/span&gt;
+&lt;span class="o"&gt;'&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;2&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;3&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt;               &lt;/span&gt;&lt;span class="c1"&gt;; (+ 2 3)&lt;/span&gt;
+&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;cdr&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;'&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;2&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;3&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;&lt;span class="w"&gt;         &lt;/span&gt;&lt;span class="c1"&gt;; (2 3)&lt;/span&gt;
+&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;cons&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ss"&gt;'*&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;cdr&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;'&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;2&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;3&lt;/span&gt;&lt;span class="p"&gt;)))&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="c1"&gt;; (* 2 3)&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p&gt;On the first line I asked Scheme to do some arithmetic. On the second I put a single quote in front of the expression and got a list. On the last two lines I went to work on that list with the same old &lt;code&gt;car&lt;/code&gt; and &lt;code&gt;cdr&lt;/code&gt; sort of machinery I'd use to manipulate a grocery list.&lt;/p&gt;
+&lt;p&gt;Notice that I haven't multiplied anything yet. I've written a little program that turns an expression for a sum into an expression for a product.&lt;/p&gt;
+&lt;h2&gt;Whose representation?&lt;/h2&gt;
+&lt;p&gt;A lot of the definitions I encountered turned on the phrase “internal representation of code”. Internal to what? I haven't the foggiest idea how my Scheme compiler represents addition by the time it's ready to generate machine code. For the purposes of my little program above, I don't need to know.&lt;/p&gt;
+&lt;p&gt;Of course I can write a C program that takes a string containing &lt;code&gt;"2 + 3"&lt;/code&gt; and replaces the plus sign with an asterisk. Now try it with &lt;code&gt;"2 + 3 + 4"&lt;/code&gt;, and tell me which addition you meant. In Scheme, compare the two lists&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="o"&gt;'&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;2&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;3&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;4&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="o"&gt;'&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;2&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;3&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;4&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p&gt;In either case I can change the outermost operation with exactly the same &lt;code&gt;cons&lt;/code&gt; trick. The part I care about is that the structure of the expression is right there for me to get my hands on.&lt;/p&gt;
 &lt;h2&gt;As a design concept&lt;/h2&gt;
-&lt;p&gt;The approach of asking whether a language "has homoiconicity", or has not, 
-as in some sort of desirable marketing term to attract users, doesn't seem 
-particularly fruitful. To my work as a programmer, the concept of homoiconicity 
-has been more productively understood as a &lt;em&gt;design concept&lt;/em&gt;.&lt;/p&gt;
-&lt;p&gt;Consider the design of the UNIX shell: one runs programs in the shell by typing 
-commands, but that same sequence of commands can itself be packaged into a program itself 
-as a shell script. That is, there is homoiconicity between user interaction 
-with programs, and programs themselves. &lt;/p&gt;
-&lt;p&gt;The "everything is a file" principle similarly provides 
-&lt;em&gt;uniformity of representation&lt;/em&gt; between numerous other concepts, 
-e.g. between devices and device drivers.&lt;/p&gt;
-&lt;p&gt;It is then the advantages that homoiconicity can provide which should be weighed: 
-extensibility, automatic extension of new features across 
-old programs without needing to rewrite the old, etc. Homoiconicity, that is, the 
-technique of 
-&lt;em&gt;choosing a uniform representation for objects across otherwise distinct contexts&lt;/em&gt;, 
-can then be considered, among other techniques, as a means of 
-realizing these advantages.&lt;/p&gt;
+&lt;p&gt;The question I wanted to ask as a programmer was where else I could get some mileage out of choosing a uniform representation for things I use in different contexts.&lt;/p&gt;
+&lt;p&gt;Consider the UNIX shell. I spend a few minutes at the prompt getting a pipeline just right. How do I turn the result of that little interactive session into a program I can run tomorrow? Often I can paste the very same line into a shell script.&lt;/p&gt;
+&lt;p&gt;That's a looser analogy. I haven't shown you how to take a pipeline apart with shell built-ins the way I took apart a Scheme expression. What I like in both designs is how little translating I have to do when I go from one activity to the other.&lt;/p&gt;
 &lt;h2&gt;History of the term&lt;/h2&gt;
-&lt;p&gt;Thinking of homoiconicity as a &lt;em&gt;design concept&lt;/em&gt;, rather than as a formal 
-property of a language, is at least not without historical basis. Here we see the first 
-recorded use of the term in programming, by Moores and L. Peter Deutsch, 
-describing their TRAC® language&lt;sup id="fnref:1"&gt;&lt;a class="footnote-ref" href="#fn:1"&gt;1&lt;/a&gt;&lt;/sup&gt; in the 1965 ACM Proceedings: &lt;/p&gt;
+&lt;p&gt;I was pleased to find that the people who introduced the term were talking about a design decision too. Here's Calvin Mooers and L. Peter Deutsch describing TRAC®&lt;sup id="fnref:1"&gt;&lt;a class="footnote-ref" href="#fn:1"&gt;1&lt;/a&gt;&lt;/sup&gt; in their 1965 paper &lt;em&gt;TRAC, a text-handling language&lt;/em&gt;.&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;One of the main design goals was that the 
 input script of TRAC (what is typed in by the 
@@ -631,9 +577,6 @@ the term &lt;em&gt;homo-iconic&lt;/em&gt; is applicable, from
 &lt;em&gt;homo&lt;/em&gt; meaning the same, and &lt;em&gt;icon&lt;/em&gt; meaning 
 representation.  &lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;We can see first of all that the term is used as a design concept, 
-and that they refer primarily to implementation, rather 
-than formal properties of the language itself.&lt;/p&gt;
 &lt;p&gt;They attribute the terminology to the suggestion of 
 Warren S. McCulloch, after C.S. Peirce, and cite LISP
 as an inspiration: &lt;/p&gt;
@@ -647,9 +590,7 @@ to being homo-iconic (excluding the machine-language functions).&lt;/p&gt;
 &lt;hr&gt;
 &lt;ol&gt;
 &lt;li id="fn:1"&gt;
-&lt;p&gt;Incidentally, TRAC® language (with the registered trademark symbol) 
-is one of the three beginner languages recommended by Ted Nelson 
-in &lt;em&gt;Computer Lib&lt;/em&gt;, after BASIC and before APL.&amp;#160;&lt;a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Incidentally, TRAC® (with the registered trademark symbol) is one of the three beginner languages recommended by Ted Nelson in &lt;em&gt;Computer Lib&lt;/em&gt;, after BASIC and before APL.&amp;#160;&lt;a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text"&gt;&amp;#8617;&lt;/a&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
 &lt;/div&gt;</content><category term="programming"/><category term="design"/><category term="lisp"/><category term="unix"/></entry><entry><title>On Automated Testing</title><link href="https://ethmcc.github.io/automated-testing" rel="alternate"/><published>2022-08-01T00:00:00-04:00</published><updated>2022-08-01T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2022-08-01:/automated-testing</id><summary type="html">&lt;h2&gt;What is automated testing?&lt;/h2&gt;
@@ -1056,123 +997,104 @@ pypy&lt;span class="w"&gt; &lt;/span&gt;primes2.py&lt;span class="w"&gt;  &lt;/s
     (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
     (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
 }
-&lt;/script&gt;</content><category term="programming"/><category term="javascript"/><category term="python"/><category term="node"/><category term="pypy"/><category term="v8"/><category term="jit"/></entry><entry><title>Pomoduino time-management clock</title><link href="https://ethmcc.github.io/pomoduino" rel="alternate"/><published>2021-03-28T00:00:00-04:00</published><updated>2021-03-28T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2021-03-28:/pomoduino</id><summary type="html">&lt;p class="first last"&gt;I built a pomodoro timer for Arduino-compatible microcontrollers.&lt;/p&gt;
-</summary><content type="html">&lt;p&gt;I built a Pomodoro timer out of a microcontroller and a 16-pin LCD&lt;/p&gt;
-&lt;p&gt;The Pomodoro time-management technique uses sets of four &amp;quot;Pomodoro&amp;quot; work intervals, so-named after the tomato-shaped kitchen timer used by its inventor, Francesco Cirillo.&lt;/p&gt;
-&lt;p&gt;Each Pomodoro interval is a 25-minute period of uninterrupted work, between which a short break is taken (3-5 minutes). After completing four consecutive Pomodoros, a longer break is taken (15-30 minutes).&lt;/p&gt;
-&lt;hr class="docutils" /&gt;
-&lt;div class="section" id="project"&gt;
-&lt;h2&gt;Project&lt;/h2&gt;
+&lt;/script&gt;</content><category term="programming"/><category term="javascript"/><category term="python"/><category term="node"/><category term="pypy"/><category term="v8"/><category term="jit"/></entry><entry><title>Pomoduino time-management clock</title><link href="https://ethmcc.github.io/pomoduino" rel="alternate"/><published>2021-03-28T00:00:00-04:00</published><updated>2021-03-28T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2021-03-28:/pomoduino</id><summary type="html">&lt;p class="first last"&gt;I built a Pomodoro timer for Arduino-compatible microcontrollers.&lt;/p&gt;
+</summary><content type="html">&lt;p&gt;I built a Pomodoro timer out of a microcontroller, a 16-pin LCD and a single button. A little tomato appears on the display every time you finish a work interval.&lt;/p&gt;
+&lt;p&gt;The Pomodoro technique takes its name from Francesco Cirillo's tomato-shaped kitchen timer. You work uninterrupted for 25 minutes, then take a short break of three to five minutes. Every fourth time around, you get a longer break of 15 to 30 minutes.&lt;/p&gt;
 &lt;div class="figure" style="width: 50%"&gt;
 &lt;img alt="Start the timer by pressing the button." src="https://ethmcc.github.io/images/pomodoro_demo_1.jpg" /&gt;
 &lt;p class="caption"&gt;Start the timer by pressing the button.&lt;/p&gt;
 &lt;/div&gt;
-&lt;p&gt;This one-button Arduino focus timer has firmware written in C++ with an 80-column LCD countdown and custom tomato icons.&lt;/p&gt;
-&lt;p&gt;The clock keeps track of your completed Pomodoros on the liquid-crystal display with a cute, custom tomato glyph.&lt;/p&gt;
-&lt;p&gt;After each work period, you'll be notified to take a break with a short chime. After you complete four Pomodoros, you'll be notified to take a longer break with a longer chime.&lt;/p&gt;
-&lt;hr class="docutils" /&gt;
-&lt;!-- Pictures --&gt;
-&lt;!-- - - - - - - - - --&gt;
-&lt;!-- Below you can see some demo pictures to get an idea of the project. --&gt;
-&lt;!-- .. figure:: {static}images/pomodoro_demo_2.jpg --&gt;
-&lt;!-- :alt: Watch the depleting bar as your pomodoro counts down. --&gt;
-&lt;!-- Watch the depleting bar as your pomodoro counts down. --&gt;
-&lt;!-- .. figure:: {static}images/pomodoro_demo_3.jpg --&gt;
-&lt;!-- :alt: Pomoduino will keep track of your Pomodoro sets and notify you when it's time for a break. --&gt;
-&lt;!-- Pomoduino will keep track of your Pomodoro sets and notify you when it's time for a break. --&gt;
-&lt;!-- - - - - - - - - - - --&gt;
-&lt;/div&gt;
+&lt;p&gt;A short chime tells you it's time for a short break. When you've collected four tomatoes, you get a longer chime to go with the longer break.&lt;/p&gt;
 &lt;div class="section" id="code"&gt;
 &lt;h2&gt;Code&lt;/h2&gt;
-&lt;p&gt;I've made available the firmware source code,
-an illustrated wiring guide, and documentation of my build &lt;a class="reference external" href="https://github.com/ethmcc/pomoduino"&gt;on GitHub&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;Also in the repository I've included a simulation project to verify the display states
-and buzzer pulse patterns in simulation.&lt;/p&gt;
-&lt;!-- Check out the source code for the project in Arduino's Web IDE right here: --&gt;
-&lt;!-- .. raw:: html --&gt;
-&lt;!-- &lt;iframe src=https://create.arduino.cc/editor/ethmcc/33c8d8e8-a6ca-4758-b3a0-0ed5d540db39/preview?F=ReadMe.adoc?embed style="height:510px;width:100%;margin:10px 0" frameborder=0&gt;&lt;/iframe&gt; --&gt;
+&lt;p&gt;I've put the C++ firmware, an illustrated wiring guide and my build notes &lt;a class="reference external" href="https://github.com/ethmcc/pomoduino"&gt;on GitHub&lt;/a&gt;. The repository also includes a simulation so you can check the display and buzzer patterns without wiring up the hardware.&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="programming"/><category term="arduino"/><category term="microcontrollers"/><category term="embeded systems"/><category term="c++"/><category term="project"/></entry><entry><title>Weather Journal</title><link href="https://ethmcc.github.io/weather" rel="alternate"/><published>2020-12-20T00:00:00-05:00</published><updated>2020-12-20T00:00:00-05:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-12-20:/weather</id><summary type="html">&lt;p class="first last"&gt;I wrote an Android application for keeping a journal of local weather conditions.&lt;/p&gt;
-</summary><content type="html">&lt;p&gt;I wrote an Android application for keeping a journal on the local weather.&lt;/p&gt;
+</content><category term="programming"/><category term="arduino"/><category term="microcontrollers"/><category term="embedded systems"/><category term="c++"/><category term="project"/></entry><entry><title>Weather Journal</title><link href="https://ethmcc.github.io/weather" rel="alternate"/><published>2020-12-20T00:00:00-05:00</published><updated>2020-12-20T00:00:00-05:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-12-20:/weather</id><summary type="html">&lt;p class="first last"&gt;I wrote an Android application for keeping a journal of local weather conditions.&lt;/p&gt;
+</summary><content type="html">&lt;p&gt;What do you write about when you're trying to get in the habit of writing a little every day? I figured I could always start with the weather.&lt;/p&gt;
 &lt;div class="figure"&gt;
 &lt;img alt="Keep a daily Weather Journal! Grab the local weather report for your location and write a little bit each day." src="https://ethmcc.github.io/images/weather_demo_1.png" /&gt;
 &lt;/div&gt;
-&lt;p&gt;Getting in the practice of writing a bit daily can be a helpful grounding exercise. Weather Journal is a native Android application, written in Java, with the simple premise of being a place to go each day to maintain a bit of writing ritual.&lt;/p&gt;
-&lt;p&gt;It interfaces with Android location services for GPS location, and interfaces with a third-party web API to fetch your local weather report.&lt;/p&gt;
-&lt;p&gt;Journal entries are stored in a local SQLite database, and can be edited or deleted from the app. The app also interfaces with the file system to export journal notes to text files, wherever you may want to archive them.&lt;/p&gt;
-&lt;hr class="docutils" /&gt;
-&lt;div class="section" id="pictures"&gt;
-&lt;h2&gt;Pictures&lt;/h2&gt;
-&lt;p&gt;Below you can see some more demo screenshots to get an idea of the app:&lt;/p&gt;
+&lt;p&gt;I wrote Weather Journal in Java for Android. The app gets your location from Android's location services and fetches the local weather report from a web API. That gives you a starting point for the day's entry.&lt;/p&gt;
+&lt;div class="section" id="editing-and-exporting-entries"&gt;
+&lt;h2&gt;Editing and exporting entries&lt;/h2&gt;
+&lt;p&gt;The journal itself lives in a SQLite database on your phone. You can go back and edit an old entry or delete it.&lt;/p&gt;
 &lt;div class="figure"&gt;
-&lt;img alt="Of course, you can edit ould journal entries, or delete them as you like." src="https://ethmcc.github.io/images/weather_demo_2.png" /&gt;
+&lt;img alt="Options for editing or deleting a journal entry." src="https://ethmcc.github.io/images/weather_demo_2.png" /&gt;
 &lt;/div&gt;
+&lt;p&gt;You can also export your notes as plain text files if you'd like to keep an archive elsewhere.&lt;/p&gt;
 &lt;div class="figure"&gt;
-&lt;img alt="Want to export your journal entries to archive elsewhere? The Weather Journal can do that!" src="https://ethmcc.github.io/images/weather_demo_3.png" /&gt;
+&lt;img alt="Exporting journal entries to text files." src="https://ethmcc.github.io/images/weather_demo_3.png" /&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-</content><category term="programming"/><category term="android"/><category term="mobile development"/><category term="project"/></entry><entry><title>A JavaScript Quine, and the recursion theorem</title><link href="https://ethmcc.github.io/a-javascript-quine" rel="alternate"/><published>2020-08-20T00:00:00-04:00</published><updated>2020-08-20T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-08-20:/a-javascript-quine</id><summary type="html">&lt;p&gt;I saw the following JavaScript quine (&lt;em&gt;modern&lt;/em&gt; JavaScript: ES6 and up) presented in &lt;a href="https://youtu.be/6avJHaC3C2U?t=1802"&gt;Dylan Beatie's talk at NDC London 2020&lt;/a&gt;: &lt;/p&gt;
+</content><category term="programming"/><category term="android"/><category term="mobile development"/><category term="project"/></entry><entry><title>A JavaScript Quine and the Recursion Theorem</title><link href="https://ethmcc.github.io/a-javascript-quine" rel="alternate"/><published>2020-08-20T00:00:00-04:00</published><updated>2020-08-20T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-08-20:/a-javascript-quine</id><summary type="html">&lt;p&gt;I saw this lovely JavaScript quine in &lt;a href="https://youtu.be/6avJHaC3C2U?t=1802"&gt;Dylan Beattie's talk at NDC London 2020&lt;/a&gt;.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nx"&gt;$&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="nx"&gt;_&lt;/span&gt;&lt;span class="p"&gt;=&amp;gt;&lt;/span&gt;&lt;span class="sb"&gt;`$=&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;&lt;span class="nx"&gt;$&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="sb"&gt;;$()`&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;&lt;span class="nx"&gt;$&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;The same approach can be rendered with a few more parentheses as an &lt;a href="https://duckduckgo.com/?q=!ducky+IIFE"&gt;IIFE&lt;/a&gt;:&lt;/p&gt;
+&lt;p&gt;The value of that expression is a string containing the very program you just typed. Here's the same trick with a few more parentheses and an immediately invoked function expression.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;$&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="p"&gt;()=&amp;gt;&lt;/span&gt;&lt;span class="sb"&gt;`($=&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;&lt;span class="nx"&gt;$&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="sb"&gt;)()`&lt;/span&gt;&lt;span class="p"&gt;)()&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;Either way, although this quine is brilliantly short, it's actually fairly easily parseable at sight …&lt;/p&gt;</summary><content type="html">&lt;p&gt;I saw the following JavaScript quine (&lt;em&gt;modern&lt;/em&gt; JavaScript: ES6 and up) presented in &lt;a href="https://youtu.be/6avJHaC3C2U?t=1802"&gt;Dylan Beatie's talk at NDC London 2020&lt;/a&gt;: &lt;/p&gt;
+&lt;p&gt;You might be suspicious of …&lt;/p&gt;</summary><content type="html">&lt;p&gt;I saw this lovely JavaScript quine in &lt;a href="https://youtu.be/6avJHaC3C2U?t=1802"&gt;Dylan Beattie's talk at NDC London 2020&lt;/a&gt;.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nx"&gt;$&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="nx"&gt;_&lt;/span&gt;&lt;span class="p"&gt;=&amp;gt;&lt;/span&gt;&lt;span class="sb"&gt;`$=&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;&lt;span class="nx"&gt;$&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="sb"&gt;;$()`&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;&lt;span class="nx"&gt;$&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;The same approach can be rendered with a few more parentheses as an &lt;a href="https://duckduckgo.com/?q=!ducky+IIFE"&gt;IIFE&lt;/a&gt;:&lt;/p&gt;
+&lt;p&gt;The value of that expression is a string containing the very program you just typed. Here's the same trick with a few more parentheses and an immediately invoked function expression.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;$&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="p"&gt;()=&amp;gt;&lt;/span&gt;&lt;span class="sb"&gt;`($=&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;&lt;span class="nx"&gt;$&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="sb"&gt;)()`&lt;/span&gt;&lt;span class="p"&gt;)()&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;Either way, although this quine is brilliantly short, it's actually fairly easily parseable at sight. The only genuine bit of obfuscation is that &lt;code&gt;$&lt;/code&gt; is being used as a variable name. You might reasonably assume this is a trick to get the variable name to match up with the template literal string (the sort of thing that does actually happen frequently with quines), but here it doesn't actually serve any purpose apart from obfuscation. We could use another variable name and we'd still have a quine just the same:&lt;/p&gt;
+&lt;p&gt;You might be suspicious of the &lt;code&gt;$&lt;/code&gt; at first. Was there some clever business going on with the dollar sign in the template literal? Well, let's rename the function.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;func&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="p"&gt;()=&amp;gt;&lt;/span&gt;&lt;span class="sb"&gt;`(func=&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;&lt;span class="nx"&gt;func&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="sb"&gt;)()`&lt;/span&gt;&lt;span class="p"&gt;)()&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;Pop open a console in your web browser and try it out. &lt;/p&gt;
-&lt;p&gt;We can parse it by hand a bit more clearly if we look first at this bit of code:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nx"&gt;func&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="nx"&gt;_&lt;/span&gt;&lt;span class="p"&gt;=&amp;gt;&lt;/span&gt;&lt;span class="sb"&gt;`func=&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;&lt;span class="nx"&gt;X&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="sb"&gt;;func();`&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;&lt;span class="nx"&gt;func&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;
+&lt;p&gt;Still works! These examples assume a non-strict script where the names are free to use. Here's a version you can also try in strict mode.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kd"&gt;const&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;f&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;=&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="sb"&gt;`const f = &lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;&lt;span class="nx"&gt;f&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="sb"&gt;; f()`&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;f&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;If &lt;code&gt;X&lt;/code&gt; were a defined expression in our source code, this would be valid JavaScript code. The first statement (terminated by the semi-colon) assigns an arrow function to the variable name &lt;code&gt;func&lt;/code&gt;. The second statement executes the function we just stored in &lt;code&gt;func&lt;/code&gt;. &lt;/p&gt;
-&lt;p&gt;The arrow function itself ignores its input and just returns what looks like a JavaScript assignment from a template placeholder to the variable named &lt;code&gt;func&lt;/code&gt;, followed by an execution statement. &lt;/p&gt;
-&lt;p&gt;Plugging in &lt;code&gt;func&lt;/code&gt; itself: &lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nx"&gt;func&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="nx"&gt;_&lt;/span&gt;&lt;span class="p"&gt;=&amp;gt;&lt;/span&gt;&lt;span class="sb"&gt;`func=&lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;&lt;span class="nx"&gt;func&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="sb"&gt;;func();`&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;&lt;span class="nx"&gt;func&lt;/span&gt;&lt;span class="p"&gt;();&lt;/span&gt;
+&lt;h2&gt;Where's the other copy?&lt;/h2&gt;
+&lt;p&gt;Try taking the program apart at the equals sign and the semicolon. There are three pieces.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;The string &lt;code&gt;"const f = "&lt;/code&gt; (including the last space).&lt;/li&gt;
+&lt;li&gt;The source of the arrow function.&lt;/li&gt;
+&lt;li&gt;The string &lt;code&gt;"; f()"&lt;/code&gt;.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;The template literal supplies the first and last pieces verbatim. And what does it put in the hole in the middle? Converting &lt;code&gt;f&lt;/code&gt; to a string gives us the source of the arrow function, right down to the spaces, courtesy of &lt;a href="https://tc39.es/ecma262/#sec-function.prototype.tostring"&gt;&lt;code&gt;Function.prototype.toString()&lt;/code&gt;&lt;/a&gt; when the host makes the source available.&lt;/p&gt;
+&lt;p&gt;Notice how little the function knows about its surroundings. Add a space &lt;em&gt;inside&lt;/em&gt; the arrow function and the space comes along for the ride. Add one just before the final call to &lt;code&gt;f()&lt;/code&gt; and you've spoiled the quine.&lt;/p&gt;
+&lt;h2&gt;Kleene's recursion theorem&lt;/h2&gt;
+&lt;p&gt;This feels a bit like cheating. But it also suggests a way to get a program to do something considerably more interesting with its own source than simply hand it back to us.&lt;/p&gt;
+&lt;p&gt;Here's &lt;a href="https://plato.stanford.edu/entries/recursive-functions/"&gt;Kleene's recursion theorem&lt;/a&gt; in the usual notation. For any total computable function &lt;span class="math"&gt;\(f\)&lt;/span&gt; on program indices there is an index &lt;span class="math"&gt;\(e\)&lt;/span&gt; such that&lt;/p&gt;
+&lt;div class="math"&gt;$$
+\varphi_e = \varphi_{f(e)}.
+$$&lt;/div&gt;
+&lt;p&gt;Think of &lt;span class="math"&gt;\(f\)&lt;/span&gt; as a program that rewrites programs. We're looking for a program that behaves exactly the same before and after the rewrite, on every input, including the ones on which it runs forever. The rewrite can change every last character of the source.&lt;/p&gt;
+&lt;p&gt;For example, suppose the rewrite adds one to whatever number the program returns. What on earth could a fixed point look like? Well, a program that never returns on any input will do nicely.&lt;/p&gt;
+&lt;h2&gt;Putting the wrapper back on&lt;/h2&gt;
+&lt;p&gt;Let's work with an ordinary effective numbering of programs, with a universal interpreter. Write &lt;span class="math"&gt;\(D(a)\)&lt;/span&gt; for the index of the following little program, where the number &lt;span class="math"&gt;\(a\)&lt;/span&gt; is written into the source as a constant.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;on input x:
+    run program a on the pair (a, x)
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;Now we have a fully valid piece of JavaScript code. The thing that makes this quine actually work, and makes the JavaScript language almost a cheating language for writing quines in, is JavaScript's &lt;code&gt;Function.prototype.toString()&lt;/code&gt; method, described &lt;a href="https://tc39.es/ecma262/#sec-function.prototype.tostring"&gt;here in the ECMAScript 262 specification&lt;/a&gt;:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;If &lt;code&gt;Type(func)&lt;/code&gt; is &lt;code&gt;Object&lt;/code&gt; and &lt;code&gt;func&lt;/code&gt; has a &lt;code&gt;SourceText&lt;/code&gt; internal slot and &lt;code&gt;func&lt;/code&gt; &lt;code&gt;SourceText&lt;/code&gt; is a sequence of Unicode code points and &lt;code&gt;! HostHasSourceTextAvailable(func)&lt;/code&gt; is &lt;code&gt;true&lt;/code&gt;, then
-Return &lt;code&gt;! UTF16Encode(func.[[SourceText]])&lt;/code&gt;.&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;In other words, when we load our arrow expression into the variable &lt;code&gt;func&lt;/code&gt;, the &lt;code&gt;Function&lt;/code&gt; constructor gets called and remembers the source-code within the &lt;code&gt;SourceText&lt;/code&gt; internal slot of the &lt;code&gt;new&lt;/code&gt; &lt;code&gt;Function&lt;/code&gt; object constructed. Then that source code just gets printed out when we call the &lt;code&gt;toString&lt;/code&gt; method on the function or, in this case, when the template literal's placeholder calls the &lt;code&gt;toString()&lt;/code&gt; method implicitly. &lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;However, this "cheating" makes JavaScript a perfect example language for proving Kleene's Recursion Theorem. Let's first look at the formal statement of the recursion theorem:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Let &lt;span class="math"&gt;\(f:\omega\rightarrow\omega\)&lt;/span&gt; be computable. There is an index &lt;span class="math"&gt;\(e\in\omega\)&lt;/span&gt; such that &lt;span class="math"&gt;\(\varphi_e=\varphi_{f(e)}\)&lt;/span&gt;. &lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;Now let's suppose we take JavaScript functions as our model of computation (which assumes we've looked after some pesky details, like that we've implemented some suitable class to handle arbitrarily large integer inputs, JavaScript's memory bound of &lt;span class="math"&gt;\(2^{32}\)&lt;/span&gt; notwithstanding our imagination). &lt;/p&gt;
-&lt;p&gt;How is our indexing of partial-computable functions defined? To obtain the &lt;span class="math"&gt;\(e'th\)&lt;/span&gt; partial-computable function &lt;span class="math"&gt;\(\varphi_e\)&lt;/span&gt;, render &lt;span class="math"&gt;\(e\)&lt;/span&gt; in base &lt;span class="math"&gt;\(1,112,064\)&lt;/span&gt;, interpret it as a UTF-16 string, and run it as JavaScript source through a JavaScript interpreter. (There are a number of reasonable ways to define input and output here, or for a cleaner take, we could abstract away input-ouput and view the &lt;span class="math"&gt;\(e'th\)&lt;/span&gt; program as representing the &lt;span class="math"&gt;\(e'th\)&lt;/span&gt; computably-enumerable set.)&lt;/p&gt;
-&lt;p&gt;Since JavaScript has a &lt;code&gt;.toString()&lt;/code&gt; method built into its functions, finding fixed points is easy: given a total computable function &lt;span class="math"&gt;\(f\)&lt;/span&gt;, let &lt;code&gt;source&lt;/code&gt; be some source code fed into our algorithm (however we've decided to handle input), compute &lt;span class="math"&gt;\(f(f.toString())\)&lt;/span&gt; and execute it like so: &lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nx"&gt;source&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;source&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;
-&lt;span class="nx"&gt;f&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="nb"&gt;eval&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;$&lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="nx"&gt;source&lt;/span&gt;&lt;span class="p"&gt;});&lt;/span&gt;
-&lt;span class="nx"&gt;f&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;f&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;toString&lt;/span&gt;&lt;span class="p"&gt;())();&lt;/span&gt;
+&lt;p&gt;We can compute &lt;span class="math"&gt;\(D(a)\)&lt;/span&gt; without knowing whether program &lt;span class="math"&gt;\(a\)&lt;/span&gt; ever halts. All we're doing is filling in a template. In particular, we can use &lt;span class="math"&gt;\(D\)&lt;/span&gt; in another program. Write this one and call its index &lt;span class="math"&gt;\(b\)&lt;/span&gt;.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;on input (a, x):
+    e = D(a)
+    run program f(e) on input x
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;Interpret this source code as the UTF-16 string &lt;code&gt;f=${_e}$;\n f(f.toString())();&lt;/code&gt; representing a number &lt;span class="math"&gt;\(e\)&lt;/span&gt; in base &lt;span class="math"&gt;\(1,112,064\)&lt;/span&gt;. Then by definition &lt;span class="math"&gt;\(\varphi_e=\varphi_{f(e)}\)&lt;/span&gt;. &lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;Of course, if you don't want to ordain JavaScript as our distinguished model of computation, you might complain about this proof: JavaScript after all is just cheating by storing the source code of our functions. But in fact, if we can prove Kleene's recursion theorem for JavaScript, then any othe language or computation model will follow by a simple lifting argument, assuming either model can simulate computations in the other. &lt;/p&gt;
-&lt;p&gt;The essence of this argument is a pattern of mind-bending reasoning that comes up frequently in computability theory: because the recursion theorem &lt;em&gt;might as well hold&lt;/em&gt;, it in fact &lt;em&gt;must hold&lt;/em&gt;. But those details are for another post. &lt;/p&gt;
+&lt;p&gt;Now take &lt;span class="math"&gt;\(e = D(b)\)&lt;/span&gt;. What happens when we run it on &lt;span class="math"&gt;\(x\)&lt;/span&gt;?&lt;/p&gt;
+&lt;div class="math"&gt;$$
+\varphi_{D(b)}(x)
+= \varphi_b(b,x)
+= \varphi_{f(D(b))}(x).
+$$&lt;/div&gt;
+&lt;p&gt;The first equality is what the wrapper does. The second is what we wrote program &lt;span class="math"&gt;\(b\)&lt;/span&gt; to do. And there's our fixed point.&lt;/p&gt;
+&lt;p&gt;The bit I find upsetting is that &lt;span class="math"&gt;\(b\)&lt;/span&gt; never had to know its own index. It takes &lt;em&gt;somebody else's&lt;/em&gt; index as an argument and puts the wrapper around it. We just happened to pass it &lt;span class="math"&gt;\(b\)&lt;/span&gt;.&lt;/p&gt;
 &lt;script type="text/javascript"&gt;if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
     var align = "center",
         indent = "0em",
@@ -1234,16 +1156,16 @@ Return &lt;code&gt;! UTF16Encode(func.[[SourceText]])&lt;/code&gt;.&lt;/p&gt;
     (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
     (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
 }
-&lt;/script&gt;</content><category term="mathematics"/><category term="javascript"/><category term="mathematics"/></entry><entry><title>SQL Murder Mystery</title><link href="https://ethmcc.github.io/sql-murder-mystery" rel="alternate"/><published>2020-08-01T00:00:00-04:00</published><updated>2020-08-01T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-08-01:/sql-murder-mystery</id><summary type="html">&lt;p&gt;Northwestern's Knight Labs has a fun little diversion for practicing your SQL commands.&lt;/p&gt;
+&lt;/script&gt;</content><category term="mathematics"/><category term="javascript"/><category term="mathematics"/></entry><entry><title>SQL Murder Mystery</title><link href="https://ethmcc.github.io/sql-murder-mystery" rel="alternate"/><published>2020-08-01T00:00:00-04:00</published><updated>2020-08-01T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-08-01:/sql-murder-mystery</id><summary type="html">&lt;p&gt;Northwestern's Knight Lab has a fun little diversion for practicing your SQL commands.&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;A crime has taken place and the detective needs your help. The detective gave you the crime scene report, but you somehow lost it. You vaguely remember that the crime was a ​murder​ that occurred sometime on …&lt;/p&gt;&lt;/blockquote&gt;</summary><content type="html">&lt;p&gt;Northwestern's Knight Labs has a fun little diversion for practicing your SQL commands.&lt;/p&gt;
+&lt;p&gt;A crime has taken place and the detective needs your help. The detective gave you the crime scene report, but you somehow lost it. You vaguely remember that the crime was a murder that occurred sometime on …&lt;/p&gt;&lt;/blockquote&gt;</summary><content type="html">&lt;p&gt;Northwestern's Knight Lab has a fun little diversion for practicing your SQL commands.&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;A crime has taken place and the detective needs your help. The detective gave you the crime scene report, but you somehow lost it. You vaguely remember that the crime was a ​murder​ that occurred sometime on ​Jan.15, 2018​ and that it took place in ​SQL City​. Start by retrieving the corresponding crime scene report from the police department’s database.&lt;/p&gt;
+&lt;p&gt;A crime has taken place and the detective needs your help. The detective gave you the crime scene report, but you somehow lost it. You vaguely remember that the crime was a murder that occurred sometime on Jan.15, 2018 and that it took place in SQL City. Start by retrieving the corresponding crime scene report from the police department’s database.&lt;/p&gt;
 &lt;/blockquote&gt;
-&lt;p&gt;You can check it out for yourself here: &lt;a href="http://mystery.knightlab.com/"&gt;SQL Murder Mystery&lt;/a&gt;.&lt;/p&gt;
-&lt;p&gt;Spoiler alert, here's how my experience went below:&lt;/p&gt;
+&lt;p&gt;You can check it out for yourself here: &lt;a href="https://mystery.knightlab.com/"&gt;SQL Murder Mystery&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Spoilers ahead.&lt;/strong&gt; If you'd like to solve it yourself, stop here.&lt;/p&gt;
 &lt;hr&gt;
-&lt;p&gt;Alright, I know I want to look at the &lt;code&gt;crime_scene_reports&lt;/code&gt;, but looking at the scheme table doesn't tell me what the &lt;code&gt;date&lt;/code&gt; format is so I'll check first:&lt;/p&gt;
+&lt;p&gt;The schema tells me there's a &lt;code&gt;date&lt;/code&gt; column in &lt;code&gt;crime_scene_report&lt;/code&gt;. How are the dates stored? Let's look at one.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;select&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;*&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;crime_scene_report&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;limit&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;1&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
@@ -1253,7 +1175,7 @@ Return &lt;code&gt;! UTF16Encode(func.[[SourceText]])&lt;/code&gt;.&lt;/p&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;Alright, looks like yyymmdd, so let's grab our crime scene report:&lt;/p&gt;
+&lt;p&gt;Alright, looks like &lt;code&gt;YYYYMMDD&lt;/code&gt;, so let's grab our crime scene report:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;select&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;description&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;crime_scene_report&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;where&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;type&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'murder'&lt;/span&gt;
 &lt;span class="k"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;city&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'SQL City'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;date&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'20180115'&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
@@ -1267,7 +1189,7 @@ somewhere on "Franklin Ave".
 
 
 &lt;hr&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;select&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="err"&gt;\&lt;/span&gt;&lt;span class="o"&gt;*&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;person&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;select&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;*&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;person&lt;/span&gt;
 &lt;span class="k"&gt;where&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;name&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;like&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'Annabel%'&lt;/span&gt;
 &lt;span class="k"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;address_street_name&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;like&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'Franklin%'&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
@@ -1279,7 +1201,7 @@ somewhere on "Franklin Ave".
 
 
 &lt;p&gt;If it were real life, I'd probably try both &lt;code&gt;asc&lt;/code&gt; and &lt;code&gt;desc&lt;/code&gt; for the "last house."&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;select&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="err"&gt;\&lt;/span&gt;&lt;span class="o"&gt;*&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;person&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;select&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;*&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;person&lt;/span&gt;
 &lt;span class="k"&gt;where&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;address_street_name&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'Northwestern Dr'&lt;/span&gt;
 &lt;span class="k"&gt;order&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;by&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;address_number&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;desc&lt;/span&gt;
 &lt;span class="k"&gt;limit&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;1&lt;/span&gt;
@@ -1292,7 +1214,7 @@ somewhere on "Franklin Ave".
 
 
 &lt;hr&gt;
-&lt;p&gt;I tried Morty's interview first and never actually went back to Annabel's (turns out she didn't have one).&lt;/p&gt;
+&lt;p&gt;I tried Morty's interview first and never actually went back to Annabel's.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;select&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;transcript&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;interview&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;where&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;person_id&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;14887&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
@@ -1305,7 +1227,7 @@ somewhere on "Franklin Ave".
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;Alright, another basic command here:&lt;/p&gt;
+&lt;p&gt;How many gold members have an ID beginning with &lt;code&gt;48Z&lt;/code&gt;?&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;select&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;name&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;get_fit_now_member&lt;/span&gt;
 &lt;span class="k"&gt;where&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;id&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;like&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'48Z%'&lt;/span&gt;
 &lt;span class="k"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;membership_status&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'gold'&lt;/span&gt;
@@ -1319,7 +1241,7 @@ Jeremy Bowers
 
 
 &lt;p&gt;Well now, not narrowed down yet. Finally we get to use some &lt;code&gt;join&lt;/code&gt;s!&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;select&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;get_fit_now_member&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;name&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;get_fit_now_member&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;select&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;person&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;id&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;get_fit_now_member&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;name&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;get_fit_now_member&lt;/span&gt;
 &lt;span class="k"&gt;join&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;person&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;on&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;get_fit_now_member&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;person_id&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;person&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;id&lt;/span&gt;
 &lt;span class="k"&gt;join&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;drivers_license&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;on&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;person&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;license_id&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;drivers_license&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;id&lt;/span&gt;
 &lt;span class="k"&gt;where&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;get_fit_now_member&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;id&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;like&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'48Z%'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;get_fit_now_member&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;membership_status&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'gold'&lt;/span&gt;
@@ -1327,15 +1249,15 @@ Jeremy Bowers
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;name
-Jeremy Bowers
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;id    name
+67318 Jeremy Bowers
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
 &lt;p&gt;There's our perp!&lt;/p&gt;
 &lt;hr&gt;
-&lt;p&gt;The exercise goes on and asks you to find out the mastermind behind it, let's look to see if our perp had an interview:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;select&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;transcript&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;interview&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;where&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;person_id&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;67318&lt;/span&gt;&lt;span class="err"&gt;​&lt;/span&gt;
+&lt;p&gt;But who hired him? We kept Jeremy's &lt;code&gt;person.id&lt;/code&gt; in the last query, so we can look up his interview directly.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;select&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;transcript&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;interview&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;where&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;person_id&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;67318&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
@@ -1347,38 +1269,41 @@ attended the SQL Symphony Concert 3 times in December 2017.
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;Alright now, challenge! Let's try to do this in a single shot. We're going to have to &lt;code&gt;join&lt;/code&gt; our &lt;code&gt;person&lt;/code&gt; and &lt;code&gt;drivers_license&lt;/code&gt; tables with the &lt;code&gt;facebook_event_checkin&lt;/code&gt; table.&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;select&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;name&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;facebook_event_checkin&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;event_name&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;facebook_event_checkin&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nb"&gt;date&lt;/span&gt;
-&lt;span class="k"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;person&lt;/span&gt;
-&lt;span class="k"&gt;join&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;drivers_license&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;on&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;person&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;license_id&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;drivers_license&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;id&lt;/span&gt;
-&lt;span class="k"&gt;join&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;facebook_event_checkin&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;on&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;facebook_event_checkin&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;person_id&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;person&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;id&lt;/span&gt;
-&lt;span class="k"&gt;where&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;facebook_event_checkin&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;event_name&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;like&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'%symphony%'&lt;/span&gt;
-&lt;span class="k"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;drivers_license&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;car_make&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'Tesla'&lt;/span&gt;
-&lt;span class="k"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;drivers_license&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;car_model&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'Model S'&lt;/span&gt;
-&lt;span class="k"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;drivers_license&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;hair_color&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'red'&lt;/span&gt;
-&lt;span class="k"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;drivers_license&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;gender&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'female'&lt;/span&gt;
+&lt;p&gt;Alright, let's try to do this in a single shot. We can filter individual check-ins by date, but how do we ask for somebody who went to the concert &lt;em&gt;three times&lt;/em&gt;?&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="k"&gt;select&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;p&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;name&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;count&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="o"&gt;*&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;as&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;visits&lt;/span&gt;
+&lt;span class="k"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;person&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;as&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;p&lt;/span&gt;
+&lt;span class="k"&gt;join&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;drivers_license&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;as&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;d&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;on&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;p&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;license_id&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;d&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;id&lt;/span&gt;
+&lt;span class="k"&gt;join&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;facebook_event_checkin&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;as&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;c&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;on&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;c&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;person_id&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;p&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;id&lt;/span&gt;
+&lt;span class="k"&gt;where&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;c&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;event_name&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'SQL Symphony Concert'&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="k"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;c&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nb"&gt;date&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;between&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;20171201&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;20171231&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="k"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;d&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;car_make&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'Tesla'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;d&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;car_model&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'Model S'&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="k"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;d&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;hair_color&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'red'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;d&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;gender&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'female'&lt;/span&gt;
+&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="k"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;d&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;height&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;between&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;65&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;67&lt;/span&gt;
+&lt;span class="k"&gt;group&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;by&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;p&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;id&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;p&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;name&lt;/span&gt;
+&lt;span class="k"&gt;having&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;count&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="o"&gt;*&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;3&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;name             event_name           date
-Miranda Priestly SQL Symphony Concert 20171206
-Miranda Priestly SQL Symphony Concert 20171212
-Miranda Priestly SQL Symphony Concert 20171229
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;name             visits
+Miranda Priestly 3
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;There's our three visits in 2017!&lt;/p&gt;
-&lt;/details&gt;</content><category term="programming"/><category term="sql"/><category term="databases"/></entry><entry><title>Flipping words in Haskell</title><link href="https://ethmcc.github.io/flip-words-kata-haskell" rel="alternate"/><published>2020-07-30T00:00:00-04:00</published><updated>2020-07-30T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-07-30:/flip-words-kata-haskell</id><summary type="html">&lt;p&gt;The following was a very simple programming kata I ran through in Haskell and had fun with. It lends itself to a very natural solution with Monads.&lt;/p&gt;
-&lt;p&gt;I didn't see any other submission that took a monadic approach to this problem at all, so I thought I'd share. Here's the …&lt;/p&gt;</summary><content type="html">&lt;p&gt;The following was a very simple programming kata I ran through in Haskell and had fun with. It lends itself to a very natural solution with Monads.&lt;/p&gt;
-&lt;p&gt;I didn't see any other submission that took a monadic approach to this problem at all, so I thought I'd share. Here's the problem:&lt;/p&gt;
-&lt;blockquote&gt;
-&lt;p&gt;Write a function which takes a string as input, e.g. "hello, this is a sentence", and then outputs another string where each word (space delimited) longer than 5 characters is reversed. So for our example input, the output should be: ",olleh this is a ecnetnes".&lt;/p&gt;
-&lt;/blockquote&gt;
-&lt;p&gt;In a procedural language, especially ones with excellent support for string manipulation like Python or Javascript, the most obvious approach is to split up the input string into words by splitting along &lt;code&gt;" "&lt;/code&gt;, then walk through that list of words with a loop, with an if-block checking if the length of the word is long enough and then reversing it.&lt;/p&gt;
-&lt;p&gt;Of course, Haskell has enough syntactic sugar to do a list comprehension, or we could &lt;code&gt;words&lt;/code&gt; our string and then walk through it with a &lt;code&gt;foldl&lt;/code&gt; (or for perfomance's sake probably a &lt;code&gt;foldr&lt;/code&gt; would be superior), concatenating at each step of the fold with either the next string or the reverse of the next string depending on your Boolean value. In the end, this solution would look a lot like a solution written in Python or Javascript, and it's the approach I saw taken in every other submission on the kata.&lt;/p&gt;
-&lt;p&gt;However, the best code in Haskell, in my opinion, doesn't just devolve back into simulating for loops and if blocks. Haskell reads cleanest when it starts with very simple functions, and then combines those functions in standard ways to build up bigger functions.&lt;/p&gt;
+&lt;p&gt;The &lt;code&gt;where&lt;/code&gt; clause picks out the check-ins we're interested in. We group those by person (two people could have the same name), and &lt;code&gt;having&lt;/code&gt; lets us check the count for each group. There's our mastermind!&lt;/p&gt;</content><category term="programming"/><category term="sql"/><category term="databases"/></entry><entry><title>Flipping words in Haskell</title><link href="https://ethmcc.github.io/flip-words-kata-haskell" rel="alternate"/><published>2020-07-30T00:00:00-04:00</published><updated>2020-07-30T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-07-30:/flip-words-kata-haskell</id><summary type="html">&lt;p&gt;Here's a little Haskell kata I had fun with. Reverse each word of five or more characters, leaving the shorter words alone.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nf"&gt;flipWords&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"hello, this is a sentence"&lt;/span&gt;
+&lt;span class="c1"&gt;-- ",olleh this is a ecnetnes"&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p&gt;The comma comes along for the ride. I'll use &lt;code&gt;words&lt;/code&gt; and &lt;code&gt;unwords&lt;/code&gt; here, so runs of whitespace …&lt;/p&gt;</summary><content type="html">&lt;p&gt;Here's a little Haskell kata I had fun with. Reverse each word of five or more characters, leaving the shorter words alone.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nf"&gt;flipWords&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"hello, this is a sentence"&lt;/span&gt;
+&lt;span class="c1"&gt;-- ",olleh this is a ecnetnes"&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p&gt;The comma comes along for the ride. I'll use &lt;code&gt;words&lt;/code&gt; and &lt;code&gt;unwords&lt;/code&gt; here, so runs of whitespace will come back as single spaces.&lt;/p&gt;
+&lt;p&gt;The obvious solution is to walk through the words and ask of each one, “Is it long enough? If so, reverse it.” What interested me was that we use the same word twice, once to answer the question and once to do the reversing. There's a monad for that.&lt;/p&gt;
 &lt;h2&gt;Building the word transformation with the Reader monad&lt;/h2&gt;
-&lt;p&gt;The thing about this style of programming is that the minute you start doing it, you immediately run into Monads.&lt;/p&gt;
 &lt;p&gt;Alright, let's get started. I'll be working in the interactive environment:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;$&lt;span class="w"&gt; &lt;/span&gt;ghci
 GHCi,&lt;span class="w"&gt; &lt;/span&gt;version&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;8&lt;/span&gt;.8.4:&lt;span class="w"&gt; &lt;/span&gt;https://www.haskell.org/ghc/&lt;span class="w"&gt;  &lt;/span&gt;:?&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;for&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;help&lt;/span&gt;
@@ -1387,8 +1312,7 @@ Prelude&amp;gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;The whole time, I'll be using ghci to check type annotations of expressions we write, using the &lt;code&gt;:type&lt;/code&gt; command. Looking at how GHC interprets our type annotations will actually drive a lot of our coding: we're practicing &lt;em&gt;type driven development&lt;/em&gt;, perhaps? &lt;/p&gt;
-&lt;p&gt;We only really need two basic functions here. We could probably do with less, but to keep it super clear, let's write two: &lt;code&gt;condRev&lt;/code&gt;, which either reverses or doesn't reverse a string, depending on a Boolean parameter, and &lt;code&gt;isLong&lt;/code&gt;, which takes an &lt;code&gt;Int&lt;/code&gt; and a &lt;code&gt;String&lt;/code&gt; and let's us know whether the string is longer than the int.&lt;/p&gt;
+&lt;p&gt;I'll let GHCi's &lt;code&gt;:type&lt;/code&gt; command (or &lt;code&gt;:t&lt;/code&gt; for short) drive a lot of the coding. Let's start with two functions. &lt;code&gt;condRev&lt;/code&gt; takes a Boolean and decides whether to reverse a list. &lt;code&gt;isLong&lt;/code&gt; checks whether a list is at least as long as a given minimum.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kt"&gt;Prelude&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;condRev&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;\&lt;/span&gt;&lt;span class="n"&gt;b&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;s&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;if&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;b&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;then&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;reverse&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;s&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;else&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;s&lt;/span&gt;
 &lt;span class="kt"&gt;Prelude&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;:&lt;/span&gt;&lt;span class="n"&gt;t&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;condRev&lt;/span&gt;
 &lt;span class="nf"&gt;condRev&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;::&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;Bool&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="n"&gt;a&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="n"&gt;a&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;
@@ -1399,20 +1323,28 @@ Prelude&amp;gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;Now you might not notice it, but we're working already in a Monad! Specifically, we're in the &lt;code&gt;(-&amp;gt;) r&lt;/code&gt; monad. We'll need &lt;code&gt;Control.Monad&lt;/code&gt;, so let's import it:&lt;/p&gt;
+&lt;p&gt;We'll need the composition operator &lt;code&gt;(&amp;gt;=&amp;gt;)&lt;/code&gt; from &lt;code&gt;Control.Monad&lt;/code&gt;.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kt"&gt;Prelude&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;Control.Monad&lt;/span&gt;
 &lt;span class="kt"&gt;Prelude&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;Control&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="kt"&gt;Monad&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;The &lt;code&gt;(-&amp;gt;) r&lt;/code&gt; Monad is a context for computation where all the monadic objects are functions with an &lt;code&gt;r&lt;/code&gt; input. For us, by the way, &lt;code&gt;r&lt;/code&gt; is the parameterized type &lt;code&gt;[a]&lt;/code&gt; in GHCi's type annotations above. Actually, for our problem we're specifically interested in &lt;code&gt;[Char]&lt;/code&gt;, or more readably, &lt;code&gt;String&lt;/code&gt;.&lt;/p&gt;
-&lt;h3&gt;Why use the &lt;code&gt;(-&amp;gt;) String&lt;/code&gt; monad?&lt;/h3&gt;
-&lt;p&gt;How do we know we want to be in the &lt;code&gt;(-&amp;gt;) String&lt;/code&gt; Monad?&lt;/p&gt;
-&lt;p&gt;Well, &lt;code&gt;isLong&lt;/code&gt; is a function taking an &lt;code&gt;Int&lt;/code&gt; and a &lt;code&gt;String&lt;/code&gt; and outputting a &lt;code&gt;Bool&lt;/code&gt;, but we don't want to think about it that way: we'd rather think of it as a function taking an &lt;code&gt;Int&lt;/code&gt; as a parameter, and then returning a function &lt;code&gt;:: String -&amp;gt; Bool&lt;/code&gt;, i.e. a &lt;code&gt;(-&amp;gt;) String Bool&lt;/code&gt;. If we write &lt;code&gt;m&lt;/code&gt; for our &lt;code&gt;(-&amp;gt;) String&lt;/code&gt; Monad, then we can write this as &lt;code&gt;m Bool&lt;/code&gt;. It's a &lt;em&gt;monadic Boolean&lt;/em&gt;.&lt;/p&gt;
-&lt;p&gt;Same thing for &lt;code&gt;condRev&lt;/code&gt;. It's certainly a function that takes a &lt;code&gt;Bool&lt;/code&gt; and a &lt;code&gt;String&lt;/code&gt; and outputs a &lt;code&gt;String&lt;/code&gt;, but we'd rather think of it as a function that takes a &lt;code&gt;Bool&lt;/code&gt; and then outputs a function &lt;code&gt;:: String -&amp;gt; String&lt;/code&gt;, i.e. a monadic string.&lt;/p&gt;
+&lt;h3&gt;Why use the Reader monad?&lt;/h3&gt;
+&lt;p&gt;Let's specialize those types to strings and put in the parentheses that Haskell usually lets us leave out.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nf"&gt;isLong&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="ow"&gt;::&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;Int&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="kt"&gt;String&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;Bool&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="nf"&gt;condRev&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;::&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;Bool&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="kt"&gt;String&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;String&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p&gt;Read the first line from left to right. Give &lt;code&gt;isLong&lt;/code&gt; a minimum length and you get back a function that's waiting for a word. Give &lt;code&gt;condRev&lt;/code&gt; a Boolean and you get back another function waiting for a word. In fact, they're waiting for the &lt;em&gt;same&lt;/em&gt; word.&lt;/p&gt;
+&lt;p&gt;That's the Reader monad for functions, &lt;code&gt;(-&amp;gt;) r&lt;/code&gt;, with &lt;code&gt;String&lt;/code&gt; playing the part of &lt;code&gt;r&lt;/code&gt;. If we abbreviate &lt;code&gt;String -&amp;gt; a&lt;/code&gt; as &lt;code&gt;m a&lt;/code&gt;, our two types look like this.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nf"&gt;isLong&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="ow"&gt;::&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;Int&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;m&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;Bool&lt;/span&gt;
+&lt;span class="nf"&gt;condRev&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;::&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;Bool&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;m&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;String&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+
 &lt;h3&gt;Composing the word transformation&lt;/h3&gt;
-&lt;p&gt;In short: the data we're really interested in manipulating is all parameterized by strings, so it makes sense to be in the &lt;code&gt;(-&amp;gt;) String&lt;/code&gt; Monad.&lt;/p&gt;
-&lt;p&gt;From our perspective inside the &lt;code&gt;(-&amp;gt;) String&lt;/code&gt; Monad, we think of &lt;code&gt;isLong&lt;/code&gt; as a monadic function of type &lt;code&gt;:: Int -&amp;gt; m Bool&lt;/code&gt;, and &lt;code&gt;condRev&lt;/code&gt; as a monadic function of type &lt;code&gt;:: Bool -&amp;gt; m String&lt;/code&gt;. We want to compose these two monadic functions and get a monadic function of type &lt;code&gt;:: Int -&amp;gt; m String&lt;/code&gt;, so we use the Kleisli arrow:&lt;/p&gt;
+&lt;p&gt;We'd like to hook those two up at the &lt;code&gt;Bool&lt;/code&gt; and get an &lt;code&gt;Int -&amp;gt; m String&lt;/code&gt;. Take a look at the type of Kleisli composition.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kt"&gt;Prelude&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;Control&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="kt"&gt;Monad&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;:&lt;/span&gt;&lt;span class="n"&gt;t&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;=&amp;gt;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;=&amp;gt;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;::&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;Monad&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;m&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;=&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;a&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;m&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;b&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;b&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;m&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;c&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;a&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;m&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;c&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
@@ -1425,7 +1357,12 @@ Prelude&amp;gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;What does &lt;code&gt;condFlipWord&lt;/code&gt; do? Well, it takes an &lt;code&gt;Int&lt;/code&gt; and outputs a monadic &lt;code&gt;String&lt;/code&gt;, or rather, a function from &lt;code&gt;String&lt;/code&gt; to &lt;code&gt;String&lt;/code&gt;. Looking at the logic of &lt;code&gt;isLong&lt;/code&gt; and &lt;code&gt;condRev&lt;/code&gt; it's easy to see what their Kleisli composition does:&lt;/p&gt;
+&lt;p&gt;What did we get for our trouble? For functions, the Kleisli composition above expands to&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nf"&gt;condFlipWord&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;n&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;word&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;condRev&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;isLong&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;n&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;word&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;word&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p&gt;There's the word twice, just as promised. The Boolean gets passed along from one function to the next, and both get to read the same input.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kt"&gt;Prelude&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;Control&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="kt"&gt;Monad&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;condFlipWord&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;4&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"jumping"&lt;/span&gt;
 &lt;span class="s"&gt;"gnipmuj"&lt;/span&gt;
 &lt;span class="kt"&gt;Prelude&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;Control&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="kt"&gt;Monad&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;condFlipWord&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;10&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"jumping"&lt;/span&gt;
@@ -1443,8 +1380,7 @@ Prelude&amp;gt;
 
 
 &lt;h2&gt;Applying the transformation to every word&lt;/h2&gt;
-&lt;p&gt;Now we're already running into another Monad, albeit likely a more familiar one.&lt;/p&gt;
-&lt;p&gt;Yep, it's &lt;code&gt;[]&lt;/code&gt;, the List monad. Of course, the functor for mapping functions into a List datatype is &lt;code&gt;map&lt;/code&gt;. But we don't want to &lt;code&gt;map&lt;/code&gt; our whole &lt;code&gt;condFlipWords&lt;/code&gt; function there:&lt;/p&gt;
+&lt;p&gt;Lists are monads too, though all we'll need here is &lt;code&gt;map&lt;/code&gt;. Watch what happens if we hand it &lt;code&gt;condFlipWord&lt;/code&gt; directly.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kt"&gt;Prelude&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;Control&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="kt"&gt;Monad&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;:&lt;/span&gt;&lt;span class="n"&gt;t&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;map&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;condFlipWord&lt;/span&gt;
 &lt;span class="nf"&gt;map&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;condFlipWord&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;::&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="kt"&gt;Int&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;[[&lt;/span&gt;&lt;span class="n"&gt;a&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="n"&gt;a&lt;/span&gt;&lt;span class="p"&gt;]]&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
@@ -1479,7 +1415,7 @@ Prelude&amp;gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;Oops! Our final curried output of &lt;code&gt;flip condFlipWords . words&lt;/code&gt; is of type &lt;code&gt;:: [String]&lt;/code&gt;, but the uncurried output is of type &lt;code&gt;:: Int -&amp;gt; [String]&lt;/code&gt;, which we can't plug into &lt;code&gt;unwords&lt;/code&gt;. We &lt;em&gt;only want to unwords the output&lt;/em&gt;. Again, that means a composition: in this case using &lt;code&gt;(unwords .)&lt;/code&gt;. Let's check its type first to make sure this operator makes sense to use:&lt;/p&gt;
+&lt;p&gt;Oops! After we supply the sentence we still have a function waiting for an &lt;code&gt;Int&lt;/code&gt;. We want to apply &lt;code&gt;unwords&lt;/code&gt; to the list we get &lt;em&gt;after&lt;/em&gt; supplying that last argument. Let's check the type of &lt;code&gt;(unwords .)&lt;/code&gt;.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kt"&gt;Prelude&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;Control&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="kt"&gt;Monad&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;:&lt;/span&gt;&lt;span class="n"&gt;t&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;unwords&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 &lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;unwords&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;::&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;a&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="kt"&gt;String&lt;/span&gt;&lt;span class="p"&gt;])&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;a&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;String&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
@@ -1503,12 +1439,15 @@ Prelude&amp;gt;
 
 
 &lt;p&gt;Here's the final behavior of our function:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kt"&gt;Prelude&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;Control&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="kt"&gt;Monad&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;flipWords&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"this is a sentence"&lt;/span&gt;
-&lt;span class="s"&gt;"this is a ecnetnes"&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kt"&gt;Prelude&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;Control&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="kt"&gt;Monad&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;flipWords&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"hello, this is a sentence"&lt;/span&gt;
+&lt;span class="s"&gt;",olleh this is a ecnetnes"&lt;/span&gt;
+&lt;span class="kt"&gt;Prelude&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;Control&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="kt"&gt;Monad&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;flipWords&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s"&gt;"four fives"&lt;/span&gt;
+&lt;span class="s"&gt;"four sevif"&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;Here's the whole code:&lt;/p&gt;
+&lt;p&gt;For comparison, if we let ourselves name the minimum length, that last bit of juggling simplifies to &lt;code&gt;condFlipSentence n = unwords . condFlipWords n . words&lt;/code&gt;. I'd probably write it that way outside of a kata.&lt;/p&gt;
+&lt;p&gt;Here's the whole experiment in one place.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kr"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;Control.Monad&lt;/span&gt;
 
 &lt;span class="nf"&gt;condRev&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;\&lt;/span&gt;&lt;span class="n"&gt;b&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;s&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;-&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;if&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;b&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;then&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;reverse&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;s&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;else&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;s&lt;/span&gt;
@@ -1522,28 +1461,21 @@ Prelude&amp;gt;
 
 &lt;span class="nf"&gt;flipWords&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ow"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;condFlipSentence&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mi"&gt;5&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</content><category term="programming"/><category term="haskell"/><category term="monads"/><category term="katas"/><category term="functional programming"/></entry><entry><title>Lambdas and anonymous functions in JavaScript</title><link href="https://ethmcc.github.io/javascript-lambda-anonymous" rel="alternate"/><published>2020-07-08T00:00:00-04:00</published><updated>2020-07-08T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-07-08:/javascript-lambda-anonymous</id><summary type="html">&lt;h2&gt;Functions are values&lt;/h2&gt;
-&lt;p&gt;There's a lot of confusion in the JavaScript community around the term “lambda”. &lt;/p&gt;
-&lt;p&gt;I'll eschew pointing to any particular examples, as they can get pretty heated. 
-It all revolves around the terms "lambda expression" (or "lambda", for short), a 
-term which originated in the mathematical side of …&lt;/p&gt;</summary><content type="html">&lt;h2&gt;Functions are values&lt;/h2&gt;
-&lt;p&gt;There's a lot of confusion in the JavaScript community around the term “lambda”. &lt;/p&gt;
-&lt;p&gt;I'll eschew pointing to any particular examples, as they can get pretty heated. 
-It all revolves around the terms "lambda expression" (or "lambda", for short), a 
-term which originated in the mathematical side of computer science, and "anonymous 
-function", which is a programming term. So what's going on here?&lt;/p&gt;
-&lt;p&gt;Functions in JavaScript are values that can be passed around like any other values, 
-e.g. string values, number values, or other object values. This is sometimes expressed 
-in the phrase “functions as first class citizens”. &lt;/p&gt;
-&lt;p&gt;It's best to think of these values like actual values: a function value is just 
-some object living in memory. Let me be clear: when I say &lt;em&gt;function value&lt;/em&gt; here, 
-I don't mean the value taken by a function on some input, I mean the function object 
-itself: &lt;em&gt;the value in memory that the function&lt;/em&gt; &lt;strong&gt;is&lt;/strong&gt;, itself, per se, intrinsically 
-(mind blown).&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2&gt;Function identity and reference types&lt;/h2&gt;
-&lt;p&gt;It is worth here keeping a distinction in mind between &lt;em&gt;reference types&lt;/em&gt; and 
-&lt;em&gt;value types&lt;/em&gt;. Functions are a &lt;em&gt;reference type&lt;/em&gt;, whereas types like strings or numbers 
-are &lt;em&gt;value types&lt;/em&gt;. For value types, we get the following behavior as one might expect: &lt;/p&gt;
+&lt;p&gt;Is this an anonymous function?&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kd"&gt;const&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;double&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;=&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p&gt;I didn't give the arrow function a name of its own. On the other hand, I can call it by name, and if I ask JavaScript for &lt;code&gt;double.name&lt;/code&gt;, it tells me &lt;code&gt;"double"&lt;/code&gt;. I think a lot …&lt;/p&gt;</summary><content type="html">&lt;h2&gt;Functions are values&lt;/h2&gt;
+&lt;p&gt;Is this an anonymous function?&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kd"&gt;const&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;double&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;=&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p&gt;I didn't give the arrow function a name of its own. On the other hand, I can call it by name, and if I ask JavaScript for &lt;code&gt;double.name&lt;/code&gt;, it tells me &lt;code&gt;"double"&lt;/code&gt;. I think a lot of the confusion about “lambdas” in JavaScript comes from how many different questions we can ask with the word “name”.&lt;/p&gt;
+&lt;p&gt;First, a distinction that's easy to lose sight of. I can pass &lt;code&gt;double&lt;/code&gt; to &lt;code&gt;map&lt;/code&gt;, just as I can pass the number &lt;code&gt;4&lt;/code&gt; to &lt;code&gt;double&lt;/code&gt;. When I say &lt;em&gt;function value&lt;/em&gt;, I mean the object I passed to &lt;code&gt;map&lt;/code&gt;. The value of &lt;code&gt;double(4)&lt;/code&gt; is another matter entirely.&lt;/p&gt;
+&lt;h2&gt;Function identity&lt;/h2&gt;
+&lt;p&gt;Here's how strict equality works for some numbers and strings.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;2&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;===&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;2&lt;/span&gt;
 &lt;span class="kc"&gt;true&lt;/span&gt;
 &lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;2&lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="mf"&gt;2&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;===&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;4&lt;/span&gt;
@@ -1567,36 +1499,19 @@ are &lt;em&gt;value types&lt;/em&gt;. For value types, we get the following beha
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;If you come from a C background, you can think of what JavaScript is doing when 
-it evaluates the array literal &lt;code&gt;[1,2,3]&lt;/code&gt; as creating a new array in memory, dumping 
-the contents &lt;code&gt;1&lt;/code&gt;,&lt;code&gt;2&lt;/code&gt;,&lt;code&gt;3&lt;/code&gt; into consecutive addresses in memory, and returning a pointer 
-to the first address (the one storing the &lt;code&gt;1&lt;/code&gt;). &lt;/p&gt;
-&lt;hr&gt;
-&lt;h2&gt;Function names depend on their environment&lt;/h2&gt;
-&lt;p&gt;In JavaScript, a function is defined either within a &lt;em&gt;function declaration&lt;/em&gt;, or 
-a &lt;em&gt;function expression&lt;/em&gt;. A function declaration announces to the JavaScript engine 
-that it should note information about the existence of a function, and attaches 
-it to an identifier within the enclosing environment. A declared function is “named” 
-within its enclosing environment, so it can be called later. &lt;/p&gt;
-&lt;p&gt;How is this done? Pretty much how you might expect: when an environment is created
-, a map of key-value pairs is created which translates identifiers into the objects 
-in scope. Whenever we have a call to some name in that environment (or, with lower 
-priority, in a child environment), we can look at the identifier table to find out 
-what object the name refers to. &lt;/p&gt;
-&lt;p&gt;The very basic but very important thing to realize here is this: to tell whether 
-a function is “anonymous” or “named” &lt;em&gt;depends on which environment we're talking about&lt;/em&gt;. 
-The name of a function is a property of the environment, &lt;em&gt;not of the function&lt;/em&gt;. 
-Within a given environment, the named functions are those functions with names in 
-the key-value store of identifiers, the anonymous functions are all the other functions.&lt;/p&gt;
-&lt;p&gt;Unfortunately, JavaScript makes it more confusing than that: in JavaScript, the 
-function object itself may have a property field, called &lt;code&gt;name&lt;/code&gt;. You can understand 
-why such a property would be useful: recursion and debugging logs come to mind. 
-However some sort of “name”-ish thing, which is a property of a function rather 
-than a property of an enclosing environment, is very much a different concept from 
-an identifier as we talk about them in general programming. &lt;/p&gt;
-&lt;p&gt;For example, let's use a JavaScript &lt;em&gt;function expression&lt;/em&gt; to define a function with 
-a &lt;code&gt;name&lt;/code&gt; property of &lt;code&gt;foo&lt;/code&gt;, and then try to call it as if that name were a valid 
-identifier:&lt;/p&gt;
+&lt;p&gt;What happens if I give the same function a second name?&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kd"&gt;const&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;twice&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;double&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
+&lt;span class="kc"&gt;undefined&lt;/span&gt;
+&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;twice&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;===&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;double&lt;/span&gt;
+&lt;span class="kc"&gt;true&lt;/span&gt;
+&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;twice&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;name&lt;/span&gt;
+&lt;span class="s1"&gt;'double'&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+
+&lt;p&gt;So I've got two ways to refer to the same object, and the object has just one &lt;code&gt;name&lt;/code&gt; property. Where did it get that name?&lt;/p&gt;
+&lt;h2&gt;Three things we call a name&lt;/h2&gt;
+&lt;p&gt;Let's make things a little more confusing by writing a &lt;em&gt;named function expression&lt;/em&gt; and assigning it to a variable with a different name.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kd"&gt;let&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;fooVar&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kd"&gt;function&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;foo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;return&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;};&lt;/span&gt;
 &lt;span class="kc"&gt;undefined&lt;/span&gt;
 &lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;fooVar&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;name&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
@@ -1606,75 +1521,29 @@ identifier:&lt;/p&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;We can see that in fact, whatever the “name” field of this function which holds 
-&lt;code&gt;foo&lt;/code&gt; is, it certainly doesn't provide an identifier within the enclosing environment. 
-It's a &lt;em&gt;named anonymous function&lt;/em&gt;? Oh sure it has a name, but it keeps that name 
-anonymous to everyone else. If you prefer to sweep the unpleasant contradiction 
-under the rug, Mozilla calls this a &lt;em&gt;named function expression&lt;/em&gt;.&lt;/p&gt;
-&lt;p&gt;In fact, the name field does serve as an identifier, but not in the environment 
-the function is being used in: 
-&lt;em&gt;it serves as an identifier within the function's own function environment&lt;/em&gt;. 
-Again, the essential point: whether a function is anonymous or not is a property 
-of the environment, not the function: foo above is anonymous in the outside environment, 
-but named in its own environment. For example:&lt;/p&gt;
+&lt;p&gt;The declaration introduces &lt;code&gt;fooVar&lt;/code&gt; in the surrounding scope. The name I wrote after &lt;code&gt;function&lt;/code&gt; introduces a binding for &lt;code&gt;foo&lt;/code&gt; inside the function itself. That's handy for recursion, even if I never bother to assign the function to a variable.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;8&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kd"&gt;function&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;foo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;n&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="k"&gt;return&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;n&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;&amp;lt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;2&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;?&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;1&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;foo&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;n&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="mf"&gt;2&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;foo&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;n&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="mf"&gt;1&lt;/span&gt;&lt;span class="p"&gt;)}(&lt;/span&gt;&lt;span class="mf"&gt;6&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
 &lt;span class="mf"&gt;21&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;Of course, in our &lt;code&gt;fooVar&lt;/code&gt; example we &lt;em&gt;did&lt;/em&gt; provide, in a roundabout way, an identifier 
-for this function in the variable named &lt;code&gt;fooVar&lt;/code&gt;. In fact, if we don't provide an 
-explicit name for the name field, ECMAScript's spec requires that an assignment 
-of a variable identifier to also set the internal name field of the function object 
-constructed, even works for arrow functions: &lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kd"&gt;let&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;foo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;=&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="p"&gt;};&lt;/span&gt;
+&lt;p&gt;And the &lt;code&gt;name&lt;/code&gt; property? That's a string I can inspect. It's the inner binding that lets the function call itself.&lt;/p&gt;
+&lt;p&gt;Now back to &lt;code&gt;double&lt;/code&gt;. An anonymous function expression can &lt;em&gt;acquire&lt;/em&gt; a &lt;code&gt;name&lt;/code&gt; from the variable it's initializing. Here's the same trick with an ordinary function expression.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kd"&gt;const&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;triple&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kd"&gt;function&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;return&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;3&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;*&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;};&lt;/span&gt;
 &lt;span class="kc"&gt;undefined&lt;/span&gt;
-&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;foo&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;name&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
-&lt;span class="s1"&gt;'foo'&lt;/span&gt;
-&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;foo&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mf"&gt;2&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
-&lt;span class="mf"&gt;4&lt;/span&gt;
+&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;triple&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;name&lt;/span&gt;
+&lt;span class="s1"&gt;'triple'&lt;/span&gt;
+&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;triple&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mf"&gt;2&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="mf"&gt;6&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;If you don't like the variable assignment example because it still had the identifier 
-&lt;code&gt;fooVar&lt;/code&gt;, rest assured we can have genuinely &lt;em&gt;“named anonymous functions”&lt;/em&gt; in JavaScript: &lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;0&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kd"&gt;function&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;foo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="k"&gt;return&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mf"&gt;2&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
-&lt;span class="mf"&gt;4&lt;/span&gt;
-&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;"this function is named "&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kd"&gt;function&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;foo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="k"&gt;return&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;+&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;x&lt;/span&gt;&lt;span class="p"&gt;}&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;name&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;
-&lt;span class="s2"&gt;"this function is named foo"&lt;/span&gt;
-&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;foo&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="mf"&gt;2&lt;/span&gt;&lt;span class="p"&gt;);&lt;/span&gt;
-&lt;span class="nx"&gt;Uncaught&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="ne"&gt;ReferenceError&lt;/span&gt;&lt;span class="o"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;foo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;not&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;defined&lt;/span&gt;
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-
-
+&lt;p&gt;There's still no identifier after &lt;code&gt;function&lt;/code&gt;. Looking at &lt;code&gt;.name&lt;/code&gt; alone, I couldn't have told you that.&lt;/p&gt;
 &lt;hr&gt;
 &lt;h2&gt;What “lambda” means in JavaScript&lt;/h2&gt;
-&lt;p&gt;Alright, so the term &lt;em&gt;anonymous function&lt;/em&gt; is a bit tricky when applied to JavaScript. 
-What about &lt;em&gt;lambda&lt;/em&gt;? Well, the best equivalent (within the JavaScript world) to 
-the meaning of the phrase &lt;em&gt;lambda expression&lt;/em&gt; (outside the JavaScript world) is 
-&lt;em&gt;function expression&lt;/em&gt;. &lt;/p&gt;
-&lt;p&gt;JavaScript has always had function expressions, even before it introduced the 
-&lt;em&gt;arrow function expressions&lt;/em&gt; notation that approximates the syntax of &lt;em&gt;lambda expressions&lt;/em&gt; 
-from the lambda calculus and other languages with similar syntax. &lt;/p&gt;
-&lt;p&gt;Nowadays, if someone talks about a &lt;em&gt;lambda&lt;/em&gt; in JavaScript, they're often referring 
-to a function expression that uses the &lt;em&gt;arrow function&lt;/em&gt; syntax, or they could simply 
-be referring to any function expression. It can be important to distinguish between 
-&lt;em&gt;function expressions&lt;/em&gt; and &lt;em&gt;arrow function expressions&lt;/em&gt;, since they behave a little 
-differently with how their &lt;code&gt;this&lt;/code&gt; and &lt;code&gt;arguments&lt;/code&gt; properties are constructed.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h2&gt;Which terms to use&lt;/h2&gt;
-&lt;p&gt;So what's the lesson to be learned here? Well, it's best to avoid the term 
-&lt;em&gt;anonymous function&lt;/em&gt; and &lt;em&gt;lambda&lt;/em&gt; in JavaScript. JavaScript has &lt;em&gt;function declarations&lt;/em&gt;,&lt;br&gt;
-&lt;em&gt;function expressions&lt;/em&gt;, and &lt;em&gt;arrow function expressions&lt;/em&gt;, and those are the best 
-terms to use. &lt;/p&gt;
-&lt;p&gt;If you have to translate general computer science ideas from outside the JavaScript 
-world into the JavaScript world: &lt;em&gt;lambda expression&lt;/em&gt;, &lt;em&gt;anonymous function&lt;/em&gt;, and 
-&lt;em&gt;function expression&lt;/em&gt;, and &lt;em&gt;function literal&lt;/em&gt; from the outside world all translate 
-to &lt;em&gt;function expression&lt;/em&gt; and &lt;em&gt;arrow function expression&lt;/em&gt; in the JavaScript world.&lt;/p&gt;
-&lt;p&gt;Function expressions can be &lt;em&gt;named&lt;/em&gt; or &lt;em&gt;anonymous&lt;/em&gt;, but it's important to understand 
-how that distinction has to do with an internal property of functions in JavaScript, 
-whereas the general computer-science concept of &lt;em&gt;anonymous function&lt;/em&gt; has to do with 
-lexical scoping and bound identifiers within an environment.&lt;/p&gt;</content><category term="programming"/><category term="javascript"/><category term="lambda expressions"/><category term="anonymous functions"/></entry><entry><title>Representing Sudoku variants as set multicover problems</title><link href="https://ethmcc.github.io/sudoku-multicover" rel="alternate"/><published>2020-05-23T00:00:00-04:00</published><updated>2020-05-23T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-05-23:/sudoku-multicover</id><summary type="html">&lt;p&gt;In previous posts, I introduced &lt;a href="../miracle-sudoku"&gt;the Miracle Sudoku&lt;/a&gt; variant and &lt;a href="../sudoku"&gt;my variant sudoku solver package&lt;/a&gt;, which I used for enumerating solutions to that variant. I also explained &lt;a href="../dancing-links"&gt;the algorithm that package uses&lt;/a&gt; for solving set-multicover problems: Knuth's &lt;em&gt;dancing links&lt;/em&gt;. &lt;/p&gt;
+&lt;p&gt;If you're coming from the lambda calculus, the JavaScript expression &lt;code&gt;x =&amp;gt; x + x&lt;/code&gt; looks awfully familiar. It gives you a function right where you need a value, as in &lt;code&gt;[1, 2, 3].map(x =&amp;gt; x + x)&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Of course, we could write &lt;code&gt;[1, 2, 3].map(function (x) { return x + x })&lt;/code&gt; long before JavaScript had arrows. I've heard “lambda” used for either spelling, and also for arrows exclusively.&lt;/p&gt;
+&lt;p&gt;When the distinction matters I try to say &lt;em&gt;function declaration&lt;/em&gt;, &lt;em&gt;function expression&lt;/em&gt;, or &lt;em&gt;arrow function expression&lt;/em&gt;. For instance, if I'm debugging a callback that uses &lt;code&gt;this&lt;/code&gt; or &lt;code&gt;arguments&lt;/code&gt;, I'll very much need to know whether it's an arrow. &lt;/p&gt;</content><category term="programming"/><category term="javascript"/><category term="lambda expressions"/><category term="anonymous functions"/></entry><entry><title>Representing Sudoku variants as set multicover problems</title><link href="https://ethmcc.github.io/sudoku-multicover" rel="alternate"/><published>2020-05-23T00:00:00-04:00</published><updated>2020-05-23T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-05-23:/sudoku-multicover</id><summary type="html">&lt;p&gt;In previous posts, I introduced &lt;a href="../miracle-sudoku"&gt;the Miracle Sudoku&lt;/a&gt; variant and &lt;a href="../sudoku"&gt;my variant sudoku solver package&lt;/a&gt;, which I used for enumerating solutions to that variant. I also explained &lt;a href="../dancing-links"&gt;the algorithm that package uses&lt;/a&gt; for solving set-multicover problems: Knuth's &lt;em&gt;dancing links&lt;/em&gt;. &lt;/p&gt;
 &lt;p&gt;In this post, I'll quickly explain how Sudoku problems can be …&lt;/p&gt;</summary><content type="html">&lt;p&gt;In previous posts, I introduced &lt;a href="../miracle-sudoku"&gt;the Miracle Sudoku&lt;/a&gt; variant and &lt;a href="../sudoku"&gt;my variant sudoku solver package&lt;/a&gt;, which I used for enumerating solutions to that variant. I also explained &lt;a href="../dancing-links"&gt;the algorithm that package uses&lt;/a&gt; for solving set-multicover problems: Knuth's &lt;em&gt;dancing links&lt;/em&gt;. &lt;/p&gt;
 &lt;p&gt;In this post, I'll quickly explain how Sudoku problems can be represented as set multicover problems. &lt;/p&gt;
 &lt;h2&gt;From exact cover to optional constraints&lt;/h2&gt;
@@ -2410,64 +2279,55 @@ Found&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;92&lt;/span&gt;&l
 &lt;/details&gt;
 
 &lt;h2&gt;Try it yourself&lt;/h2&gt;
-&lt;p&gt;You can find the &lt;a href="https://github.com/ethmcc/sudoku"&gt;&lt;code&gt;sudoku&lt;/code&gt; package on GitHub&lt;/a&gt;. If you're experimenting with variants, keep in mind that even a fast solver can take a long time to enumerate every solution to a sparsely filled grid.&lt;/p&gt;</content><category term="programming"/><category term="python"/><category term="sudoku"/><category term="exact cover"/><category term="project"/></entry><entry><title>Starting with pyenv-virtualenv in macOS</title><link href="https://ethmcc.github.io/pyenv-virtualenv" rel="alternate"/><published>2020-05-13T00:00:00-04:00</published><updated>2020-05-13T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-05-13:/pyenv-virtualenv</id><summary type="html">&lt;p&gt;There are a few plugins and programs available to support development in virtual environments with Python in macOS, but I've had most success with a combination of &lt;code&gt;pyenv&lt;/code&gt; and &lt;code&gt;pyenv-virtualenv&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;Here's the approach I take. I'll assume you have &lt;code&gt;Homebrew&lt;/code&gt; installed on your system and are running &lt;code&gt;zsh&lt;/code&gt; for your …&lt;/p&gt;</summary><content type="html">&lt;p&gt;There are a few plugins and programs available to support development in virtual environments with Python in macOS, but I've had most success with a combination of &lt;code&gt;pyenv&lt;/code&gt; and &lt;code&gt;pyenv-virtualenv&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;Here's the approach I take. I'll assume you have &lt;code&gt;Homebrew&lt;/code&gt; installed on your system and are running &lt;code&gt;zsh&lt;/code&gt; for your shell. If you're in another shell, you'd at least have to replace the shell configuration file names as appropriate. &lt;/p&gt;
-&lt;hr&gt;
+&lt;p&gt;You can find the &lt;a href="https://github.com/ethmcc/sudoku"&gt;&lt;code&gt;sudoku&lt;/code&gt; package on GitHub&lt;/a&gt;. If you're experimenting with variants, keep in mind that even a fast solver can take a long time to enumerate every solution to a sparsely filled grid.&lt;/p&gt;</content><category term="programming"/><category term="python"/><category term="sudoku"/><category term="exact cover"/><category term="project"/></entry><entry><title>Starting with pyenv-virtualenv on macOS</title><link href="https://ethmcc.github.io/pyenv-virtualenv" rel="alternate"/><published>2020-05-13T00:00:00-04:00</published><updated>2020-05-13T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-05-13:/pyenv-virtualenv</id><summary type="html">&lt;p&gt;I like to be able to &lt;code&gt;cd&lt;/code&gt; into this blog's directory and have the right Python interpreter and Pelican installation waiting for me. Here's how I set that up on macOS with Homebrew and zsh in 2020.&lt;/p&gt;
 &lt;h3&gt;Installing &lt;code&gt;pyenv&lt;/code&gt; and &lt;code&gt;pyenv-virtualenv&lt;/code&gt;&lt;/h3&gt;
-&lt;p&gt;Here's how I use Homebrew to install &lt;code&gt;pyenv&lt;/code&gt; and &lt;code&gt;pyenv-virtualenv&lt;/code&gt;:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;%&lt;span class="w"&gt; &lt;/span&gt;brew&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;pyenv&lt;span class="w"&gt; &lt;/span&gt;pyenv-virtualenv
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;brew&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;pyenv&lt;span class="w"&gt; &lt;/span&gt;pyenv-virtualenv
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;To configure your shell to use &lt;code&gt;pyenv&lt;/code&gt; automatically as you navigate directories, you need to initialize both &lt;code&gt;pyenv&lt;/code&gt; and &lt;code&gt;pyenv-virtualenv&lt;/code&gt; each time you start a shell. Here's how I configured my &lt;code&gt;.zshrc&lt;/code&gt; config file:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;%&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;echo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'eval "$(pyenv init -)"'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&amp;gt;&amp;gt;&lt;span class="w"&gt; &lt;/span&gt;~/.zshrc
-%&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;echo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'eval "$(pyenv virtualenv-init -)"'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&amp;gt;&amp;gt;&lt;span class="w"&gt; &lt;/span&gt;~/.zshrc
+&lt;p&gt;I ran these commands once …&lt;/p&gt;</summary><content type="html">&lt;p&gt;I like to be able to &lt;code&gt;cd&lt;/code&gt; into this blog's directory and have the right Python interpreter and Pelican installation waiting for me. Here's how I set that up on macOS with Homebrew and zsh in 2020.&lt;/p&gt;
+&lt;h3&gt;Installing &lt;code&gt;pyenv&lt;/code&gt; and &lt;code&gt;pyenv-virtualenv&lt;/code&gt;&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;brew&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;pyenv&lt;span class="w"&gt; &lt;/span&gt;pyenv-virtualenv
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;hr&gt;
+&lt;p&gt;I ran these commands once to initialize both tools in &lt;code&gt;~/.zshrc&lt;/code&gt;, then opened a new terminal.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nb"&gt;echo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'eval "$(pyenv init -)"'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&amp;gt;&amp;gt;&lt;span class="w"&gt; &lt;/span&gt;~/.zshrc
+&lt;span class="nb"&gt;echo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'eval "$(pyenv virtualenv-init -)"'&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&amp;gt;&amp;gt;&lt;span class="w"&gt; &lt;/span&gt;~/.zshrc
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
+
+
 &lt;h3&gt;Setting the global Python version&lt;/h3&gt;
-&lt;p&gt;You'll want to install the latest version of Python and set it as your global Python installation. When I wrote this, the latest Python stable release was 3.8.3:&lt;/p&gt;
+&lt;p&gt;I used 3.8.3 as my default Python outside project directories. For a new project, substitute a supported version throughout.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;pyenv&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'3.8.3'&lt;/span&gt;
 pyenv&lt;span class="w"&gt; &lt;/span&gt;global&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;'3.8.3'&lt;/span&gt;
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;hr&gt;
 &lt;h3&gt;Creating a new &lt;code&gt;pyenv&lt;/code&gt; virtual environment&lt;/h3&gt;
-&lt;p&gt;To create a new virtual environment, use the following syntax:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;%&lt;span class="w"&gt; &lt;/span&gt;pyenv&lt;span class="w"&gt; &lt;/span&gt;virtualenv&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;version&lt;span class="k"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;venv_name&lt;span class="k"&gt;)&lt;/span&gt;
+&lt;p&gt;I'll call the blog's environment &lt;code&gt;pelican&lt;/code&gt;.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;pyenv&lt;span class="w"&gt; &lt;/span&gt;virtualenv&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;3&lt;/span&gt;.8.3&lt;span class="w"&gt; &lt;/span&gt;pelican
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;The version parameter is optional, if ommitted &lt;code&gt;pyenv&lt;/code&gt; will use the global version.&lt;/p&gt;
-&lt;hr&gt;
 &lt;h3&gt;Setting the virtual environment for a directory&lt;/h3&gt;
-&lt;p&gt;To set the virtual environment to be used in a particular directory, simply run:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;%&lt;span class="w"&gt; &lt;/span&gt;pyenv&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;local&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;venv_name&lt;span class="k"&gt;)&lt;/span&gt;
+&lt;p&gt;I run these commands from the root of the blog repository.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;pyenv&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;local&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;pelican
+pyenv&lt;span class="w"&gt; &lt;/span&gt;version
+pyenv&lt;span class="w"&gt; &lt;/span&gt;which&lt;span class="w"&gt; &lt;/span&gt;python
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;This command will create a &lt;code&gt;.python-version&lt;/code&gt; file in your current working directory containing the name of the virtual environment to use.&lt;/p&gt;
-&lt;p&gt;If you're using GitHub on a solo project, consider &lt;em&gt;not&lt;/em&gt; instinctively putting &lt;code&gt;.python-version&lt;/code&gt; in your &lt;code&gt;.gitignore&lt;/code&gt; file. It won't work for collaborators, who will still have to install your project requirements from a &lt;code&gt;pip&lt;/code&gt; frozen &lt;code&gt;requirements.txt&lt;/code&gt; file or some other setup script, but as long as your environment is still available on your machine, cloning the repository with the &lt;code&gt;.python-version&lt;/code&gt; file already set up will make your own workflow easier.&lt;/p&gt;
-&lt;hr&gt;
-&lt;h3&gt;Cleaning up a Python installation.&lt;/h3&gt;
-&lt;p&gt;Your default Python installation may have gotten ugly if you haven't been using &lt;code&gt;pyenv&lt;/code&gt; appropriately. This following shell command can help:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;%&lt;span class="w"&gt; &lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;uninstall&lt;span class="w"&gt; &lt;/span&gt;-y&lt;span class="w"&gt; &lt;/span&gt;-r&lt;span class="w"&gt; &lt;/span&gt;&amp;lt;&lt;span class="o"&gt;(&lt;/span&gt;pip&lt;span class="w"&gt; &lt;/span&gt;freeze&lt;span class="o"&gt;)&lt;/span&gt;
+&lt;p&gt;The first command writes &lt;code&gt;pelican&lt;/code&gt; to &lt;code&gt;.python-version&lt;/code&gt;. The next two show which environment is active and where its interpreter lives. Now I can install the blog's dependencies with &lt;code&gt;python -m pip&lt;/code&gt; and come back to them just by changing directories.&lt;/p&gt;
+&lt;p&gt;On a solo project I sometimes check that little file into Git. It saves me a step when I clone the project elsewhere on the same machine. On another machine, the name &lt;code&gt;pelican&lt;/code&gt; is only useful if somebody has created an environment by that name. You still need to record the dependencies separately.&lt;/p&gt;
+&lt;p&gt;If I make a mess of a project's dependencies, I can create a fresh environment and reinstall them there. That's a good reason to keep project packages out of the default interpreter in the first place.&lt;/p&gt;
+&lt;h3&gt;Using several environments on the command line&lt;/h3&gt;
+&lt;p&gt;For hacking around I also keep a few environments full of tools. Say I've already created these environments and I want their commands available outside my projects. I can give &lt;a href="https://github.com/pyenv/pyenv/blob/master/COMMANDS.md#pyenv-global"&gt;&lt;code&gt;pyenv global&lt;/code&gt;&lt;/a&gt; more than one argument.&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;pyenv&lt;span class="w"&gt; &lt;/span&gt;global&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;3&lt;/span&gt;.8.3&lt;span class="w"&gt; &lt;/span&gt;numpy&lt;span class="w"&gt; &lt;/span&gt;pandas&lt;span class="w"&gt; &lt;/span&gt;flask&lt;span class="w"&gt; &lt;/span&gt;pelican&lt;span class="w"&gt; &lt;/span&gt;django&lt;span class="w"&gt; &lt;/span&gt;misc-tools&lt;span class="w"&gt; &lt;/span&gt;system
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;hr&gt;
-&lt;h3&gt;Using pyenv to manage PATH priority.&lt;/h3&gt;
-&lt;p&gt;What about your global Python? I like to keep my system installation of python clean for macOS to use, and I like to automatically use the latest stable version of Python 3 in all my directories where I haven't set a virtual environment, which I also like to keep clean.&lt;/p&gt;
-&lt;p&gt;For my virtual environments, for production I like to use specific projects for specific environments, that way I can dump a &lt;code&gt;pip&lt;/code&gt; freeze file with minimal fuss to distribute a Python project. However, when hacking around I keep various toolsets. One for &lt;code&gt;django&lt;/code&gt; projects, one for &lt;code&gt;flask&lt;/code&gt; projects, one with &lt;code&gt;numpy&lt;/code&gt; and &lt;code&gt;pandas&lt;/code&gt;, one with &lt;code&gt;Pelican&lt;/code&gt; (that I use to develop this website you're on now).&lt;/p&gt;
-&lt;p&gt;If you want these various tools to be available to you in your day-to-day work flow outside of project environments, you can set your &lt;code&gt;global&lt;/code&gt; environment to &lt;em&gt;multiple&lt;/em&gt; &lt;code&gt;pyenv&lt;/code&gt; environments like so:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;%&lt;span class="w"&gt; &lt;/span&gt;pyenv&lt;span class="w"&gt; &lt;/span&gt;global&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;3&lt;/span&gt;.8.3&lt;span class="w"&gt; &lt;/span&gt;numpy&lt;span class="w"&gt; &lt;/span&gt;pandas&lt;span class="w"&gt; &lt;/span&gt;flask&lt;span class="w"&gt; &lt;/span&gt;pelican&lt;span class="w"&gt; &lt;/span&gt;django&lt;span class="w"&gt; &lt;/span&gt;misc-tools&lt;span class="w"&gt; &lt;/span&gt;system
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-
-
-&lt;p&gt;When calling for Python modules, &lt;code&gt;pyenv&lt;/code&gt; will look in the directories for these virtual environments in the order you've specified.&lt;/p&gt;</content><category term="programming"/><category term="development"/><category term="environments"/><category term="python"/></entry><entry><title>On Miracle Sudoku</title><link href="https://ethmcc.github.io/miracle-sudoku" rel="alternate"/><published>2020-05-11T00:00:00-04:00</published><updated>2020-05-11T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-05-11:/miracle-sudoku</id><summary type="html">&lt;p&gt;The Miracle Sudoku was introduced by Mitchell Lee, 
+&lt;p&gt;The order matters. If I type &lt;code&gt;python&lt;/code&gt;, I get 3.8.3. If I type &lt;code&gt;pelican&lt;/code&gt;, &lt;code&gt;pyenv&lt;/code&gt; looks down the list for the first environment with a &lt;code&gt;pelican&lt;/code&gt; executable. That doesn't mean I can &lt;code&gt;import pelican&lt;/code&gt; in the first interpreter. Each interpreter still has its own packages.&lt;/p&gt;</content><category term="programming"/><category term="development"/><category term="environments"/><category term="python"/></entry><entry><title>On Miracle Sudoku</title><link href="https://ethmcc.github.io/miracle-sudoku" rel="alternate"/><published>2020-05-11T00:00:00-04:00</published><updated>2020-05-11T00:00:00-04:00</updated><author><name>Ethan McCarthy</name></author><id>tag:ethmcc.github.io,2020-05-11:/miracle-sudoku</id><summary type="html">&lt;p&gt;The Miracle Sudoku was introduced by Mitchell Lee, 
 who gave a board containing only two given digits, a 1 and a 2.&lt;/p&gt;
 &lt;p&gt;I was introduced to this Sudoku variant (and Lee’s board) by 
 Simon Anthony of Cracking the Cryptic: &lt;a href="https://www.youtube.com/watch?v=yKf9aUIxdb4" rel="external"&gt;https://www.youtube.com/watch?v=yKf9aUIxdb4&lt;/a&gt;.&lt;/p&gt;

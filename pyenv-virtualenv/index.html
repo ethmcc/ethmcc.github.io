@@ -2,12 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title> Starting with pyenv-virtualenv in macOS >ethmcc </title>
+    <title> Starting with pyenv-virtualenv on macOS >ethmcc </title>
     <meta name="author" content="Ethan McCarthy">
     <meta property="description" content="A note-to-self about virtual environments and development in Python.">
     <meta name="viewport" content="width=device-width, initial-scale=0.85">
     <link rel="apple-touch-icon" href="/icon.png">
-    <meta property="og:title" content=" Starting with pyenv-virtualenv in macOS ">
+    <meta property="og:title" content=" Starting with pyenv-virtualenv on macOS ">
     <meta property="og:description" content=" A note-to-self about virtual environments and development in Python. ">
     <meta property="og:image" content="https://ethmcc.github.io/images/vert10.jpg"/>
     <meta property="og:url" content=" ../pyenv-virtualenv ">
@@ -39,69 +39,55 @@
     </div>
   </nav>
   <article role="main" class="Article">
-    <h1 class="Article-title"> Starting with pyenv-virtualenv in macOS</h1>
+    <h1 class="Article-title"> Starting with pyenv-virtualenv on macOS</h1>
     <div class="Article-meta">
       <time datetime="2020-05-13" class="Article-date">May 13, 2020</time>
     </div>
 
     <section class="Article-content">
-        <p>There are a few plugins and programs available to support development in virtual environments with Python in macOS, but I've had most success with a combination of <code>pyenv</code> and <code>pyenv-virtualenv</code>.</p>
-<p>Here's the approach I take. I'll assume you have <code>Homebrew</code> installed on your system and are running <code>zsh</code> for your shell. If you're in another shell, you'd at least have to replace the shell configuration file names as appropriate. </p>
-<hr>
+        <p>I like to be able to <code>cd</code> into this blog's directory and have the right Python interpreter and Pelican installation waiting for me. Here's how I set that up on macOS with Homebrew and zsh in 2020.</p>
 <h3>Installing <code>pyenv</code> and <code>pyenv-virtualenv</code></h3>
-<p>Here's how I use Homebrew to install <code>pyenv</code> and <code>pyenv-virtualenv</code>:</p>
-<div class="highlight"><pre><span></span><code>%<span class="w"> </span>brew<span class="w"> </span>install<span class="w"> </span>pyenv<span class="w"> </span>pyenv-virtualenv
+<div class="highlight"><pre><span></span><code>brew<span class="w"> </span>install<span class="w"> </span>pyenv<span class="w"> </span>pyenv-virtualenv
 </code></pre></div>
 
 
-<p>To configure your shell to use <code>pyenv</code> automatically as you navigate directories, you need to initialize both <code>pyenv</code> and <code>pyenv-virtualenv</code> each time you start a shell. Here's how I configured my <code>.zshrc</code> config file:</p>
-<div class="highlight"><pre><span></span><code>%<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'eval "$(pyenv init -)"'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.zshrc
-%<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'eval "$(pyenv virtualenv-init -)"'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.zshrc
+<p>I ran these commands once to initialize both tools in <code>~/.zshrc</code>, then opened a new terminal.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">'eval "$(pyenv init -)"'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.zshrc
+<span class="nb">echo</span><span class="w"> </span><span class="s1">'eval "$(pyenv virtualenv-init -)"'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>~/.zshrc
 </code></pre></div>
 
 
-<hr>
 <h3>Setting the global Python version</h3>
-<p>You'll want to install the latest version of Python and set it as your global Python installation. When I wrote this, the latest Python stable release was 3.8.3:</p>
+<p>I used 3.8.3 as my default Python outside project directories. For a new project, substitute a supported version throughout.</p>
 <div class="highlight"><pre><span></span><code>pyenv<span class="w"> </span>install<span class="w"> </span><span class="s1">'3.8.3'</span>
 pyenv<span class="w"> </span>global<span class="w"> </span><span class="s1">'3.8.3'</span>
 </code></pre></div>
 
 
-<hr>
 <h3>Creating a new <code>pyenv</code> virtual environment</h3>
-<p>To create a new virtual environment, use the following syntax:</p>
-<div class="highlight"><pre><span></span><code>%<span class="w"> </span>pyenv<span class="w"> </span>virtualenv<span class="w"> </span><span class="k">$(</span>version<span class="k">)</span><span class="w"> </span><span class="k">$(</span>venv_name<span class="k">)</span>
+<p>I'll call the blog's environment <code>pelican</code>.</p>
+<div class="highlight"><pre><span></span><code>pyenv<span class="w"> </span>virtualenv<span class="w"> </span><span class="m">3</span>.8.3<span class="w"> </span>pelican
 </code></pre></div>
 
 
-<p>The version parameter is optional, if ommitted <code>pyenv</code> will use the global version.</p>
-<hr>
 <h3>Setting the virtual environment for a directory</h3>
-<p>To set the virtual environment to be used in a particular directory, simply run:</p>
-<div class="highlight"><pre><span></span><code>%<span class="w"> </span>pyenv<span class="w"> </span><span class="nb">local</span><span class="w"> </span><span class="k">$(</span>venv_name<span class="k">)</span>
+<p>I run these commands from the root of the blog repository.</p>
+<div class="highlight"><pre><span></span><code>pyenv<span class="w"> </span><span class="nb">local</span><span class="w"> </span>pelican
+pyenv<span class="w"> </span>version
+pyenv<span class="w"> </span>which<span class="w"> </span>python
 </code></pre></div>
 
 
-<p>This command will create a <code>.python-version</code> file in your current working directory containing the name of the virtual environment to use.</p>
-<p>If you're using GitHub on a solo project, consider <em>not</em> instinctively putting <code>.python-version</code> in your <code>.gitignore</code> file. It won't work for collaborators, who will still have to install your project requirements from a <code>pip</code> frozen <code>requirements.txt</code> file or some other setup script, but as long as your environment is still available on your machine, cloning the repository with the <code>.python-version</code> file already set up will make your own workflow easier.</p>
-<hr>
-<h3>Cleaning up a Python installation.</h3>
-<p>Your default Python installation may have gotten ugly if you haven't been using <code>pyenv</code> appropriately. This following shell command can help:</p>
-<div class="highlight"><pre><span></span><code>%<span class="w"> </span>pip<span class="w"> </span>uninstall<span class="w"> </span>-y<span class="w"> </span>-r<span class="w"> </span>&lt;<span class="o">(</span>pip<span class="w"> </span>freeze<span class="o">)</span>
+<p>The first command writes <code>pelican</code> to <code>.python-version</code>. The next two show which environment is active and where its interpreter lives. Now I can install the blog's dependencies with <code>python -m pip</code> and come back to them just by changing directories.</p>
+<p>On a solo project I sometimes check that little file into Git. It saves me a step when I clone the project elsewhere on the same machine. On another machine, the name <code>pelican</code> is only useful if somebody has created an environment by that name. You still need to record the dependencies separately.</p>
+<p>If I make a mess of a project's dependencies, I can create a fresh environment and reinstall them there. That's a good reason to keep project packages out of the default interpreter in the first place.</p>
+<h3>Using several environments on the command line</h3>
+<p>For hacking around I also keep a few environments full of tools. Say I've already created these environments and I want their commands available outside my projects. I can give <a href="https://github.com/pyenv/pyenv/blob/master/COMMANDS.md#pyenv-global"><code>pyenv global</code></a> more than one argument.</p>
+<div class="highlight"><pre><span></span><code>pyenv<span class="w"> </span>global<span class="w"> </span><span class="m">3</span>.8.3<span class="w"> </span>numpy<span class="w"> </span>pandas<span class="w"> </span>flask<span class="w"> </span>pelican<span class="w"> </span>django<span class="w"> </span>misc-tools<span class="w"> </span>system
 </code></pre></div>
 
 
-<hr>
-<h3>Using pyenv to manage PATH priority.</h3>
-<p>What about your global Python? I like to keep my system installation of python clean for macOS to use, and I like to automatically use the latest stable version of Python 3 in all my directories where I haven't set a virtual environment, which I also like to keep clean.</p>
-<p>For my virtual environments, for production I like to use specific projects for specific environments, that way I can dump a <code>pip</code> freeze file with minimal fuss to distribute a Python project. However, when hacking around I keep various toolsets. One for <code>django</code> projects, one for <code>flask</code> projects, one with <code>numpy</code> and <code>pandas</code>, one with <code>Pelican</code> (that I use to develop this website you're on now).</p>
-<p>If you want these various tools to be available to you in your day-to-day work flow outside of project environments, you can set your <code>global</code> environment to <em>multiple</em> <code>pyenv</code> environments like so:</p>
-<div class="highlight"><pre><span></span><code>%<span class="w"> </span>pyenv<span class="w"> </span>global<span class="w"> </span><span class="m">3</span>.8.3<span class="w"> </span>numpy<span class="w"> </span>pandas<span class="w"> </span>flask<span class="w"> </span>pelican<span class="w"> </span>django<span class="w"> </span>misc-tools<span class="w"> </span>system
-</code></pre></div>
-
-
-<p>When calling for Python modules, <code>pyenv</code> will look in the directories for these virtual environments in the order you've specified.</p>
+<p>The order matters. If I type <code>python</code>, I get 3.8.3. If I type <code>pelican</code>, <code>pyenv</code> looks down the list for the first environment with a <code>pelican</code> executable. That doesn't mean I can <code>import pelican</code> in the first interpreter. Each interpreter still has its own packages.</p>
     </section>
 
 

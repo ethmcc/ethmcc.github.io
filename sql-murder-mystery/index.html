@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <title> SQL Murder Mystery >ethmcc </title>
     <meta name="author" content="Ethan McCarthy">
-    <meta property="description" content="Practice your SQL commands with a fun diversion from Northwestern's Knight Labs.">
+    <meta property="description" content="Practice your SQL commands with a fun diversion from Northwestern's Knight Lab.">
     <meta name="viewport" content="width=device-width, initial-scale=0.85">
     <link rel="apple-touch-icon" href="/icon.png">
     <meta property="og:title" content=" SQL Murder Mystery ">
-    <meta property="og:description" content=" Practice your SQL commands with a fun diversion from Northwestern's Knight Labs. ">
+    <meta property="og:description" content=" Practice your SQL commands with a fun diversion from Northwestern's Knight Lab. ">
     <meta property="og:image" content="https://ethmcc.github.io/images/vert10.jpg"/>
     <meta property="og:url" content=" ../sql-murder-mystery ">
 
@@ -45,14 +45,14 @@
     </div>
 
     <section class="Article-content">
-        <p>Northwestern's Knight Labs has a fun little diversion for practicing your SQL commands.</p>
+        <p>Northwestern's Knight Lab has a fun little diversion for practicing your SQL commands.</p>
 <blockquote>
-<p>A crime has taken place and the detective needs your help. The detective gave you the crime scene report, but you somehow lost it. You vaguely remember that the crime was a ​murder​ that occurred sometime on ​Jan.15, 2018​ and that it took place in ​SQL City​. Start by retrieving the corresponding crime scene report from the police department’s database.</p>
+<p>A crime has taken place and the detective needs your help. The detective gave you the crime scene report, but you somehow lost it. You vaguely remember that the crime was a murder that occurred sometime on Jan.15, 2018 and that it took place in SQL City. Start by retrieving the corresponding crime scene report from the police department’s database.</p>
 </blockquote>
-<p>You can check it out for yourself here: <a href="http://mystery.knightlab.com/">SQL Murder Mystery</a>.</p>
-<p>Spoiler alert, here's how my experience went below:</p>
+<p>You can check it out for yourself here: <a href="https://mystery.knightlab.com/">SQL Murder Mystery</a>.</p>
+<p><strong>Spoilers ahead.</strong> If you'd like to solve it yourself, stop here.</p>
 <hr>
-<p>Alright, I know I want to look at the <code>crime_scene_reports</code>, but looking at the scheme table doesn't tell me what the <code>date</code> format is so I'll check first:</p>
+<p>The schema tells me there's a <code>date</code> column in <code>crime_scene_report</code>. How are the dates stored? Let's look at one.</p>
 <div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">crime_scene_report</span><span class="w"> </span><span class="k">limit</span><span class="w"> </span><span class="mi">1</span>
 </code></pre></div>
 
@@ -62,7 +62,7 @@
 </code></pre></div>
 
 
-<p>Alright, looks like yyymmdd, so let's grab our crime scene report:</p>
+<p>Alright, looks like <code>YYYYMMDD</code>, so let's grab our crime scene report:</p>
 <div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">description</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">crime_scene_report</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="k">type</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="s1">'murder'</span>
 <span class="k">and</span><span class="w"> </span><span class="n">city</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="s1">'SQL City'</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="nb">date</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="s1">'20180115'</span>
 </code></pre></div>
@@ -76,7 +76,7 @@ somewhere on "Franklin Ave".
 
 
 <hr>
-<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="err">\</span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">person</span>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">person</span>
 <span class="k">where</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">like</span><span class="w"> </span><span class="s1">'Annabel%'</span>
 <span class="k">and</span><span class="w"> </span><span class="n">address_street_name</span><span class="w"> </span><span class="k">like</span><span class="w"> </span><span class="s1">'Franklin%'</span>
 </code></pre></div>
@@ -88,7 +88,7 @@ somewhere on "Franklin Ave".
 
 
 <p>If it were real life, I'd probably try both <code>asc</code> and <code>desc</code> for the "last house."</p>
-<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="err">\</span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">person</span>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">person</span>
 <span class="k">where</span><span class="w"> </span><span class="n">address_street_name</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="s1">'Northwestern Dr'</span>
 <span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">address_number</span><span class="w"> </span><span class="k">desc</span>
 <span class="k">limit</span><span class="w"> </span><span class="mi">1</span>
@@ -101,7 +101,7 @@ somewhere on "Franklin Ave".
 
 
 <hr>
-<p>I tried Morty's interview first and never actually went back to Annabel's (turns out she didn't have one).</p>
+<p>I tried Morty's interview first and never actually went back to Annabel's.</p>
 <div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">transcript</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">interview</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">person_id</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="mi">14887</span>
 </code></pre></div>
 
@@ -114,7 +114,7 @@ somewhere on "Franklin Ave".
 </code></pre></div>
 
 
-<p>Alright, another basic command here:</p>
+<p>How many gold members have an ID beginning with <code>48Z</code>?</p>
 <div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">get_fit_now_member</span>
 <span class="k">where</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">like</span><span class="w"> </span><span class="s1">'48Z%'</span>
 <span class="k">and</span><span class="w"> </span><span class="n">membership_status</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="s1">'gold'</span>
@@ -128,7 +128,7 @@ Jeremy Bowers
 
 
 <p>Well now, not narrowed down yet. Finally we get to use some <code>join</code>s!</p>
-<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">get_fit_now_member</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">get_fit_now_member</span>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">get_fit_now_member</span><span class="p">.</span><span class="n">name</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">get_fit_now_member</span>
 <span class="k">join</span><span class="w"> </span><span class="n">person</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">get_fit_now_member</span><span class="p">.</span><span class="n">person_id</span><span class="o">=</span><span class="n">person</span><span class="p">.</span><span class="n">id</span>
 <span class="k">join</span><span class="w"> </span><span class="n">drivers_license</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">license_id</span><span class="o">=</span><span class="n">drivers_license</span><span class="p">.</span><span class="n">id</span>
 <span class="k">where</span><span class="w"> </span><span class="n">get_fit_now_member</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="k">like</span><span class="w"> </span><span class="s1">'48Z%'</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">get_fit_now_member</span><span class="p">.</span><span class="n">membership_status</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="s1">'gold'</span>
@@ -136,15 +136,15 @@ Jeremy Bowers
 </code></pre></div>
 
 
-<div class="highlight"><pre><span></span><code>name
-Jeremy Bowers
+<div class="highlight"><pre><span></span><code>id    name
+67318 Jeremy Bowers
 </code></pre></div>
 
 
 <p>There's our perp!</p>
 <hr>
-<p>The exercise goes on and asks you to find out the mastermind behind it, let's look to see if our perp had an interview:</p>
-<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">transcript</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">interview</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">person_id</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="mi">67318</span><span class="err">​</span>
+<p>But who hired him? We kept Jeremy's <code>person.id</code> in the last query, so we can look up his interview directly.</p>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">transcript</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">interview</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">person_id</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="mi">67318</span>
 </code></pre></div>
 
 
@@ -156,28 +156,27 @@ attended the SQL Symphony Concert 3 times in December 2017.
 </code></pre></div>
 
 
-<p>Alright now, challenge! Let's try to do this in a single shot. We're going to have to <code>join</code> our <code>person</code> and <code>drivers_license</code> tables with the <code>facebook_event_checkin</code> table.</p>
-<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">facebook_event_checkin</span><span class="p">.</span><span class="n">event_name</span><span class="p">,</span><span class="w"> </span><span class="n">facebook_event_checkin</span><span class="p">.</span><span class="nb">date</span>
-<span class="k">from</span><span class="w"> </span><span class="n">person</span>
-<span class="k">join</span><span class="w"> </span><span class="n">drivers_license</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">person</span><span class="p">.</span><span class="n">license_id</span><span class="o">=</span><span class="n">drivers_license</span><span class="p">.</span><span class="n">id</span>
-<span class="k">join</span><span class="w"> </span><span class="n">facebook_event_checkin</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">facebook_event_checkin</span><span class="p">.</span><span class="n">person_id</span><span class="o">=</span><span class="n">person</span><span class="p">.</span><span class="n">id</span>
-<span class="k">where</span><span class="w"> </span><span class="n">facebook_event_checkin</span><span class="p">.</span><span class="n">event_name</span><span class="w"> </span><span class="k">like</span><span class="w"> </span><span class="s1">'%symphony%'</span>
-<span class="k">and</span><span class="w"> </span><span class="n">drivers_license</span><span class="p">.</span><span class="n">car_make</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="s1">'Tesla'</span>
-<span class="k">and</span><span class="w"> </span><span class="n">drivers_license</span><span class="p">.</span><span class="n">car_model</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="s1">'Model S'</span>
-<span class="k">and</span><span class="w"> </span><span class="n">drivers_license</span><span class="p">.</span><span class="n">hair_color</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="s1">'red'</span>
-<span class="k">and</span><span class="w"> </span><span class="n">drivers_license</span><span class="p">.</span><span class="n">gender</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="s1">'female'</span>
+<p>Alright, let's try to do this in a single shot. We can filter individual check-ins by date, but how do we ask for somebody who went to the concert <em>three times</em>?</p>
+<div class="highlight"><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">visits</span>
+<span class="k">from</span><span class="w"> </span><span class="n">person</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">p</span>
+<span class="k">join</span><span class="w"> </span><span class="n">drivers_license</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">license_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">id</span>
+<span class="k">join</span><span class="w"> </span><span class="n">facebook_event_checkin</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">person_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">id</span>
+<span class="k">where</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">event_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'SQL Symphony Concert'</span>
+<span class="w">  </span><span class="k">and</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="nb">date</span><span class="w"> </span><span class="k">between</span><span class="w"> </span><span class="mi">20171201</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="mi">20171231</span>
+<span class="w">  </span><span class="k">and</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">car_make</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Tesla'</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">car_model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Model S'</span>
+<span class="w">  </span><span class="k">and</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">hair_color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'red'</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">gender</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'female'</span>
+<span class="w">  </span><span class="k">and</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="k">between</span><span class="w"> </span><span class="mi">65</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="mi">67</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">name</span>
+<span class="k">having</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
 </code></pre></div>
 
 
-<div class="highlight"><pre><span></span><code>name             event_name           date
-Miranda Priestly SQL Symphony Concert 20171206
-Miranda Priestly SQL Symphony Concert 20171212
-Miranda Priestly SQL Symphony Concert 20171229
+<div class="highlight"><pre><span></span><code>name             visits
+Miranda Priestly 3
 </code></pre></div>
 
 
-<p>There's our three visits in 2017!</p>
-</details>
+<p>The <code>where</code> clause picks out the check-ins we're interested in. We group those by person (two people could have the same name), and <code>having</code> lets us check the count for each group. There's our mastermind!</p>
     </section>
 
 

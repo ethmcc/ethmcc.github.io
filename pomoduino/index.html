@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <title> Pomoduino time-management clock >ethmcc </title>
     <meta name="author" content="Ethan McCarthy">
-    <meta property="description" content="A pomodoro timer for Arduino-compatible microcontrollers.">
+    <meta property="description" content="A Pomodoro timer for Arduino-compatible microcontrollers.">
     <meta name="viewport" content="width=device-width, initial-scale=0.85">
     <link rel="apple-touch-icon" href="/icon.png">
     <meta property="og:title" content=" Pomoduino time-management clock ">
-    <meta property="og:description" content=" A pomodoro timer for Arduino-compatible microcontrollers. ">
+    <meta property="og:description" content=" A Pomodoro timer for Arduino-compatible microcontrollers. ">
     <meta property="og:image" content="https://ethmcc.github.io/images/vert10.jpg"/>
     <meta property="og:url" content=" ../pomoduino ">
 
@@ -45,40 +45,16 @@
     </div>
 
     <section class="Article-content">
-        <p>I built a Pomodoro timer out of a microcontroller and a 16-pin LCD</p>
-<p>The Pomodoro time-management technique uses sets of four &quot;Pomodoro&quot; work intervals, so-named after the tomato-shaped kitchen timer used by its inventor, Francesco Cirillo.</p>
-<p>Each Pomodoro interval is a 25-minute period of uninterrupted work, between which a short break is taken (3-5 minutes). After completing four consecutive Pomodoros, a longer break is taken (15-30 minutes).</p>
-<hr class="docutils" />
-<div class="section" id="project">
-<h2>Project</h2>
+        <p>I built a Pomodoro timer out of a microcontroller, a 16-pin LCD and a single button. A little tomato appears on the display every time you finish a work interval.</p>
+<p>The Pomodoro technique takes its name from Francesco Cirillo's tomato-shaped kitchen timer. You work uninterrupted for 25 minutes, then take a short break of three to five minutes. Every fourth time around, you get a longer break of 15 to 30 minutes.</p>
 <div class="figure" style="width: 50%">
 <img alt="Start the timer by pressing the button." src="../images/pomodoro_demo_1.jpg" />
 <p class="caption">Start the timer by pressing the button.</p>
 </div>
-<p>This one-button Arduino focus timer has firmware written in C++ with an 80-column LCD countdown and custom tomato icons.</p>
-<p>The clock keeps track of your completed Pomodoros on the liquid-crystal display with a cute, custom tomato glyph.</p>
-<p>After each work period, you'll be notified to take a break with a short chime. After you complete four Pomodoros, you'll be notified to take a longer break with a longer chime.</p>
-<hr class="docutils" />
-<!-- Pictures -->
-<!-- - - - - - - - - -->
-<!-- Below you can see some demo pictures to get an idea of the project. -->
-<!-- .. figure:: {static}images/pomodoro_demo_2.jpg -->
-<!-- :alt: Watch the depleting bar as your pomodoro counts down. -->
-<!-- Watch the depleting bar as your pomodoro counts down. -->
-<!-- .. figure:: {static}images/pomodoro_demo_3.jpg -->
-<!-- :alt: Pomoduino will keep track of your Pomodoro sets and notify you when it's time for a break. -->
-<!-- Pomoduino will keep track of your Pomodoro sets and notify you when it's time for a break. -->
-<!-- - - - - - - - - - - -->
-</div>
+<p>A short chime tells you it's time for a short break. When you've collected four tomatoes, you get a longer chime to go with the longer break.</p>
 <div class="section" id="code">
 <h2>Code</h2>
-<p>I've made available the firmware source code,
-an illustrated wiring guide, and documentation of my build <a class="reference external" href="https://github.com/ethmcc/pomoduino">on GitHub</a>.</p>
-<p>Also in the repository I've included a simulation project to verify the display states
-and buzzer pulse patterns in simulation.</p>
-<!-- Check out the source code for the project in Arduino's Web IDE right here: -->
-<!-- .. raw:: html -->
-<!-- <iframe src=https://create.arduino.cc/editor/ethmcc/33c8d8e8-a6ca-4758-b3a0-0ed5d540db39/preview?F=ReadMe.adoc?embed style="height:510px;width:100%;margin:10px 0" frameborder=0></iframe> -->
+<p>I've put the C++ firmware, an illustrated wiring guide and my build notes <a class="reference external" href="https://github.com/ethmcc/pomoduino">on GitHub</a>. The repository also includes a simulation so you can check the display and buzzer patterns without wiring up the hardware.</p>
 </div>
 
     </section>
@@ -87,7 +63,7 @@ and buzzer pulse patterns in simulation.</p>
     <p class="Article-tags">tagged in
       <a href="../tag/arduino.html">arduino</a>
       <a href="../tag/microcontrollers.html">microcontrollers</a>
-      <a href="../tag/embeded-systems.html">embeded systems</a>
+      <a href="../tag/embedded-systems.html">embedded systems</a>
       <a href="../tag/c.html">c++</a>
       <a href="../tag/project.html">project</a>
     </p>
