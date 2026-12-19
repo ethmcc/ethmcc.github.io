@@ -1085,7 +1085,7 @@ pypy&lt;span class="w"&gt; &lt;/span&gt;primes2.py&lt;span class="w"&gt;  &lt;/s
 &lt;div class="section" id="code"&gt;
 &lt;h2&gt;Code&lt;/h2&gt;
 &lt;p&gt;I've made available the firmware source code,
-an illustrated wiring guide, and documentation of my build [on GitHub](&lt;a class="reference external" href="https://github.com/ethmcc/pomoduino"&gt;https://github.com/ethmcc/pomoduino&lt;/a&gt;).&lt;/p&gt;
+an illustrated wiring guide, and documentation of my build &lt;a class="reference external" href="https://github.com/ethmcc/pomoduino"&gt;on GitHub&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Also in the repository I've included a simulation project to verify the display states
 and buzzer pulse patterns in simulation.&lt;/p&gt;
 &lt;!-- Check out the source code for the project in Arduino's Web IDE right here: --&gt;
