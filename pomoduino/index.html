@@ -45,29 +45,37 @@
     </div>
 
     <section class="Article-content">
-        <p>I built a Pomodoro timer out of a microcontroller and a 16-pin LCD.</p>
+        <p>I built a Pomodoro timer out of a microcontroller and a 16-pin LCD</p>
+<p>The Pomodoro time-management technique uses sets of four &quot;Pomodoro&quot; work intervals, so-named after the tomato-shaped kitchen timer used by its inventor, Francesco Cirillo.</p>
+<p>Each Pomodoro interval is a 25-minute period of uninterrupted work, between which a short break is taken (3-5 minutes). After completing four consecutive Pomodoros, a longer break is taken (15-30 minutes).</p>
+<hr class="docutils" />
+<div class="section" id="project">
+<h2>Project</h2>
 <div class="figure" style="width: 50%">
 <img alt="Start the timer by pressing the button." src="../images/pomodoro_demo_1.jpg" />
 <p class="caption">Start the timer by pressing the button.</p>
 </div>
-<p>The Pomodoro time-management technique uses sets of four &quot;Pomodoro&quot; work intervals, so-named after the tomato-shaped kitchen timer used by its inventor, Francesco Cirillo.</p>
-<p>Each Pomodoro interval is a 25-minute period of uninterrupted work, between which a short break is taken (3-5 minutes). After completing four consecutive Pomodoros, a longer break is taken (15-30 minutes).</p>
-<p>This Pomoduino Clock keeps track of your completed Pomodoros on the liquid-crystal display with a cute, custom tomato glyph. After each work period, you'll be notified to take a break with a short chime. After you complete four Pomodoros, you'll be notified to take a longer break with a longer chime.</p>
+<p>This one-button Arduino focus timer has firmware written in C++ with an 80-column LCD countdown and custom tomato icons.</p>
+<p>The clock keeps track of your completed Pomodoros on the liquid-crystal display with a cute, custom tomato glyph.</p>
+<p>After each work period, you'll be notified to take a break with a short chime. After you complete four Pomodoros, you'll be notified to take a longer break with a longer chime.</p>
 <hr class="docutils" />
-<div class="section" id="pictures">
-<h2>Pictures</h2>
-<p>Below you can see some demo pictures to get an idea of the project.</p>
-<div class="figure">
-<img alt="Watch the depleting bar as your pomodoro counts down." src="../images/pomodoro_demo_2.jpg" />
-<p class="caption">Watch the depleting bar as your pomodoro counts down.</p>
-</div>
-<div class="figure">
-<img alt="Pomoduino will keep track of your Pomodoro sets and notify you when it's time for a break." src="../images/pomodoro_demo_3.jpg" />
-<p class="caption">Pomoduino will keep track of your Pomodoro sets and notify you when it's time for a break.</p>
-</div>
+<!-- Pictures -->
+<!-- - - - - - - - - -->
+<!-- Below you can see some demo pictures to get an idea of the project. -->
+<!-- .. figure:: {static}images/pomodoro_demo_2.jpg -->
+<!-- :alt: Watch the depleting bar as your pomodoro counts down. -->
+<!-- Watch the depleting bar as your pomodoro counts down. -->
+<!-- .. figure:: {static}images/pomodoro_demo_3.jpg -->
+<!-- :alt: Pomoduino will keep track of your Pomodoro sets and notify you when it's time for a break. -->
+<!-- Pomoduino will keep track of your Pomodoro sets and notify you when it's time for a break. -->
 <!-- - - - - - - - - - - -->
-<!-- Code -->
-<!-- - - - - -->
+</div>
+<div class="section" id="code">
+<h2>Code</h2>
+<p>I've made available the firmware source code,
+an illustrated wiring guide, and documentation of my build [on GitHub](<a class="reference external" href="https://github.com/ethmcc/pomoduino">https://github.com/ethmcc/pomoduino</a>).</p>
+<p>Also in the repository I've included a simulation project to verify the display states
+and buzzer pulse patterns in simulation.</p>
 <!-- Check out the source code for the project in Arduino's Web IDE right here: -->
 <!-- .. raw:: html -->
 <!-- <iframe src=https://create.arduino.cc/editor/ethmcc/33c8d8e8-a6ca-4758-b3a0-0ed5d540db39/preview?F=ReadMe.adoc?embed style="height:510px;width:100%;margin:10px 0" frameborder=0></iframe> -->
