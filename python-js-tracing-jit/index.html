@@ -131,15 +131,18 @@ node<span class="w"> </span>primes.js<span class="w">  </span><span class="m">1<
 
 
 <p>We can let out a sigh of relief. With basic optimizations, our C program took 34% less time than our JavaScript code.<sup id="fnref:footnote"><a class="footnote-ref" href="#fn:footnote">1</a></sup></p>
-<p>So why is JavaScript so fast? Well, node uses V8, which utilizes a tracing JIT compiler. While code is running, it looks for segments of "hot" code to optimize into machine code. Since our program is two big hot loops, they get optimized and JavaScript runs this simple algorithm on the order of as fast as C.</p>
-<p>But wait, Python also has an implementation with a tracing JIT compiler, called pypy. So can Python achieve the same performance?</p>
+<p>So why is JavaScript so fast? Well, Node uses V8, which uses <a href="https://v8.dev/blog/sparkplug">tiered just-in-time (JIT) compilation</a>. V8 starts out interpreting bytecode. In the course of doing so it learns a few things about our program. For example, we keep calling <code>isPrime</code>, and every time we get around to computing <code>n % i</code>, both <code>n</code> and <code>i</code> turn out to be integers.</p>
+<p>Armed with this information, V8's optimizing compiler, TurboFan, can compile a version of our function into machine code on the assumption that we'll keep doing much the same thing. (Of course, if we get cute and pass in a string, V8 has to be prepared to abandon this assumption.)</p>
+<p>But wait, Python also has an implementation with a JIT compiler, called PyPy. PyPy's JIT is a <a href="https://doc.pypy.org/architecture.html">tracing JIT</a>. Where TurboFan optimizes whole functions, PyPy can follow the interpreter around a particularly well-traveled loop and compile the sequence of operations it actually performs.</p>
+<p>The two are pretty similar in spirit. Let the program run for a bit, find out where it's spending all its time, and compile some nice, fast machine code for that particular case. And if ever there was a program where it ought to be easy to figure out where we're spending all our time, surely this is it.</p>
+<p>So how does PyPy fare?</p>
 <div class="highlight"><pre><span></span><code>%<span class="w"> </span><span class="nb">time</span><span class="w"> </span>pypy<span class="w"> </span>primes.py
 <span class="m">22044</span>
 pypy<span class="w"> </span>primes.py<span class="w">  </span><span class="m">102</span>.81s<span class="w"> </span>user<span class="w"> </span><span class="m">0</span>.39s<span class="w"> </span>system<span class="w"> </span><span class="m">99</span>%<span class="w"> </span>cpu<span class="w"> </span><span class="m">1</span>:43.39<span class="w"> </span>total
 </code></pre></div>
 
 
-<p>Over twice as fast as the CPython running time, but still orders of magnitude slower than JavaScript. What's going on? If both pypy and the V8 engine use the same basic techniques, shouldn't the performance be similar?</p>
+<p>We've more than doubled our speed, but we're still taking about 66 times as long as Node! What's going on?</p>
 <p>Let's look at the code. All three versions have pretty much the same structure. One difference stands out. The Python version uses a <code>for</code> loop over <code>range</code> where C and JavaScript use an explicit counter.</p>
 <p>Python doesn't have C-style <code>for</code> loops, but we can get pretty close with a <code>while</code> loop and an explicit <code>i += 1</code> at the end of each iteration.</p>
 <div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">isPrime</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
@@ -161,7 +164,7 @@ pypy<span class="w"> </span>primes.py<span class="w">  </span><span class="m">10
 </code></pre></div>
 
 
-<p>And now let's try pypy again:</p>
+<p>And now let's try PyPy again:</p>
 <div class="highlight"><pre><span></span><code>%<span class="w"> </span><span class="nb">time</span><span class="w"> </span>pypy<span class="w"> </span>primes2.py
 <span class="m">22044</span>
 pypy<span class="w"> </span>primes2.py<span class="w">  </span><span class="m">4</span>.18s<span class="w"> </span>user<span class="w"> </span><span class="m">0</span>.07s<span class="w"> </span>system<span class="w"> </span><span class="m">97</span>%<span class="w"> </span>cpu<span class="w"> </span><span class="m">4</span>.364<span class="w"> </span>total
@@ -169,8 +172,123 @@ pypy<span class="w"> </span>primes2.py<span class="w">  </span><span class="m">4
 
 
 <p>Wow! This still took 2.8 times as long as our Node run, but at least we seem to be in the same ballpark.</p>
-<p>Now, before you run off to your Python code bases to remove idiomatic loops and iterators, and replace them with <code>while</code> loops and imperative looping variables, keep in mind: when running with CPython, there is no such win to be had. A CPython implementation will be just as slow either way. Stick with the nice, readable iterator loops.</p>
-<p>The lesson here is that pypy and tracing JIT is no silver bullet to Python performance. V8-like results on idomatic Python are not here yet, and a Python for loop is still not a place you want to be if you're running a <span class="math">\(\Theta(n^2)\)</span> algorithm. </p>
+<p>So there you have it. If you want your Python code to run 24 times as fast, just go through your code base and replace all your nice, readable <code>for</code> loops with <code>while</code> loops.</p>
+<p>But wait a second. Where does our program spend most of its time? Trying one divisor after another. And most of the time, <code>i</code> doesn't divide <code>n</code>. What happens in that case? We go right back to the top of the loop.</p>
+<p>Let's try something a little silly. Let's leave both <code>for</code> loops alone and write out that last step explicitly.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">isPrime</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+  <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="o">//</span><span class="mi">2</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="n">i</span><span class="p">:</span>
+      <span class="k">continue</span>
+    <span class="k">return</span> <span class="mi">0</span>
+  <span class="k">return</span> <span class="mi">1</span>
+</code></pre></div>
+
+
+<p>How long does this take?</p>
+<p><strong>5.11 seconds.</strong></p>
+<p>What?!</p>
+<p>All we've done is explicitly tell Python to go on to the next iteration of the loop, which, unless I'm very much mistaken, is what it was going to do anyway.</p>
+<p>Let's have a look at the bytecode.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">dis</span>
+<span class="n">dis</span><span class="o">.</span><span class="n">dis</span><span class="p">(</span><span class="n">isPrime</span><span class="p">)</span>
+</code></pre></div>
+
+
+<p>Here's the interesting bit of the output for our original function, with the line numbers omitted.</p>
+<div class="highlight"><pre><span></span><code>&gt;&gt; 18 FOR_ITER                18 (to 38)
+   20 STORE_FAST               1 (i)
+   22 LOAD_FAST                0 (n)
+   24 LOAD_FAST                1 (i)
+   26 BINARY_MODULO
+   28 POP_JUMP_IF_TRUE        18
+   30 POP_TOP
+   32 LOAD_CONST               3 (0)
+   34 RETURN_VALUE
+   36 JUMP_ABSOLUTE           18
+</code></pre></div>
+
+
+<p>Suppose we're trying to determine whether 17 is prime. The first time through the loop, <code>17 % 2</code> is 1, which is true, so at offset 28 we jump back to offset 18 to get the next value of <code>i</code>. So far so good.</p>
+<p>Now have a look at the last instruction. Under what circumstances do we ever get to offset 36?</p>
+<p>If the remainder is nonzero, we jump back to the top of the loop. If it's zero, we return from the function. We never get to offset 36.</p>
+<p>Here's the corresponding bit of bytecode for our silly version, starting at the modulus operation.</p>
+<div class="highlight"><pre><span></span><code>   26 BINARY_MODULO
+   28 POP_JUMP_IF_FALSE       32
+   30 JUMP_ABSOLUTE           18
+&gt;&gt; 32 POP_TOP
+   34 LOAD_CONST               3 (0)
+   36 RETURN_VALUE
+</code></pre></div>
+
+
+<p>This time, since the remainder is nonzero, we fall through to offset 30 and then jump back to offset 18. We've managed to speed up our program by a factor of 20 by making Python execute an extra instruction on practically every iteration of the loop.</p>
+<p>What's so special about <code>JUMP_ABSOLUTE</code>?</p>
+<p>Well, one of the nice things about PyPy is that we can read <a href="https://github.com/pypy/pypy/blob/release-pypy3.8-v7.3.7/pypy/interpreter/pyopcode.py#L1170-L1174">the source for <code>POP_JUMP_IF_TRUE</code></a> in Python.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">POP_JUMP_IF_TRUE</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="n">next_instr</span><span class="p">):</span>
+    <span class="n">w_value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">popvalue</span><span class="p">()</span>
+    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">space</span><span class="o">.</span><span class="n">is_true</span><span class="p">(</span><span class="n">w_value</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">target</span>
+    <span class="k">return</span> <span class="n">next_instr</span>
+</code></pre></div>
+
+
+<p>Pretty much what you'd expect. Pop a value off the stack and, if it's true, return the address of the instruction we'd like to execute next.</p>
+<p>Now, <a href="https://github.com/pypy/pypy/blob/release-pypy3.8-v7.3.7/pypy/interpreter/pyopcode.py#L198-L199">follow <code>JUMP_ABSOLUTE</code></a> over to <a href="https://github.com/pypy/pypy/blob/release-pypy3.8-v7.3.7/pypy/module/pypyjit/interp_jit.py#L102-L118">the JIT's implementation of <code>jump_absolute</code></a>, and we see these lines:</p>
+<div class="highlight"><pre><span></span><code><span class="n">pypyjitdriver</span><span class="o">.</span><span class="n">can_enter_jit</span><span class="p">(</span><span class="n">frame</span><span class="o">=</span><span class="bp">self</span><span class="p">,</span> <span class="n">ec</span><span class="o">=</span><span class="n">ec</span><span class="p">,</span> <span class="n">next_instr</span><span class="o">=</span><span class="n">jumpto</span><span class="p">,</span>
+                           <span class="n">pycode</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">getcode</span><span class="p">(),</span>
+                           <span class="n">is_being_profiled</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_is_being_profiled</span><span class="p">())</span>
+<span class="k">return</span> <span class="n">jumpto</span>
+</code></pre></div>
+
+
+<p>Here's where we report back to the JIT that we might have a hot loop for it to compile. And in our original function, the one instruction that would give it this hint is the one we never execute.</p>
+<p>Let's see if PyPy actually compiles our loop. To save ourselves a bit of waiting, let's change <code>250001</code> to <code>10001</code> in both programs and ask PyPy 7.3.7 to log the loops it compiles.</p>
+<div class="highlight"><pre><span></span><code>%<span class="w"> </span><span class="nv">PYPYLOG</span><span class="o">=</span>jit-log-opt,jit-summary:range.log<span class="w"> </span>pypy3<span class="w"> </span>small-range.py
+<span class="m">1229</span>
+%<span class="w"> </span>grep<span class="w"> </span><span class="s1">'^# Loop'</span><span class="w"> </span>range.log
+<span class="c1"># Loop 1 (&lt;module&gt;;small-range.py:1-8~#22 FOR_ITER) : loop with 141 ops</span>
+<span class="c1"># Loop 7 (isPrime;small-range.py:1-2~#16 GET_ITER) : entry bridge with 146 ops</span>
+</code></pre></div>
+
+
+<p>There's a compiled loop for the outer <code>for</code> loop. We do see <code>isPrime</code>, but that line says <code>entry bridge</code> at <code>GET_ITER</code>. We fetch the iterator just once per call to <code>isPrime</code>. Where's the loop that actually tries all the divisors?</p>
+<p>Let's put the <code>continue</code> back in.</p>
+<div class="highlight"><pre><span></span><code>%<span class="w"> </span><span class="nv">PYPYLOG</span><span class="o">=</span>jit-log-opt,jit-summary:continue.log<span class="w"> </span>pypy3<span class="w"> </span>small-continue.py
+<span class="m">1229</span>
+%<span class="w"> </span>grep<span class="w"> </span><span class="s1">'^# Loop'</span><span class="w"> </span><span class="k">continue</span>.log
+<span class="c1"># Loop 1 (isPrime;small-continue.py:1-2~#18 FOR_ITER) : loop with 73 ops</span>
+<span class="c1"># Loop 2 (&lt;module&gt;;small-continue.py:1-9~#22 FOR_ITER) : loop with 253 ops</span>
+</code></pre></div>
+
+
+<p>There's our old friend at offset 18.</p>
+<p>And what about the <code>while</code> loop that got us started on this whole business? Well, here's the instruction immediately following the <code>i += 1</code>.</p>
+<div class="highlight"><pre><span></span><code>   40 JUMP_ABSOLUTE            4
+</code></pre></div>
+
+
+<h2>A note on the timings</h2>
+<p>If you're following along at home and can't get this program to take a minute and 43 seconds to run, there's one little detail I left out of all those <code>time</code> commands.</p>
+<div class="highlight"><pre><span></span><code>%<span class="w"> </span>pypy<span class="w"> </span>--version
+</code></pre></div>
+
+
+<p>I'm on <a href="https://doc.pypy.org/release-v7.3.7.html">PyPy 7.3.7</a> (Python 3.8.12). I'm running the Intel Mac build under Rosetta on an Apple M1.</p>
+<p>Let's put the upper bound back where we found it and count the primes up to 250,000. Here are the elapsed times in seconds for three runs of each program, starting up a fresh interpreter each time.</p>
+<div class="highlight"><pre><span></span><code>                   Run 1    Run 2    Run 3   Median
+for               100.83   101.55    99.39   100.83
+while               4.26     4.41     6.02     4.41
+for with continue   4.42     7.80     5.11     5.11
+</code></pre></div>
+
+
+<p>Now suppose I'd happened to write the version with the <code>continue</code> in the first place (or that, on some other platform or with some other version of PyPy, the JIT had picked up on our hot loop without any prodding). How much time would we have saved by rewriting the whole thing with <code>while</code> loops?</p>
+<p>About seven tenths of a second.</p>
+<p>Here's what I find so disconcerting about reading benchmarks. If you only saw the first two rows of that table, they'd make for a picture-perfect lesson in the cost of iterating over a <code>range</code>. Python 2 veterans may even wonder if I'm missing an <code>xrange</code> somewhere. But look at the third row. We're still iterating over exactly the same <code>range</code>. Where did the other 95 seconds go?</p>
+<p>Had we stopped after the second row, we'd have had a perfectly plausible explanation and a nice little table of numbers to back it up. A plausible and measurement-backed explanation that is also entirely wrong.</p>
+<p>It takes more than measurement to get an answer in programming. To get hard evidence for what is going on, we had to dig into the guts of PyPy, and trace through JIT compilation paths.</p>
+<!-- Incidentally, running PyPy 7.3.19 (Python 3.10.16) natively on the same machine, I get 3.08 seconds for the original `for` loop and 2.01 seconds for the `while` loop. We've changed both the version of PyPy and the architecture here, so we can't say how much of the difference to attribute to either. -->
+
 <div class="footnote">
 <hr>
 <ol>
@@ -179,68 +297,6 @@ pypy<span class="w"> </span>primes2.py<span class="w">  </span><span class="m">4
 </li>
 </ol>
 </div>
-<script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
-    var align = "center",
-        indent = "0em",
-        linebreak = "false";
-
-    if (false) {
-        align = (screen.width < 768) ? "left" : align;
-        indent = (screen.width < 768) ? "0em" : indent;
-        linebreak = (screen.width < 768) ? 'true' : linebreak;
-    }
-
-    var mathjaxscript = document.createElement('script');
-    mathjaxscript.id = 'mathjaxscript_pelican_#%@#$@#';
-    mathjaxscript.type = 'text/javascript';
-    mathjaxscript.src = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.3/latest.js?config=TeX-AMS-MML_HTMLorMML';
-
-    var configscript = document.createElement('script');
-    configscript.type = 'text/x-mathjax-config';
-    configscript[(window.opera ? "innerHTML" : "text")] =
-        "MathJax.Hub.Config({" +
-        "    config: ['MMLorHTML.js']," +
-        "    TeX: { extensions: ['AMSmath.js','AMSsymbols.js','noErrors.js','noUndefined.js'], equationNumbers: { autoNumber: 'none' } }," +
-        "    jax: ['input/TeX','input/MathML','output/HTML-CSS']," +
-        "    extensions: ['tex2jax.js','mml2jax.js','MathMenu.js','MathZoom.js']," +
-        "    displayAlign: '"+ align +"'," +
-        "    displayIndent: '"+ indent +"'," +
-        "    showMathMenu: true," +
-        "    messageStyle: 'normal'," +
-        "    tex2jax: { " +
-        "        inlineMath: [ ['\\\\(','\\\\)'] ], " +
-        "        displayMath: [ ['$$','$$'] ]," +
-        "        processEscapes: true," +
-        "        preview: 'TeX'," +
-        "    }, " +
-        "    'HTML-CSS': { " +
-        "        availableFonts: ['STIX', 'TeX']," +
-        "        preferredFont: 'STIX'," +
-        "        styles: { '.MathJax_Display, .MathJax .mo, .MathJax .mi, .MathJax .mn': {color: 'inherit ! important'} }," +
-        "        linebreaks: { automatic: "+ linebreak +", width: '90% container' }," +
-        "    }, " +
-        "}); " +
-        "if ('default' !== 'default') {" +
-            "MathJax.Hub.Register.StartupHook('HTML-CSS Jax Ready',function () {" +
-                "var VARIANT = MathJax.OutputJax['HTML-CSS'].FONTDATA.VARIANT;" +
-                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
-                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
-                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
-                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
-            "});" +
-            "MathJax.Hub.Register.StartupHook('SVG Jax Ready',function () {" +
-                "var VARIANT = MathJax.OutputJax.SVG.FONTDATA.VARIANT;" +
-                "VARIANT['normal'].fonts.unshift('MathJax_default');" +
-                "VARIANT['bold'].fonts.unshift('MathJax_default-bold');" +
-                "VARIANT['italic'].fonts.unshift('MathJax_default-italic');" +
-                "VARIANT['-tex-mathit'].fonts.unshift('MathJax_default-italic');" +
-            "});" +
-        "}";
-
-    (document.body || document.getElementsByTagName('head')[0]).appendChild(configscript);
-    (document.body || document.getElementsByTagName('head')[0]).appendChild(mathjaxscript);
-}
-</script>
     </section>
 
 
