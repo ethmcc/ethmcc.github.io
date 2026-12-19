@@ -2,13 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title> A Dancing Links implementation for set multicover >ethmcc </title>
+    <title> An Algorithm X implementation for set multicover >ethmcc </title>
     <meta name="author" content="Ethan McCarthy">
-    <meta property="description" content="An implementation of Knuth's Dancing Links for my sudoku solver.">
+    <meta property="description" content="An implementation of Knuth's Algorithm X for my Sudoku solver.">
     <meta name="viewport" content="width=device-width, initial-scale=0.85">
     <link rel="apple-touch-icon" href="/icon.png">
-    <meta property="og:title" content=" A Dancing Links implementation for set multicover ">
-    <meta property="og:description" content=" An implementation of Knuth's Dancing Links for my sudoku solver. ">
+    <meta property="og:title" content=" An Algorithm X implementation for set multicover ">
+    <meta property="og:description" content=" An implementation of Knuth's Algorithm X for my Sudoku solver. ">
     <meta property="og:image" content="https://ethmcc.github.io/images/vert10.jpg"/>
     <meta property="og:url" content=" ../dancing-links ">
 
@@ -39,30 +39,45 @@
     </div>
   </nav>
   <article role="main" class="Article">
-    <h1 class="Article-title"> A Dancing Links implementation for set multicover</h1>
+    <h1 class="Article-title"> An Algorithm X implementation for set multicover</h1>
     <div class="Article-meta">
       <time datetime="2020-05-20" class="Article-date">May 20, 2020</time>
     </div>
 
     <section class="Article-content">
-        <p>In my previous posts <a href="../miracle-sudoku">on Miracle Sudoku</a> and <a href="../sudoku">on my variant sudoku solver package</a>, I mentioned implementing Knuth's dancing links algorithm for set multicover problems. </p>
-<p>At its heart, the algorithm is a straightforward depth-first search, but which exploits the structure of a set multicover problem to efficiently eliminate branches of the search tree. </p>
+        <p>In my previous posts <a href="../miracle-sudoku">on Miracle Sudoku</a> and <a href="../sudoku">on my variant Sudoku solver package</a>, I mentioned implementing Knuth's Algorithm X for set multicover problems.</p>
+<p>At its heart, the algorithm is a straightforward depth-first search, but one which exploits the structure of a set multicover problem to efficiently eliminate branches of the search tree.</p>
 <p>Since we're leveraging the structure of the problem, it helps to put that structure into a class.</p>
 <h2>Representing the covering problem</h2>
-<p>A covering problem instance consists of a set of <em>constraints</em> and a set of <em>choices</em>. The constraints simply form an abstract set, with each <em>choice</em> being a subset of the constraints. The intended interpretation is that a given choice <em>satisfies</em> its <em>constraints</em>. </p>
-<p>The goal of an exact cover problem is to pick a minimal set of choices to satisfy every constraint. </p>
+<p>A covering problem instance consists of a set of <em>constraints</em> and a set of <em>choices</em>. The constraints simply form an abstract set, with each <em>choice</em> being a subset of the constraints. The intended interpretation is that a given choice <em>satisfies</em> its <em>constraints</em>.</p>
+<p>The goal of an exact cover problem is to pick a set of choices which satisfies every constraint exactly once.</p>
 <p>To put things more concretely, we can take the same approach as Knuth and view the covering problem instance as a 2D matrix, where columns correspond to constraints and rows correspond to choices.</p>
-<p>Enumerating the columns <span class="math">\(c\)</span> and rows <span class="math">\(r\)</span>, we get a matrix representation <span class="math">\(A\)</span> of the covering problem by placing a <span class="math">\(1\)</span> in <span class="math">\(A(r, c)\)</span> if choice <span class="math">\(r\)</span> belongs to constraint <span class="math">\(c\)</span>.</p>
-<p>The <em>multiset multicover</em> problem generalizes this in two ways: </p>
+<p>Enumerating the columns <span class="math">\(c\)</span> and rows <span class="math">\(r\)</span>, we get a matrix representation <span class="math">\(A\)</span> of the covering problem by placing a <span class="math">\(1\)</span> in <span class="math">\(A(r, c)\)</span> if choice <span class="math">\(r\)</span> satisfies constraint <span class="math">\(c\)</span>.</p>
+<p>The <em>multiset multicover</em> problem generalizes this in two ways.</p>
 <ol>
-<li>The constraints are a <em>multiset</em>, with the intended interpretation being that a constraint which appears with multiplicity should be satisfied with the same multiplicity. </li>
+<li>The constraints are a <em>multiset</em>, with the intended interpretation being that a constraint which appears with multiplicity should be satisfied with the same multiplicity.</li>
 <li>The choices are multisets, with the intended interpretation being that a constraint appearing in a choice with multiplicity is satisfied by that choice with that multiplicity.</li>
 </ol>
-<p>Including just the first generalization gives a <em>set multicover</em> problem, including the second gives a <em>multiset multicover</em> problem. </p>
+<p>Including just the first generalization gives a <em>set multicover</em> problem. Including the second gives a <em>multiset multicover</em> problem.</p>
 <p>A third generalization, which isn't required for traditional Sudoku but which is required for combinatorial puzzles like the <em><span class="math">\(n\)</span> queens problem</em> and which we'll require for our variant Sudoku module, is to allow for some constraints to be <em>optional</em>: meaning that they can fail to be satisfied, but must not be satisfied more than the specified limit of times.</p>
 <h2>Building the SetMultiCover class</h2>
 <p>Our <code>SetMultiCover</code> class will take as its argument a dictionary of <code>choices</code>, where the keys are the choices and the corresponding values are sets of constraints satisfied by the choice.</p>
-<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">SetMultiCover</span><span class="p">:</span>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SetMultiCover</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Iterate over covers as lists of distinct choices.</span>
+
+<span class="sd">    Map each choice to the constraints it covers. By default all constraints</span>
+<span class="sd">    are required. With a nonempty must_satisfy, the remaining constraints</span>
+<span class="sd">    are optional. A multiplicity (default 1) is an exact count for required</span>
+<span class="sd">    constraints and an upper bound for optional ones.</span>
+
+<span class="sd">    Search starts with initial_choices and stops extending a cover once all</span>
+<span class="sd">    required constraints are satisfied. Optional-only rows are never added</span>
+<span class="sd">    by search. Conflicting initial choices give no solutions.</span>
+<span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">choices</span><span class="p">,</span> <span class="n">initial_choices</span><span class="o">=</span><span class="p">(),</span> <span class="n">multiplicities</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">must_satisfy</span><span class="o">=</span><span class="kc">None</span>
@@ -70,75 +85,57 @@
 </code></pre></div>
 
 
-<p>For the dancing links aglorithm, we also need to operate along the <em>rows</em>: given a constraint, we need to know all the choices which satisfy that constraint. Dancing links uses this to efficiently eliminate other choices from the search space once a constraint is satisfied. So we'll need to recover this <em>row-to-column</em>, or <em>constraint-to-choices</em>, representation:</p>
-<div class="highlight"><pre><span></span><code>        <span class="bp">self</span><span class="o">.</span><span class="n">choice_to_constraints</span> <span class="o">=</span> <span class="n">choices</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">constraint_to_choices</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">set</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">choice</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">choice_to_constraints</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">constraint</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">choice_to_constraints</span><span class="p">[</span><span class="n">choice</span><span class="p">]:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">constraint_to_choices</span><span class="p">[</span><span class="n">constraint</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">choice</span><span class="p">)</span>
+<p>For Algorithm X, we also need to be able to go in the other direction. Given a constraint, we need to know all the choices which satisfy that constraint. We'll use this to efficiently eliminate other choices from the search space once a constraint is satisfied. So we'll need to recover this <em>column-to-rows</em>, or <em>constraint-to-choices</em>, representation.</p>
+<div class="highlight"><pre><span></span><code>        <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">cols</span><span class="p">))</span> <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">cols</span> <span class="ow">in</span> <span class="n">choices</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">columns</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">set</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">cols</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">cols</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
 </code></pre></div>
 
 
-<p>To accomodate the <em>multicover</em> generalization, we need to keep counters of the number of times a constraint still needs to be satisfied (for each constraint, we'll decrement this value as we satisfy it). The <em>optional constraint</em> generalization is easy, we simply keep separate counters for the required and the optional constraints. </p>
-<p>To make things simpler, when a list of required constraints <em>isn't</em> provided, we revert to the regular set multicover problem where <em>all</em> constraints are required. This might seem a bit backwards, but it's the correct approach to take instead of requiring that a user who wnats a regular set multicover problem provide a redundant list of all the constraints. </p>
-<div class="highlight"><pre><span></span><code>        <span class="c1"># Dump constraints into required/optional Counters</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">required_constraints</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">optional_constraints</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">must_satisfy</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">required_constraints</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">must_satisfy</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">optional_constraints</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
-                <span class="n">constraint</span>
-                <span class="k">for</span> <span class="n">constraint</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">constraint_to_choices</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span>
-                <span class="k">if</span> <span class="n">constraint</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">required_constraints</span>
-            <span class="p">)</span>
-            <span class="k">if</span> <span class="n">multiplicities</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">multiplicities</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-                    <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">required_constraints</span><span class="p">:</span>
-                        <span class="bp">self</span><span class="o">.</span><span class="n">required_constraints</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
-                    <span class="k">else</span><span class="p">:</span>
-                        <span class="bp">self</span><span class="o">.</span><span class="n">optional_constraints</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="c1"># Default to all constraints must be satisfied.</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">required_constraints</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">constraint_to_choices</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-            <span class="k">if</span> <span class="n">multiplicities</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">multiplicities</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-                    <span class="bp">self</span><span class="o">.</span><span class="n">required_constraints</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
-        <span class="c1"># Dictionary mapping constraint to which counter it belongs.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">which_counter</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">()</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">which_counter</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
-            <span class="p">(</span><span class="n">constraint</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">required_constraints</span><span class="p">)</span>
-            <span class="k">for</span> <span class="n">constraint</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">required_constraints</span>
-        <span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">which_counter</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
-            <span class="p">(</span><span class="n">constraint</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">optional_constraints</span><span class="p">)</span>
-            <span class="k">for</span> <span class="n">constraint</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">optional_constraints</span>
-        <span class="p">)</span>
-</code></pre></div>
-
-
-<p>As part of the implementation, we'll go ahead and build the solution by calling in to the private <code>_dancing_links</code> solver we're about to write. To make things a bit more Pythonic, we'll be making the objects of this class into iterators, so we provide the standard iterator methods.</p>
-<div class="highlight"><pre><span></span><code>        <span class="c1"># Initialize partial solution being constructed.</span>
+<p>To accommodate the <em>multicover</em> generalization, we need to keep a count of the number of times each constraint still needs to be satisfied (we'll decrement this value as we satisfy it). The <em>optional constraint</em> generalization is easy, we simply keep track of which constraints we're actually required to satisfy.</p>
+<p>To make things simpler, when a list of required constraints <em>isn't</em> provided, we revert to the regular set multicover problem where <em>all</em> constraints are required. This might seem a bit backwards, but it's the correct approach to take instead of requiring that a user who wants a regular set multicover problem provide a redundant list of all the constraints.</p>
+<div class="highlight"><pre><span></span><code>        <span class="n">quotas</span> <span class="o">=</span> <span class="n">multiplicities</span> <span class="ow">or</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">int</span> <span class="ow">or</span> <span class="n">n</span> <span class="o">&lt;</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">quotas</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Multiplicities must be positive integers"</span><span class="p">)</span>
+        <span class="n">required</span> <span class="o">=</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">must_satisfy</span> <span class="ow">or</span> <span class="p">())</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">required</span><span class="p">:</span>
+            <span class="n">required</span> <span class="o">=</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+            <span class="n">required</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">quotas</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">remaining</span> <span class="o">=</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">remaining</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">required</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">remaining</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">quotas</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">required</span> <span class="o">=</span> <span class="n">required</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_mandatory</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">(</span><span class="n">required</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">solution</span> <span class="o">=</span> <span class="p">[]</span>
-        <span class="c1"># Dump in initial solutions and solve.</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="k">for</span> <span class="n">choice</span> <span class="ow">in</span> <span class="n">initial_choices</span><span class="p">:</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">_make_choice</span><span class="p">(</span><span class="n">choice</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">it</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dancing_links</span><span class="p">()</span>
-        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
-            <span class="c1"># If we can't make all the initial choices, puzzle is unsolveable.</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">it</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(())</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_solutions</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_start</span><span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="n">initial_choices</span><span class="p">))</span>
+</code></pre></div>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+<p>As part of the implementation, we'll go ahead and build the solution by calling in to the private <code>_search</code> method we're about to write. To make things a bit more Pythonic, we'll be making the objects of this class into iterators, so we provide the standard iterator methods.</p>
+<div class="highlight"><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="k">return</span> <span class="bp">self</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__next__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="nb">next</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">it</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">next</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_solutions</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_start</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">givens</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">givens</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">row</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span> <span class="ow">or</span> <span class="n">row</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">solution</span> <span class="ow">or</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_available</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+                <span class="k">return</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_select</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+        <span class="k">yield from</span> <span class="bp">self</span><span class="o">.</span><span class="n">_search</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_available</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">row</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">all</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">remaining</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">row</span><span class="p">])</span>
 </code></pre></div>
 
 
-<h2>Searching with dancing links</h2>
-<p>Alright, now time to write the <code>_dancing_links</code> method. </p>
-<p>Knuth's algorithm proceeds as follows:</p>
+<p>The <code>initial_choices</code> are for problems like Sudoku, where somebody's already made some of the choices for us. If we can't make all those choices, the puzzle is unsolvable.</p>
+<h2>Searching with Algorithm X</h2>
+<p>Alright, now time to write the <code>_search</code> method.</p>
+<p>For the ordinary exact cover problem, Knuth's algorithm proceeds as follows.</p>
 <div class="highlight"><pre><span></span><code><span class="k">1.</span>  If the matrix A has no columns, the current partial
     solution is a valid solution; terminate successfully.
 
@@ -152,95 +149,113 @@
         for each row i such that A(i, j) = 1,
             delete row i from matrix A.
         delete column j from matrix A.
+
+<span class="k">6.</span>  Recurse on what remains of A.
 </code></pre></div>
 
 
 <p>We execute a depth-first traversal on the search tree to
 find all the solutions.</p>
-<p>The only important optimization is Knuth's "S heuristic":</p>
+<p>We'll use Knuth's "S heuristic" to select a column.</p>
 <div class="highlight"><pre><span></span><code>    When choosing a new unsatisfied column, we always pick
-    the column with the fewest number of 1's (constraint
-    with the fewest number of choices).
+    the column with the fewest 1's (constraint
+    with the fewest choices).
 </code></pre></div>
 
 
 <p>Once we've selected a column, we consider each choice of row in order and recurse down each of those branches of the search tree.</p>
-<p>Because we are considering a multicover problem with multiplicity, this column may remain selected, meaning we'd have to make multiple choices of rows from this column. To eliminate branching over different orders of those choices we enforce an order on rows by Python's built in <code>id()</code> serialization.</p>
-<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">_dancing_links</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">selected_column</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">last_choice</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">required_constraints</span><span class="p">:</span>
-            <span class="c1"># Matrix A has no columns, can yield the current partial</span>
-            <span class="c1"># solution and terminate.</span>
-            <span class="k">yield</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">solution</span><span class="p">)</span>
+<p>Because we are considering a multicover problem, we may have to make multiple choices of rows from this column. Suppose for instance that we have to choose two of the three rows <span class="math">\(a\)</span>, <span class="math">\(b\)</span> and <span class="math">\(c\)</span>. If we choose <span class="math">\(a\)</span> and then <span class="math">\(b\)</span>, we'll end up having to do the same work all over again when we choose <span class="math">\(b\)</span> and then <span class="math">\(a\)</span>.</p>
+<p>Well, we know how many rows we're going to have to choose from this column, so we might as well choose them all at once. Python even provides us with <code>itertools.combinations</code> for just this purpose.</p>
+<div class="highlight"><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">_search</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">required</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="bp">self</span><span class="o">.</span><span class="n">solution</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
             <span class="k">return</span>
 
-        <span class="k">if</span> <span class="n">selected_column</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">required_constraints</span><span class="p">:</span>
-            <span class="c1"># Still working on the same column, so only consider row</span>
-            <span class="c1"># choices in order.</span>
-            <span class="n">choices</span> <span class="o">=</span> <span class="p">[</span>
-                <span class="n">choice</span>
-                <span class="k">for</span> <span class="n">choice</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">constraint_to_choices</span><span class="p">[</span><span class="n">selected_column</span><span class="p">]</span>
-                <span class="k">if</span> <span class="nb">id</span><span class="p">(</span><span class="n">choice</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">id</span><span class="p">(</span><span class="n">last_choice</span><span class="p">)</span>
-            <span class="p">]</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="c1"># Need to select a new column. Pick the column according</span>
-            <span class="c1"># to S heuristic.</span>
-            <span class="n">constrained_column</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span>
-                <span class="bp">self</span><span class="o">.</span><span class="n">required_constraints</span><span class="p">,</span>
-                <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">col</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">constraint_to_choices</span><span class="p">[</span><span class="n">col</span><span class="p">]),</span>
-            <span class="p">)</span>
-            <span class="n">choices</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">constraint_to_choices</span><span class="p">[</span><span class="n">constrained_column</span><span class="p">])</span>
-
-        <span class="c1"># Recurse on each of the possile choices.</span>
-        <span class="k">for</span> <span class="n">choice</span> <span class="ow">in</span> <span class="n">choices</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_make_choice</span><span class="p">(</span><span class="n">choice</span><span class="p">)</span>
-            <span class="k">yield from</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dancing_links</span><span class="p">(</span>
-                <span class="n">selected_column</span><span class="o">=</span><span class="n">constrained_column</span><span class="p">,</span> <span class="n">last_choice</span><span class="o">=</span><span class="n">choice</span>
-            <span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_backtrack</span><span class="p">()</span>
+        <span class="c1"># Knuth's S heuristic. Fill a quota in one step so different</span>
+        <span class="c1"># permutations of the same rows cannot produce duplicate covers.</span>
+        <span class="n">col</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">required</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="n">c</span><span class="p">]))</span>
+        <span class="n">needed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">remaining</span><span class="p">[</span><span class="n">col</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="n">col</span><span class="p">])</span> <span class="o">&lt;</span> <span class="n">needed</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">combinations</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="n">col</span><span class="p">],</span> <span class="n">needed</span><span class="p">):</span>
+            <span class="n">changes</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">group</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">needed</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_available</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+                    <span class="k">break</span>
+                <span class="n">changes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_select</span><span class="p">(</span><span class="n">row</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">yield from</span> <span class="bp">self</span><span class="o">.</span><span class="n">_search</span><span class="p">()</span>
+            <span class="k">for</span> <span class="n">removed</span> <span class="ow">in</span> <span class="nb">reversed</span><span class="p">(</span><span class="n">changes</span><span class="p">):</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_undo</span><span class="p">(</span><span class="n">removed</span><span class="p">)</span>
 </code></pre></div>
 
 
+<p>One slight complication is that having chosen <span class="math">\(a\)</span> we may no longer be able to choose <span class="math">\(b\)</span>, since the two may satisfy some other constraint of multiplicity one. Hence the call to <code>_available</code> and the perhaps slightly unusual use of Python's <code>for</code> ... <code>else</code>. We only recurse if we managed to make all the choices, but in either case we have to backtrack over the choices we did make.</p>
 <h2>Making choices and backtracking</h2>
-<p>The <code>_make_choice</code> method needs to do a lot of book-keeping: once we've decided to choose a column <span class="math">\(j\)</span>, we need to go through the column and look at every corresponding row <span class="math">\(i\)</span> where <span class="math">\(A(i,j)=1\)</span>. For each such row <span class="math">\(i\)</span>, if that constraint has now been already satisfied its limited number of times, we need to go through it and remove every other column (<code>other_choice</code>) satisfying that constraint. </p>
-<div class="highlight"><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">_make_choice</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">choice</span><span class="p">):</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">solution</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">choice</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">constraint</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">choice_to_constraints</span><span class="p">[</span><span class="n">choice</span><span class="p">]:</span>
-            <span class="n">counter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">which_counter</span><span class="p">[</span><span class="n">constraint</span><span class="p">]</span>
-            <span class="n">counter</span><span class="p">[</span><span class="n">constraint</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">1</span>
-            <span class="k">if</span> <span class="ow">not</span> <span class="n">counter</span><span class="p">[</span><span class="n">constraint</span><span class="p">]:</span>
-                <span class="k">del</span> <span class="n">counter</span><span class="p">[</span><span class="n">constraint</span><span class="p">]</span>
-                <span class="k">for</span> <span class="n">other_choice</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">constraint_to_choices</span><span class="p">[</span><span class="n">constraint</span><span class="p">]:</span>
-                    <span class="k">for</span> <span class="n">other_constraint</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">choice_to_constraints</span><span class="p">[</span><span class="n">other_choice</span><span class="p">]:</span>
-                        <span class="k">if</span> <span class="n">other_constraint</span> <span class="o">!=</span> <span class="n">constraint</span><span class="p">:</span>
-                            <span class="c1"># WARNING: note we introduce an asymmetry</span>
-                            <span class="c1"># between constraint_to_chocies and</span>
-                            <span class="c1"># choices_to_constraint</span>
-                            <span class="bp">self</span><span class="o">.</span><span class="n">constraint_to_choices</span><span class="p">[</span><span class="n">other_constraint</span><span class="p">]</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span>
-                                <span class="n">other_choice</span>
-                            <span class="p">)</span>
+<p>The <code>_select</code> method needs to do a lot of book-keeping. Once we've decided to choose a row <span class="math">\(i\)</span>, we need to go through every corresponding column <span class="math">\(j\)</span> where <span class="math">\(A(i,j)=1\)</span>. For each such column, if that constraint has now been satisfied its allotted number of times, we need to go through it and remove every row satisfying that constraint from all the columns in which it appears.</p>
+<div class="highlight"><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">_select</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">row</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">solution</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+        <span class="c1"># Remove the chosen row even if all its columns still have capacity.</span>
+        <span class="n">removed</span> <span class="o">=</span> <span class="p">{</span><span class="n">row</span><span class="p">}</span>
+        <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">row</span><span class="p">]:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">remaining</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">-=</span> <span class="mi">1</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">remaining</span><span class="p">[</span><span class="n">col</span><span class="p">]:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">required</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">col</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="n">removed</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="n">col</span><span class="p">])</span>
+        <span class="k">for</span> <span class="n">other</span> <span class="ow">in</span> <span class="n">removed</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">other</span><span class="p">]:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">removed</span>
 </code></pre></div>
 
 
-<p>One perhaps ugly feature we've commented on above is that as we apply this algorithm, we're only actually mutating the <code>constraint_to_choices</code> dictionaries, so if you want to modify this algorithm yourself, keep in mind that these dictionaries don't remain symmetric once the algorithm starts running. </p>
-<p>However, this symmetry is essential to make it easy to backtrack during our depth-first-search, since we have all the information we need to recover in the <code>choice_to_constraints</code> dictionary we haven't mutated:</p>
-<div class="highlight"><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">_backtrack</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">choice</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">solution</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
-        <span class="k">for</span> <span class="n">constraint</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">choice_to_constraints</span><span class="p">[</span><span class="n">choice</span><span class="p">]:</span>
-            <span class="n">counter</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">which_counter</span><span class="p">[</span><span class="n">constraint</span><span class="p">]</span>
-            <span class="k">if</span> <span class="n">constraint</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">counter</span><span class="p">:</span>
-                <span class="c1"># restore what we deleted from constraint_to_choices</span>
-                <span class="k">for</span> <span class="n">other_choice</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">constraint_to_choices</span><span class="p">[</span><span class="n">constraint</span><span class="p">]:</span>
-                    <span class="k">for</span> <span class="n">other_constraint</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">choice_to_constraints</span><span class="p">[</span><span class="n">other_choice</span><span class="p">]:</span>
-                        <span class="k">if</span> <span class="n">other_constraint</span> <span class="o">!=</span> <span class="n">constraint</span><span class="p">:</span>
-                            <span class="bp">self</span><span class="o">.</span><span class="n">constraint_to_choices</span><span class="p">[</span><span class="n">other_constraint</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span>
-                                <span class="n">other_choice</span>
-                            <span class="p">)</span>
-            <span class="n">counter</span><span class="p">[</span><span class="n">constraint</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
+<p>Note that even if we haven't exhausted the multiplicity of <em>any</em> of the constraints satisfied by our choice, we still have to remove the choice itself, since we can't make the same choice twice.</p>
+<p>One perhaps ugly feature of this implementation is that of the two dictionaries <code>rows</code> and <code>columns</code>, we're only actually mutating <code>columns</code>, so if you want to modify this algorithm yourself, keep in mind that these dictionaries don't remain symmetric once the algorithm starts running.</p>
+<p>However, this asymmetry makes it easy to backtrack during our depth-first search, since given the set of rows we removed, we have all the information we need to recover them in the <code>rows</code> dictionary we haven't mutated.</p>
+<div class="highlight"><pre><span></span><code>    <span class="k">def</span><span class="w"> </span><span class="nf">_undo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">removed</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">other</span> <span class="ow">in</span> <span class="n">removed</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="n">other</span><span class="p">]:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">solution</span><span class="o">.</span><span class="n">pop</span><span class="p">()]:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">remaining</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="ow">and</span> <span class="n">col</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mandatory</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">required</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">remaining</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">+=</span> <span class="mi">1</span>
 </code></pre></div>
 
 
-<p>And that's the whole implementation. I'll show how to put it into action to solve variant sudokus and other puzzles in a future post.</p>
+<p>And that's the whole <a href="https://github.com/ethmcc/sudoku/blob/main/sudoku/multicover.py">implementation</a>.</p>
+<h2>An example</h2>
+<p>Just to make sure we're not counting anything twice, let's try the example above. We'll require that <span class="math">\(x\)</span> be satisfied twice, and make <span class="math">\(y\)</span> optional so that we can't choose both <span class="math">\(a\)</span> and <span class="math">\(b\)</span>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">choices</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"a"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">},</span> <span class="s2">"b"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">},</span> <span class="s2">"c"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"x"</span><span class="p">}}</span>
+<span class="n">covers</span> <span class="o">=</span> <span class="n">SetMultiCover</span><span class="p">(</span><span class="n">choices</span><span class="p">,</span> <span class="n">multiplicities</span><span class="o">=</span><span class="p">{</span><span class="s2">"x"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span> <span class="n">must_satisfy</span><span class="o">=</span><span class="p">{</span><span class="s2">"x"</span><span class="p">})</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="p">[</span><span class="nb">set</span><span class="p">(</span><span class="n">cover</span><span class="p">)</span> <span class="k">for</span> <span class="n">cover</span> <span class="ow">in</span> <span class="n">covers</span><span class="p">]</span>
+<span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span>
+<span class="k">assert</span> <span class="p">{</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">}</span> <span class="ow">in</span> <span class="n">pairs</span> <span class="ow">and</span> <span class="p">{</span><span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">}</span> <span class="ow">in</span> <span class="n">pairs</span>
+</code></pre></div>
+
+
+<p>For a slightly more interesting example, how many ways can we put eight queens on a chessboard so that no two queens attack one another?</p>
+<p>We have to put exactly one queen on each rank and file, but we don't particularly care whether we put a queen on a given diagonal, so long as we don't put two on it. Hence the business about optional constraints. To enumerate the diagonals, just note that moving one square diagonally leaves either the sum or the difference of the coordinates unchanged.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">product</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">sudoku</span><span class="w"> </span><span class="kn">import</span> <span class="n">SetMultiCover</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">n_queens_problem</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">8</span><span class="p">):</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">):</span> <span class="p">[(</span><span class="s2">"rank"</span><span class="p">,</span> <span class="n">i</span><span class="p">),</span> <span class="p">(</span><span class="s2">"file"</span><span class="p">,</span> <span class="n">j</span><span class="p">),</span> <span class="p">(</span><span class="s2">"down"</span><span class="p">,</span> <span class="n">i</span> <span class="o">-</span> <span class="n">j</span><span class="p">),</span> <span class="p">(</span><span class="s2">"up"</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="n">j</span><span class="p">)]</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+    <span class="p">}</span>
+    <span class="n">required</span> <span class="o">=</span> <span class="n">product</span><span class="p">((</span><span class="s2">"rank"</span><span class="p">,</span> <span class="s2">"file"</span><span class="p">),</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">SetMultiCover</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="n">must_satisfy</span><span class="o">=</span><span class="n">required</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Eight queens: </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">n_queens_problem</span><span class="p">())</span><span class="si">}</span><span class="s2"> solutions"</span><span class="p">)</span>
+</code></pre></div>
+
+
+<p>This gives us 92 solutions. In <a href="../sudoku-multicover">the next post</a> I'll show how to put the same algorithm into action to solve variant Sudokus.</p>
 <script type="text/javascript">if (!document.getElementById('mathjaxscript_pelican_#%@#$@#')) {
     var align = "center",
         indent = "0em",
