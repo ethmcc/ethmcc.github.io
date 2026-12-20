@@ -944,7 +944,7 @@ pypy&lt;span class="w"&gt; &lt;/span&gt;primes2.py&lt;span class="w"&gt;  &lt;/s
 &lt;p&gt;How long does this take?&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;5.11 seconds.&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;What?!&lt;/p&gt;
-&lt;p&gt;All we've done is explicitly tell Python to go on to the next iteration of the loop, which, unless I'm very much mistaken, is what it was going to do anyway.&lt;/p&gt;
+&lt;p&gt;All we've done is explicitly tell Python to go on to the next iteration of the loop, which is what it was going to do anyway.&lt;/p&gt;
 &lt;p&gt;Let's have a look at the bytecode.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;dis&lt;/span&gt;
 &lt;span class="n"&gt;dis&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;dis&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;isPrime&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
@@ -968,7 +968,7 @@ pypy&lt;span class="w"&gt; &lt;/span&gt;primes2.py&lt;span class="w"&gt;  &lt;/s
 &lt;p&gt;Suppose we're trying to determine whether 17 is prime. The first time through the loop, &lt;code&gt;17 % 2&lt;/code&gt; is 1, which is true, so at offset 28 we jump back to offset 18 to get the next value of &lt;code&gt;i&lt;/code&gt;. So far so good.&lt;/p&gt;
 &lt;p&gt;Now have a look at the last instruction. Under what circumstances do we ever get to offset 36?&lt;/p&gt;
 &lt;p&gt;If the remainder is nonzero, we jump back to the top of the loop. If it's zero, we return from the function. We never get to offset 36.&lt;/p&gt;
-&lt;p&gt;Here's the corresponding bit of bytecode for our silly version, starting at the modulus operation.&lt;/p&gt;
+&lt;p&gt;Here's the corresponding bit of bytecode for our &lt;code&gt;continue&lt;/code&gt; version, starting at the modulus operation.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;   26 BINARY_MODULO
    28 POP_JUMP_IF_FALSE       32
    30 JUMP_ABSOLUTE           18
@@ -1019,18 +1019,18 @@ pypy&lt;span class="w"&gt; &lt;/span&gt;primes2.py&lt;span class="w"&gt;  &lt;/s
 
 
 &lt;p&gt;There's our old friend at offset 18.&lt;/p&gt;
-&lt;p&gt;And what about the &lt;code&gt;while&lt;/code&gt; loop that got us started on this whole business? Well, here's the instruction immediately following the &lt;code&gt;i += 1&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;And what about the &lt;code&gt;while&lt;/code&gt; loop version? Well, here's the instruction immediately following the &lt;code&gt;i += 1&lt;/code&gt;.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;   40 JUMP_ABSOLUTE            4
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
 &lt;h2&gt;A note on the timings&lt;/h2&gt;
-&lt;p&gt;If you're following along at home and can't get this program to take a minute and 43 seconds to run, there's one little detail I left out of all those &lt;code&gt;time&lt;/code&gt; commands.&lt;/p&gt;
+&lt;p&gt;If you're following along at home and can't get this program to take a minute and 43 seconds to run, that's because the results we're seeing here are very much version (and architecture) dependent.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;%&lt;span class="w"&gt; &lt;/span&gt;pypy&lt;span class="w"&gt; &lt;/span&gt;--version
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;I'm on &lt;a href="https://doc.pypy.org/release-v7.3.7.html"&gt;PyPy 7.3.7&lt;/a&gt; (Python 3.8.12). I'm running the Intel Mac build under Rosetta on an Apple M1.&lt;/p&gt;
+&lt;p&gt;I'm on &lt;a href="https://doc.pypy.org/release-v7.3.7.html"&gt;PyPy 7.3.7&lt;/a&gt; (Python 3.8.12), running the Intel Mac build under Rosetta on an Apple M1.&lt;/p&gt;
 &lt;p&gt;Let's put the upper bound back where we found it and count the primes up to 250,000. Here are the elapsed times in seconds for three runs of each program, starting up a fresh interpreter each time.&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;                   Run 1    Run 2    Run 3   Median
 for               100.83   101.55    99.39   100.83
@@ -1039,11 +1039,10 @@ for with continue   4.42     7.80     5.11     5.11
 &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 
-&lt;p&gt;Now suppose I'd happened to write the version with the &lt;code&gt;continue&lt;/code&gt; in the first place (or that, on some other platform or with some other version of PyPy, the JIT had picked up on our hot loop without any prodding). How much time would we have saved by rewriting the whole thing with &lt;code&gt;while&lt;/code&gt; loops?&lt;/p&gt;
+&lt;p&gt;Now suppose I'd happened to write the version with the &lt;code&gt;continue&lt;/code&gt; in the first place (or was on some other combination of version/platform where the JIT might have picked up on our hot loop without any prodding). How much time would we have saved by rewriting the whole thing with &lt;code&gt;while&lt;/code&gt; loops?&lt;/p&gt;
 &lt;p&gt;About seven tenths of a second.&lt;/p&gt;
-&lt;p&gt;Here's what I find so disconcerting about reading benchmarks. If you only saw the first two rows of that table, they'd make for a picture-perfect lesson in the cost of iterating over a &lt;code&gt;range&lt;/code&gt;. Python 2 veterans may even wonder if I'm missing an &lt;code&gt;xrange&lt;/code&gt; somewhere. But look at the third row. We're still iterating over exactly the same &lt;code&gt;range&lt;/code&gt;. Where did the other 95 seconds go?&lt;/p&gt;
-&lt;p&gt;Had we stopped after the second row, we'd have had a perfectly plausible explanation and a nice little table of numbers to back it up. A plausible and measurement-backed explanation that is also entirely wrong.&lt;/p&gt;
-&lt;p&gt;It takes more than measurement to get an answer in programming. To get hard evidence for what is going on, we had to dig into the guts of PyPy, and trace through JIT compilation paths.&lt;/p&gt;
+&lt;p&gt;And there's the rub when it comes to reading benchmarks. If we only saw the first two rows of that table, we'd have easily taken a picture-perfect lesson in the cost of iterating over a &lt;code&gt;range&lt;/code&gt;. Python 2 veterans may even wonder if I'm missing an &lt;code&gt;xrange&lt;/code&gt; somewhere. We'd have had a perfectly plausible explanation and a nice little table of numbers to back it up. A plausible explanation that is also entirely wrong. Because look at the third row: we're still iterating over exactly the same &lt;code&gt;range&lt;/code&gt;, but our extra 95 seconds have vanished.&lt;/p&gt;
+&lt;p&gt;In software engineering, running code and timing it only gets you so far. There are surprises everywhere, and some of them fly in the face of intuition. Staying curious enough to keep digging, even when you have a plausible explanation and the numbers to back it up, can make the difference between finding and fixing the real problem and wasting time on the wrong one.&lt;/p&gt;
 &lt;!-- Incidentally, running PyPy 7.3.19 (Python 3.10.16) natively on the same machine, I get 3.08 seconds for the original `for` loop and 2.01 seconds for the `while` loop. We've changed both the version of PyPy and the architecture here, so we can't say how much of the difference to attribute to either. --&gt;
 
 &lt;div class="footnote"&gt;

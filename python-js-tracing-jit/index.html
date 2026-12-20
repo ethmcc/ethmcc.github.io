@@ -187,7 +187,7 @@ pypy<span class="w"> </span>primes2.py<span class="w">  </span><span class="m">4
 <p>How long does this take?</p>
 <p><strong>5.11 seconds.</strong></p>
 <p>What?!</p>
-<p>All we've done is explicitly tell Python to go on to the next iteration of the loop, which, unless I'm very much mistaken, is what it was going to do anyway.</p>
+<p>All we've done is explicitly tell Python to go on to the next iteration of the loop, which is what it was going to do anyway.</p>
 <p>Let's have a look at the bytecode.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">dis</span>
 <span class="n">dis</span><span class="o">.</span><span class="n">dis</span><span class="p">(</span><span class="n">isPrime</span><span class="p">)</span>
@@ -211,7 +211,7 @@ pypy<span class="w"> </span>primes2.py<span class="w">  </span><span class="m">4
 <p>Suppose we're trying to determine whether 17 is prime. The first time through the loop, <code>17 % 2</code> is 1, which is true, so at offset 28 we jump back to offset 18 to get the next value of <code>i</code>. So far so good.</p>
 <p>Now have a look at the last instruction. Under what circumstances do we ever get to offset 36?</p>
 <p>If the remainder is nonzero, we jump back to the top of the loop. If it's zero, we return from the function. We never get to offset 36.</p>
-<p>Here's the corresponding bit of bytecode for our silly version, starting at the modulus operation.</p>
+<p>Here's the corresponding bit of bytecode for our <code>continue</code> version, starting at the modulus operation.</p>
 <div class="highlight"><pre><span></span><code>   26 BINARY_MODULO
    28 POP_JUMP_IF_FALSE       32
    30 JUMP_ABSOLUTE           18
@@ -262,18 +262,18 @@ pypy<span class="w"> </span>primes2.py<span class="w">  </span><span class="m">4
 
 
 <p>There's our old friend at offset 18.</p>
-<p>And what about the <code>while</code> loop that got us started on this whole business? Well, here's the instruction immediately following the <code>i += 1</code>.</p>
+<p>And what about the <code>while</code> loop version? Well, here's the instruction immediately following the <code>i += 1</code>.</p>
 <div class="highlight"><pre><span></span><code>   40 JUMP_ABSOLUTE            4
 </code></pre></div>
 
 
 <h2>A note on the timings</h2>
-<p>If you're following along at home and can't get this program to take a minute and 43 seconds to run, there's one little detail I left out of all those <code>time</code> commands.</p>
+<p>If you're following along at home and can't get this program to take a minute and 43 seconds to run, that's because the results we're seeing here are very much version (and architecture) dependent.</p>
 <div class="highlight"><pre><span></span><code>%<span class="w"> </span>pypy<span class="w"> </span>--version
 </code></pre></div>
 
 
-<p>I'm on <a href="https://doc.pypy.org/release-v7.3.7.html">PyPy 7.3.7</a> (Python 3.8.12). I'm running the Intel Mac build under Rosetta on an Apple M1.</p>
+<p>I'm on <a href="https://doc.pypy.org/release-v7.3.7.html">PyPy 7.3.7</a> (Python 3.8.12), running the Intel Mac build under Rosetta on an Apple M1.</p>
 <p>Let's put the upper bound back where we found it and count the primes up to 250,000. Here are the elapsed times in seconds for three runs of each program, starting up a fresh interpreter each time.</p>
 <div class="highlight"><pre><span></span><code>                   Run 1    Run 2    Run 3   Median
 for               100.83   101.55    99.39   100.83
@@ -282,11 +282,10 @@ for with continue   4.42     7.80     5.11     5.11
 </code></pre></div>
 
 
-<p>Now suppose I'd happened to write the version with the <code>continue</code> in the first place (or that, on some other platform or with some other version of PyPy, the JIT had picked up on our hot loop without any prodding). How much time would we have saved by rewriting the whole thing with <code>while</code> loops?</p>
+<p>Now suppose I'd happened to write the version with the <code>continue</code> in the first place (or was on some other combination of version/platform where the JIT might have picked up on our hot loop without any prodding). How much time would we have saved by rewriting the whole thing with <code>while</code> loops?</p>
 <p>About seven tenths of a second.</p>
-<p>Here's what I find so disconcerting about reading benchmarks. If you only saw the first two rows of that table, they'd make for a picture-perfect lesson in the cost of iterating over a <code>range</code>. Python 2 veterans may even wonder if I'm missing an <code>xrange</code> somewhere. But look at the third row. We're still iterating over exactly the same <code>range</code>. Where did the other 95 seconds go?</p>
-<p>Had we stopped after the second row, we'd have had a perfectly plausible explanation and a nice little table of numbers to back it up. A plausible and measurement-backed explanation that is also entirely wrong.</p>
-<p>It takes more than measurement to get an answer in programming. To get hard evidence for what is going on, we had to dig into the guts of PyPy, and trace through JIT compilation paths.</p>
+<p>And there's the rub when it comes to reading benchmarks. If we only saw the first two rows of that table, we'd have easily taken a picture-perfect lesson in the cost of iterating over a <code>range</code>. Python 2 veterans may even wonder if I'm missing an <code>xrange</code> somewhere. We'd have had a perfectly plausible explanation and a nice little table of numbers to back it up. A plausible explanation that is also entirely wrong. Because look at the third row: we're still iterating over exactly the same <code>range</code>, but our extra 95 seconds have vanished.</p>
+<p>In software engineering, running code and timing it only gets you so far. There are surprises everywhere, and some of them fly in the face of intuition. Staying curious enough to keep digging, even when you have a plausible explanation and the numbers to back it up, can make the difference between finding and fixing the real problem and wasting time on the wrong one.</p>
 <!-- Incidentally, running PyPy 7.3.19 (Python 3.10.16) natively on the same machine, I get 3.08 seconds for the original `for` loop and 2.01 seconds for the `while` loop. We've changed both the version of PyPy and the architecture here, so we can't say how much of the difference to attribute to either. -->
 
 <div class="footnote">
