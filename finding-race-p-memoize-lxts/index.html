@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title> Finding a race in p-memoize with just two operations >ethmcc </title>
+    <meta name="author" content="Ethan McCarthy">
+    <meta property="description" content="Using LXTS to discover a concurrency bug in p-memoize from a specification of just two operations.">
+    <meta name="viewport" content="width=device-width, initial-scale=0.85">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <meta property="og:title" content=" Finding a race in p-memoize with just two operations ">
+    <meta property="og:description" content=" Using LXTS to discover a concurrency bug in p-memoize from a specification of just two operations. ">
+    <meta property="og:image" content="https://ethmcc.github.io/images/vert10.jpg"/>
+    <meta property="og:url" content=" ../finding-race-p-memoize-lxts ">
+
+    <link rel="stylesheet" href="../theme/css/style.min.css?2ef43732">
+  </head>
+  
+  <body class="Site">
+<header class="Site-header">
+  <nav class="Nav">
+    <div class="Nav-home">
+      <a href="..">>ethmcc</a>
+    </div>
+    <div class="Nav-sections">
+      <a class="Nav-section Nav-section--active" href="../archives">/posts</a>
+      <a class="Nav-section " href="../projects">/projects</a>
+      <a class="Nav-section " href="../resume">/resume</a>
+    </div>
+  </nav>
+  <div class="u-separator"></div>
+</header>
+    <div class="Site-content">
+      <div class="u-container">
+<div class="Page">
+  <nav class="Article-toc" aria-label="Table of contents" hidden>
+    <div class="Article-toc-scroll">
+      <p class="Article-toc-title">On this page</p>
+      <ol class="Article-toc-list"></ol>
+    </div>
+  </nav>
+  <article role="main" class="Article">
+    <h1 class="Article-title"> Finding a race in p-memoize with just two operations</h1>
+    <div class="Article-meta">
+      <time datetime="2026-12-30" class="Article-date">Dec 30, 2026</time>
+    </div>
+
+    <section class="Article-content">
+        <p>Before continuing our <a href="https://ethmcc.github.io/lxts/">LXTS</a> deep-dive series with a discussion of its mathematical underpinnings, I thought I’d take a detour to work through a practical example.</p>
+<p>In <a href="https://github.com/sindresorhus/p-memoize">p-memoize</a> 8.0.0, a race between reading and clearing the cache could cause a memoized function that always resolves to a string to return <code>undefined</code>. Can we find that bug by describing the expected behavior of just two operations?</p>
+<p>LXTS generates concurrent calls and checks whether their results are consistent with some sequential ordering of the operations (i.e., whether they’re <em>linearizable</em>).</p>
+<h2>Writing the test</h2>
+<p>We’ll memoize a function that maps a key to a string, e.g., <code>"b"</code> to <code>"value:b"</code>. Every call to <code>get</code> should return the corresponding string, regardless of whether the cache has been cleared. So we don’t need any model state.</p>
+<p>I’m using Node.js 24 and the following package versions.</p>
+<div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>init
+pnpm<span class="w"> </span>add<span class="w"> </span>@ethmcc/lxts@0.0.1-alpha.4<span class="w"> </span>fast-check@3.23.2<span class="w"> </span>p-memoize@8.0.0
+</code></pre></div>
+
+
+<p>Here’s the entire test. Save it as <code>memo.test.mts</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nx">assert</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'node:assert/strict'</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">checkContract</span><span class="p">,</span><span class="w"> </span><span class="nx">defineContract</span><span class="p">,</span><span class="w"> </span><span class="nx">operationFor</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'@ethmcc/lxts'</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">fc</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'fast-check'</span><span class="p">;</span>
+<span class="k">import</span><span class="w"> </span><span class="nx">pMemoize</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">pMemoizeClear</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">'p-memoize'</span><span class="p">;</span>
+
+<span class="kr">type</span><span class="w"> </span><span class="nx">Key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'a'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="s1">'b'</span><span class="p">;</span>
+<span class="kr">type</span><span class="w"> </span><span class="nx">Subject</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">get</span><span class="p">(</span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="kt">Key</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="w">  </span><span class="nx">clear</span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="ow">void</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="kt">Key</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="sb">`value:</span><span class="si">${</span><span class="nx">key</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="kd">const</span><span class="w"> </span><span class="nx">op</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">operationFor</span><span class="o">&lt;</span><span class="nx">Subject</span><span class="p">,</span><span class="w"> </span><span class="kc">null</span><span class="o">&gt;</span><span class="p">();</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">contract</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">defineContract</span><span class="p">({</span>
+<span class="w">  </span><span class="nx">initial</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">operations</span><span class="o">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">get</span><span class="o">:</span><span class="w"> </span><span class="kt">op</span><span class="p">({</span>
+<span class="w">      </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="kt">fc.tuple</span><span class="p">(</span><span class="nx">fc</span><span class="p">.</span><span class="nx">constantFrom</span><span class="o">&lt;</span><span class="nx">Key</span><span class="o">&gt;</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span><span class="w"> </span><span class="s1">'b'</span><span class="p">)),</span>
+<span class="w">      </span><span class="nx">execute</span><span class="o">:</span><span class="w"> </span><span class="kt">async</span><span class="w"> </span><span class="p">(</span><span class="nx">subject</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">key</span><span class="p">])</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">(</span><span class="k">await</span><span class="w"> </span><span class="nx">subject</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="nx">key</span><span class="p">))</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">      </span><span class="nx">transition</span><span class="o">:</span><span class="w"> </span><span class="p">(</span><span class="nx">_</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="nx">key</span><span class="p">])</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="kt">null</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="o">:</span><span class="w"> </span><span class="kt">value</span><span class="p">(</span><span class="nx">key</span><span class="p">)</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">    </span><span class="p">}),</span>
+<span class="w">    </span><span class="nx">clear</span><span class="o">:</span><span class="w"> </span><span class="kt">op</span><span class="p">({</span>
+<span class="w">      </span><span class="nx">args</span><span class="o">:</span><span class="w"> </span><span class="kt">fc.constant</span><span class="p">([]</span><span class="w"> </span><span class="kr">as</span><span class="w"> </span><span class="kd">const</span><span class="p">),</span>
+<span class="w">      </span><span class="nx">execute</span><span class="o">:</span><span class="w"> </span><span class="kt">subject</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">subject</span><span class="p">.</span><span class="nx">clear</span><span class="p">();</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nx">transition</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">state</span><span class="o">:</span><span class="w"> </span><span class="kt">null</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">    </span><span class="p">}),</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="p">});</span>
+
+<span class="kd">const</span><span class="w"> </span><span class="nx">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">checkContract</span><span class="p">(</span><span class="nx">contract</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nx">setup</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">get</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">pMemoize</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="p">(</span><span class="nx">key</span><span class="o">:</span><span class="w"> </span><span class="kt">Key</span><span class="p">)</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">value</span><span class="p">(</span><span class="nx">key</span><span class="p">));</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">subject</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">get</span><span class="p">,</span><span class="w"> </span><span class="nx">clear</span><span class="o">:</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">pMemoizeClear</span><span class="p">(</span><span class="nx">get</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nx">strategy</span><span class="o">:</span><span class="w"> </span><span class="s1">'random'</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">seed</span><span class="o">:</span><span class="w"> </span><span class="kt">83</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">workerOperations</span><span class="o">:</span><span class="w"> </span><span class="kt">2</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">prepareLength</span><span class="o">:</span><span class="w"> </span><span class="kt">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nx">runs</span><span class="o">:</span><span class="w"> </span><span class="kt">100</span><span class="p">,</span>
+<span class="p">});</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">result</span><span class="p">.</span><span class="nx">counterexample</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">dir</span><span class="p">(</span><span class="nx">result</span><span class="p">.</span><span class="nx">counterexample</span><span class="p">.</span><span class="nx">history</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">depth</span><span class="o">:</span><span class="w"> </span><span class="kt">null</span><span class="w"> </span><span class="p">});</span>
+<span class="nx">assert</span><span class="p">.</span><span class="nx">equal</span><span class="p">(</span><span class="nx">result</span><span class="p">.</span><span class="nx">status</span><span class="p">,</span><span class="w"> </span><span class="s1">'verified'</span><span class="p">);</span>
+</code></pre></div>
+
+
+<p>Each operation has three parts.</p>
+<ul>
+<li><code>args</code> defines the inputs for LXTS to generate using fast-check.</li>
+<li><code>execute</code> calls the real API, representing a missing lookup as <code>null</code> and a completed clear as <code>true</code>.</li>
+<li><code>transition</code> describes the expected result and next model state. The model is stateless here, so the state is always <code>null</code>.</li>
+</ul>
+<p>For each workload, LXTS creates a fresh memoized function, optionally runs one preparation call, and launches two concurrent workers by default. Here we’ve limited each worker to performing at most two generated operations. We’ll run up to 100 workloads using a fixed seed.</p>
+<h2>Running it</h2>
+<div class="highlight"><pre><span></span><code>node<span class="w"> </span>memo.test.mts
+</code></pre></div>
+
+
+<p>With the seed above, I was able to reproduce the bug on the 35th workload.</p>
+<div class="highlight"><pre><span></span><code>Preparation: get('b')
+Worker 0:    get('b'), clear()
+Worker 1:    clear(), clear()
+</code></pre></div>
+
+
+<p>LXTS then shrank the workload to three calls. Here’s the resulting history, with start and finish times given in logical ticks.</p>
+<table>
+<thead>
+<tr>
+<th>Worker</th>
+<th>Operation</th>
+<th align="right">Start</th>
+<th align="right">Finish</th>
+<th>Returned</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preparation</td>
+<td><code>get('b')</code></td>
+<td align="right">0</td>
+<td align="right">1</td>
+<td><code>"value:b"</code></td>
+</tr>
+<tr>
+<td>0</td>
+<td><code>get('b')</code></td>
+<td align="right">2</td>
+<td align="right">5</td>
+<td><code>null</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>clear()</code></td>
+<td align="right">3</td>
+<td align="right">4</td>
+<td><code>true</code></td>
+</tr>
+</tbody>
+</table>
+<p>The first lookup populates the cache for <code>b</code>. The second lookup overlaps with a clear. If we order the lookup before the clear, it should return the cached value. If we order it after the clear, it should compute the value again. Both orderings predict <code>"value:b"</code>, so this history violates the contract.</p>
+<p>The reduced history was verified offline and reproduced on replay, though live scheduling can vary.</p>
+<h2>Testing the fixed version</h2>
+<p>This bug was reported as <a href="https://github.com/sindresorhus/p-memoize/issues/55">p-memoize #55</a> and was fixed in <a href="https://github.com/sindresorhus/p-memoize/releases/tag/v9.0.0">9.0.0</a>. We can switch to that version and rerun the exact same test.</p>
+<div class="highlight"><pre><span></span><code>pnpm<span class="w"> </span>add<span class="w"> </span>p-memoize@9.0.0
+node<span class="w"> </span>memo.test.mts
+</code></pre></div>
+
+
+<p>LXTS now returns <code>verified</code>.</p>
+<p>That’s a real concurrency bug discovered from a stateless model of two operations. If you’d like to try LXTS on your own code, get started with the <a href="https://ethmcc.github.io/lxts/quickstart/">LXTS quickstart</a> or explore the <a href="https://ethmcc.github.io/lxts/">documentation</a> to write your own property-based concurrency test.</p>
+    </section>
+
+
+    <p class="Article-tags">tagged in
+      <a href="../tag/typescript.html">typescript</a>
+      <a href="../tag/concurrency.html">concurrency</a>
+      <a href="../tag/property-based-testing.html">property-based testing</a>
+      <a href="../tag/linearizability.html">linearizability</a>
+      <a href="../tag/lxts.html">lxts</a>
+    </p>
+
+  </article>
+</div>
+<div id="progress" class="Progress"></div>
+      </div>
+    </div>
+
+<footer class="Site-footer">
+  <div class="u-separator"></div>
+</footer>
+  <script src="../theme/webassets-external/d25734465c6073ad0c9cfd9a468e4ca9_progress.js"></script>
+
+  <script src="../theme/webassets-external/74feef3de78375d60f02c0877037635e_article.js"></script>
+  </body>
+</html>
